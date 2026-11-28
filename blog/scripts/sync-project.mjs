@@ -2,7 +2,7 @@
  * 把 docs/ 的产物同步成「全栈项目」栏目里的项目笔记。
  *
  *   源：<仓库根>/docs/         （工作流规定的唯一状态源）
- *   目标：blog/src/projects/01-米奇妙妙屋/
+ *   目标：blog/src/projects/01-Lantern全栈博客/
  *   HTML 产物：拷到 blog/src/.vuepress/public/project-assets/
  *
  * 规则：
@@ -22,7 +22,7 @@ const blogDir = fileURLToPath(new URL("..", import.meta.url));
 const repoDir = path.resolve(blogDir, "..");
 
 const DOCS_SRC = path.join(repoDir, "docs");
-const PROJECT_DIR = path.join(blogDir, "src/projects/01-米奇妙妙屋");
+const PROJECT_DIR = path.join(blogDir, "src/projects/01-Lantern全栈博客");
 const ASSETS_DEST = path.join(blogDir, "src/.vuepress/public/project-assets");
 
 /** 生成的 7 个角色目录；同步时整目录重建。顺序与 docs/ 一致：设计在前，产品在后 */
@@ -111,7 +111,7 @@ function protectMustache(text) {
 
 /**
  * src   —— 相对 docs/ 的路径
- * out   —— 相对 01-米奇妙妙屋/<角色>/ 的文件名
+ * out   —— 相对 01-Lantern全栈博客/<角色>/ 的文件名
  *
  * 文件名里的序号与 docs/ 完全一致（03-PRD、04-术语表…），
  * 序号有跳号的地方说明 docs 里本来就没有那份产物，跳号原样保留。
@@ -406,7 +406,7 @@ function syncProject() {
   }, 0);
 
   console.log(
-    `project  docs -> blog/src/projects/01-米奇妙妙屋  ` +
+    `project  docs -> blog/src/projects/01-Lantern全栈博客  ` +
       `（${total} 篇：${pages} 生成，含 ${embeds} 个内嵌产物）`,
   );
   console.log(`         HTML -> blog/src/.vuepress/public/project-assets（${embeds} 个）`);

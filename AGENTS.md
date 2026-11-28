@@ -37,7 +37,7 @@ Lantern全栈博客/     # Git 仓库根（本地名；远端仓库仍是 studyn
    ├─ package.json
    ├─ scripts/
    │  ├─ sync-content.mjs      # 单向同步 + 修补 + 校验
-   │  ├─ sync-project.mjs      # docs/ → src/projects/01-米奇妙妙屋（含 iframe 产物页）
+   │  ├─ sync-project.mjs      # docs/ → src/projects/01-Lantern全栈博客（含 iframe 产物页）
    │  └─ gen-notes-index.mjs   # 递归生成 /notes/ 目录页
    ├─ wrangler.jsonc           # 备用：Workers 静态资源部署
    └─ src/
@@ -46,7 +46,7 @@ Lantern全栈博客/     # Git 仓库根（本地名；远端仓库仍是 studyn
       ├─ index.md     # 首页（10 个方向的 feature 卡片）
       ├─ notes/       # 全栈笔记（同步产物，10 方向 219 篇）
       ├─ workflow/    # Agent 工作流（同步产物，00-导读 + 01–06 + 首页）
-      ├─ projects/    # 全栈项目：00-内容导读 + 01-米奇妙妙屋（七个角色目录由 sync:project 生成）
+      ├─ projects/    # 全栈项目：00-内容导读 + 01-Lantern全栈博客（七个角色目录由 sync:project 生成）
       ├─ methods/     # 学习方法（手写，目录 + 8 个模型入口）
       └─ resources/   # 优质资源（手写，分类表 + 收录规则）
 ```
@@ -58,7 +58,7 @@ Lantern全栈博客/     # Git 仓库根（本地名；远端仓库仍是 studyn
 ```bash
 npm install
 npm run sync          # 从两个源仓库拉内容（首次必须）
-npm run sync:project  # 把 <仓库根>/docs/ 镜像成 src/projects/01-米奇妙妙屋
+npm run sync:project  # 把 <仓库根>/docs/ 镜像成 src/projects/01-Lantern全栈博客
 npm run dev           # 开发服务器 http://localhost:8080
 npm run build         # 产物 blog/src/.vuepress/dist
 npm run gen:notes     # 只重新生成 /notes/ 目录页
@@ -125,8 +125,8 @@ docs/01-设计/03-原型图/.file-versions/
 - 域名出现在 `theme.ts` 的 `hostname`、`author.url`、`sitemap.hostname` 三处，换域名要一起改
 - 首页内容在 `src/index.md`，样式限定在 `.home-aurora` 作用域内，不要写成全局选择器
 - `notes/index.md` 由 `scripts/gen-notes-index.mjs` 生成，**禁止手改**；要改样式就改脚本
-- `notes/`、`workflow/` 与 `projects/01-米奇妙妙屋/0N-*` 七个角色目录是同步产物，**禁止手改**
-- `projects/00-内容导读`（即 `projects/README.md`，带 `permalink`）、`projects/01-米奇妙妙屋/{index,00-项目介绍}.md` 是手写
+- `notes/`、`workflow/` 与 `projects/01-Lantern全栈博客/0N-*` 七个角色目录是同步产物，**禁止手改**
+- `projects/00-内容导读`（即 `projects/README.md`，带 `permalink`）、`projects/01-Lantern全栈博客/{index,00-项目介绍}.md` 是手写
 
 ## 部署约定
 
@@ -135,11 +135,12 @@ docs/01-设计/03-原型图/.file-versions/
 - 推送 `master` 即自动部署，不需要 GitHub Actions
 - 构建产物体积：当前 368 页、1,854 个文件、237 MB，Cloudflare 上限是 20,000 文件 / 单文件 25 MiB，还有余量
 - 新增内容后**必须把同步产物一起提交**，否则线上还是旧内容
+- 旧链接重定向写在 `blog/src/.vuepress/public/_redirects`（Cloudflare Pages 读取），随构建产物上线
 
 ## 改动纪律
 
 - 改内容：去源仓库改，回来跑 `npm run sync`，再提交同步产物
-- 改项目文档：改 `<仓库根>/docs/`，回来跑 `npm run sync:project`，再提交 `src/projects/01-米奇妙妙屋` 的七个角色目录与 `public/project-assets/`；**`00-项目介绍`、`index.md`、`projects/README.md` 是手写，脚本不碰**
+- 改项目文档：改 `<仓库根>/docs/`，回来跑 `npm run sync:project`，再提交 `src/projects/01-Lantern全栈博客` 的七个角色目录与 `public/project-assets/`；**`00-项目介绍`、`index.md`、`projects/README.md` 是手写，脚本不碰**
 - 改站点：直接改 `blog/src/.vuepress/` 或 `blog/scripts/`
 - 修改配置或布局后至少跑一次 `npm run build`，确认 368 页全部渲染、无 Vue 编译报错
 - 提交信息用「类型: 说明」格式，例如 `feat: 接入全栈笔记 v3`、`docs: 更新部署说明`

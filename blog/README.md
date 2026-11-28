@@ -8,7 +8,7 @@ VuePress 2 + vuepress-theme-hope 2，发布在 Cloudflare Pages：<https://study
 | --- | --- | --- | --- |
 | 全栈笔记 | `../../fullstack-notes` | `src/notes/` | `npm run sync` |
 | Agent 工作流 | `../../fullstack-workflow`（`backup-docs/`） | `src/workflow/` + `../docs/99-模板文档/` | `npm run sync` |
-| 全栈项目文档 | `../docs/` | `src/projects/01-米奇妙妙屋/` + `public/project-assets/` | `npm run sync:project` |
+| 全栈项目文档 | `../docs/` | `src/projects/01-Lantern全栈博客/` + `public/project-assets/` | `npm run sync:project` |
 
 ## 命令
 
@@ -30,7 +30,7 @@ npm run clean-dev     # 清缓存后启动
 blog/
 ├─ scripts/
 │  ├─ sync-content.mjs      # 单向同步 + 修补 + 校验断链/缺图
-│  ├─ sync-project.mjs      # docs/ → src/projects/01-米奇妙妙屋，含 iframe 产物页
+│  ├─ sync-project.mjs      # docs/ → src/projects/01-Lantern全栈博客，含 iframe 产物页
 │  └─ gen-notes-index.mjs   # 递归生成 /notes/ 目录页
 ├─ src/
 │  ├─ .vuepress/
@@ -43,7 +43,7 @@ blog/
 │  ├─ index.md              # 首页
 │  ├─ notes/                # 同步产物：10 方向 219 篇
 │  ├─ workflow/             # 同步产物：00-导读 + 01–06 + 首页
-│  ├─ projects/             # 00-内容导读 + 01-米奇妙妙屋（01-设计 … 07-审查 由 sync:project 生成）
+│  ├─ projects/             # 00-内容导读 + 01-Lantern全栈博客（01-设计 … 07-审查 由 sync:project 生成）
 │  ├─ methods/              # 手写：学习方法目录
 │  └─ resources/            # 手写：优质资源分类与规则
 ├─ wrangler.jsonc           # 备用：Workers 静态资源

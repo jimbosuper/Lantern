@@ -62,11 +62,11 @@ const WORKFLOW_ORDER = [
 /**
  * 全栈项目：四个项目，01 已完成，02–04 只占名字。
  *
- * - 目录名带序号，侧栏按序号排；01 的目录还是上线时的旧名，显示时换成项目代号。
+ * - 目录名带序号，侧栏按序号排；目录名紧凑无空格，显示时补成可读的项目名。
  * - 还没做的项目没有页面，渲染成不可点击的标题；等目录建出来，对应占位项按序号自动消失。
  */
 const PROJECT_TITLES: Record<string, string> = {
-  "01-米奇妙妙屋": "01-Lantern 全栈博客",
+  "01-Lantern全栈博客": "01-Lantern 全栈博客",
 };
 
 const PROJECT_PLACEHOLDERS = [
@@ -87,7 +87,7 @@ const existingProjectOrders = new Set(
  *
  * theme-hope 的 prefix 是逐层拼接的：父项 prefix + 本项 prefix + 叶子 link。
  * 所以每项只写自己这一层（`01-产品/`），叶子只写文件名，不加 `../` 也不带父级。
- * 之前把父级拼进来，链接会变成 `/projects/01-米奇妙妙屋/01-米奇妙妙屋/01-产品/…`。
+ * 之前把父级拼进来，链接会变成 `/projects/01-Lantern全栈博客/01-Lantern全栈博客/01-设计/…`。
  */
 const readProjectDir = (dir: string, root = false): SidebarArrayOptions => {
   const items: SidebarArrayOptions = [];

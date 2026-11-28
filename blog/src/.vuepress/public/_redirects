@@ -1,0 +1,11 @@
+# 项目目录改名：01-米奇妙妙屋 → 01-Lantern全栈博客（2026-11-28）
+# 旧链接与深链 301 到新路径。Cloudflare Pages 会读取本文件。
+# 中文路径在浏览器里是百分号编码，两种写法都写一遍。
+
+/projects/01-米奇妙妙屋  /projects/01-Lantern全栈博客  301
+/projects/01-米奇妙妙屋/  /projects/01-Lantern全栈博客/  301
+/projects/01-米奇妙妙屋/*  /projects/01-Lantern全栈博客/:splat  301
+
+/projects/01-%E7%B1%B3%E5%A5%87%E5%A6%99%E5%A6%99%E5%B1%8B  /projects/01-Lantern%E5%85%A8%E6%A0%88%E5%8D%9A%E5%AE%A2  301
+/projects/01-%E7%B1%B3%E5%A5%87%E5%A6%99%E5%A6%99%E5%B1%8B/  /projects/01-Lantern%E5%85%A8%E6%A0%88%E5%8D%9A%E5%AE%A2/  301
+/projects/01-%E7%B1%B3%E5%A5%87%E5%A6%99%E5%A6%99%E5%B1%8B/*  /projects/01-Lantern%E5%85%A8%E6%A0%88%E5%8D%9A%E5%AE%A2/:splat  301

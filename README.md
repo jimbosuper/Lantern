@@ -3,7 +3,7 @@
 个人全栈知识库站点。五个栏目：
 
 - **全栈笔记**：10 个方向、219 篇工程笔记，从计算机怎么执行指令写到一个大模型应用怎么上线
-- **全栈项目**：完整交付链的实战项目。第一个项目「米奇妙妙屋」的七类产物镜像在站内，含可交互原型、架构图示与部署拓扑
+- **全栈项目**：完整交付链的实战项目。第一个项目「Lantern 全栈博客」的七类产物镜像在站内，含可交互原型、架构图示与部署拓扑
 - **Agent 工作流**：一套「AI + 人」的端到端交付规范，v1.1.0 定稿的 7 份文档，七个岗位角色与八道门
 - **优质资源**：外部文档、工具、开源项目，按分类与收录规则收集
 - **学习方法**：学习金字塔、布鲁姆层级等认知模型，决定「怎么读」
@@ -15,7 +15,7 @@
 > | 全栈笔记 | `../fullstack-notes` | `blog/src/notes/` |
 > | Agent 工作流 | `../fullstack-workflow`（`backup-docs/` 出站内 7 页；`skills/.../references` 出 `docs/99-模板文档/`） | `blog/src/workflow/` + `docs/99-模板文档/` |
 >
-> **全栈项目栏目还有第三个来源：本仓库的 `docs/`。** 它镜像到 `blog/src/projects/01-米奇妙妙屋/`，同步命令是 `npm run sync:project`。
+> **全栈项目栏目还有第三个来源：本仓库的 `docs/`。** 它镜像到 `blog/src/projects/01-Lantern全栈博客/`，同步命令是 `npm run sync:project`。
 >
 > **改内容去改源仓库，不要改 `blog/src/notes/`、`blog/src/workflow/` 与项目的七个角色目录——下一次同步会覆盖。**
 
@@ -37,7 +37,7 @@ Lantern全栈博客/     # 本地目录名；远端仓库仍是 studynotes
    ├─ package.json
    ├─ scripts/
    │  ├─ sync-content.mjs      # 从两个源仓库同步内容
-   │  ├─ sync-project.mjs      # docs/ → src/projects/01-米奇妙妙屋
+   │  ├─ sync-project.mjs      # docs/ → src/projects/01-Lantern全栈博客
    │  └─ gen-notes-index.mjs   # 生成 /notes/ 目录页
    └─ src/
       ├─ .vuepress/   # 站点配置、导航、侧边栏、样式
@@ -75,7 +75,7 @@ NOTES_SRC=/path/to/fullstack-notes WORKFLOW_SRC=/path/to/fullstack-workflow npm 
 | 命令 | 作用 |
 | --- | --- |
 | `npm run sync` | 从两个源仓库拉内容，顺带修 Markdown、补 frontmatter、校验断链与缺图 |
-| `npm run sync:project` | 把仓库根的 `docs/` 镜像成 `src/projects/01-米奇妙妙屋`，并拷 3 个 HTML 产物到 `public/project-assets/` |
+| `npm run sync:project` | 把仓库根的 `docs/` 镜像成 `src/projects/01-Lantern全栈博客`，并拷 3 个 HTML 产物到 `public/project-assets/` |
 | `npm run gen:notes` | 只重新生成 `/notes/` 目录页 |
 | `npm run dev` | 开发服务器 |
 | `npm run build` | 构建，产物在 `src/.vuepress/dist` |
