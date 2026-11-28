@@ -133,7 +133,7 @@ docs/01-设计/03-原型图/.file-versions/
 - 仓库分支：`master`
 - Cloudflare Pages：Root directory `blog`，构建命令 `npm run build`（线上没有源仓库，只构建已提交内容），输出 `src/.vuepress/dist`
 - 推送 `master` 即自动部署，不需要 GitHub Actions
-- 构建产物体积：当前 368 页、1,854 个文件、237 MB，Cloudflare 上限是 20,000 文件 / 单文件 25 MiB，还有余量
+- 构建产物体积：当前 368 页、1,855 个文件、237 MB，Cloudflare 上限是 20,000 文件 / 单文件 25 MiB，还有余量
 - 新增内容后**必须把同步产物一起提交**，否则线上还是旧内容
 - 旧链接重定向写在 `blog/src/.vuepress/public/_redirects`（Cloudflare Pages 读取），随构建产物上线
 
