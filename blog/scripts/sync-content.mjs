@@ -2,7 +2,7 @@
  * 从两个源仓库同步站点内容：
  *   全栈笔记     fullstack-notes    -> src/notes/     （README.md 变成 /notes/ 首页）
  *   Agent 工作流  fullstack-workflow -> src/workflow/  （backup-docs 的 README + 01–06）
- *   模板副本     fullstack-workflow -> ../../docs/99-模板文档/
+ *   模板副本     fullstack-workflow/skills/fullstack-workflow/references -> docs/99-模板文档/
  *
  * 同步是单向的：两个源仓库是唯一事实源，src/notes 与 src/workflow 都是生成产物，
  * 在站点里手改会被下一次同步覆盖。改内容去改源仓库。
@@ -26,6 +26,10 @@ const WORKFLOW_SRC =
 const DEST_NOTES = path.join(blogDir, "src/notes");
 const DEST_WORKFLOW = path.join(blogDir, "src/workflow");
 const DEST_TEMPLATES = path.join(repoDir, "docs/99-模板文档");
+const TEMPLATE_SRC = path.join(
+  WORKFLOW_SRC,
+  "skills/fullstack-workflow/references",
+);
 
 /** 路径里的 + 会被 VuePress 转义成 _，导致目录页链接 404，统一改名 */
 const RENAMES = [["C++", "Cpp"]];
@@ -34,7 +38,10 @@ const SKIP_DIRS = new Set([".git", ".openchamber", "node_modules"]);
 const SKIP_FILES = new Set([".DS_Store"]);
 
 const read = (file) => fs.readFileSync(file, "utf8");
-const write = (file, text) => fs.writeFileSync(file, text, "utf8");
+const write = (file, text) => {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, text, "utf8");
+};
 const renameName = (name) =>
   RENAMES.reduce((acc, [from, to]) => acc.split(from).join(to), name);
 
@@ -298,16 +305,41 @@ function syncWorkflow() {
     text = withFrontmatter(text, fm);
 
     write(path.join(DEST_WORKFLOW, name), text);
-    // 项目内副本保持 v1.0 原始形态：README + 01–06 平铺
-    write(path.join(DEST_TEMPLATES, doc.file), text);
     pages++;
   }
 
   write(path.join(DEST_WORKFLOW, "index.md"), buildWorkflowHome());
 
+  // 项目内副本：工作流 v2.0.0 的目录规范 + 提问协议 + 8 份产物模板
+  let templates = 0;
+  if (fs.existsSync(TEMPLATE_SRC)) {
+    for (const file of ["project-layout.md", "questioning.md"]) {
+      const src = path.join(TEMPLATE_SRC, file);
+      if (!fs.existsSync(src)) {
+        console.log(`  ! 缺失 ${file}，跳过`);
+        continue;
+      }
+      write(path.join(DEST_TEMPLATES, file), read(src));
+      templates++;
+    }
+
+    const tplDir = path.join(TEMPLATE_SRC, "doc-templates");
+    for (const file of fs.readdirSync(tplDir).sort()) {
+      if (!file.endsWith(".md")) continue;
+      write(path.join(DEST_TEMPLATES, "doc-templates", file), read(path.join(tplDir, file)));
+      templates++;
+    }
+  } else {
+    console.log(`  ! 模板源不存在：${path.relative(repoDir, TEMPLATE_SRC)}，跳过`);
+  }
+
   console.log(
     `workflow ${path.relative(repoDir, WORKFLOW_SRC)}/backup-docs -> ` +
-      `blog/src/workflow（${pages} 页 + 目录首页）+ docs/99-模板文档（${pages} 份）`,
+      `blog/src/workflow（${pages} 页 + 目录首页）`,
+  );
+  console.log(
+    `templates ${path.relative(repoDir, TEMPLATE_SRC)} -> ` +
+      `docs/99-模板文档（${templates} 份：2 份规范 + 8 份产物模板）`,
   );
 }
 

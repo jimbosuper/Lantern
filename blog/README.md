@@ -42,8 +42,8 @@ blog/
 │  │  └─ styles/            # palette.scss、index.scss
 │  ├─ index.md              # 首页
 │  ├─ notes/                # 同步产物：10 方向 219 篇
-│  ├─ workflow/             # 同步产物：00-导读 + 01–06（v1.1.0 7 份）+ 首页
-│  ├─ projects/             # 00-内容导读 + 01-米奇妙妙屋（七个角色目录由 sync:project 生成）
+│  ├─ workflow/             # 同步产物：00-导读 + 01–06 + 首页
+│  ├─ projects/             # 00-内容导读 + 01-米奇妙妙屋（01-设计 … 07-审查 由 sync:project 生成）
 │  ├─ methods/              # 手写：学习方法目录
 │  └─ resources/            # 手写：优质资源分类与规则
 ├─ wrangler.jsonc           # 备用：Workers 静态资源
@@ -64,4 +64,4 @@ blog/
 
 ## 部署
 
-Cloudflare Pages，Root directory `blog`，构建命令 `npm run build`，输出 `src/.vuepress/dist`。详见 [`../docs/06-运维/03-运维手册.md`](../docs/06-运维/03-运维手册.md)。
+Cloudflare Pages，Root directory `blog`，构建命令 `npm run build`，输出 `src/.vuepress/dist`。详见 [`../docs/06-运维/03-运维手册/01-运维手册.md`](../docs/06-运维/03-运维手册/01-运维手册.md)。

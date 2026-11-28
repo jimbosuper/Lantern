@@ -13,7 +13,7 @@
 > | 内容 | 源仓库 | 同步到 |
 > | --- | --- | --- |
 > | 全栈笔记 | `../fullstack-notes` | `blog/src/notes/` |
-> | Agent 工作流 | `../fullstack-workflow`（取 `backup-docs/`） | `blog/src/workflow/` + `docs/99-模板文档/` |
+> | Agent 工作流 | `../fullstack-workflow`（`backup-docs/` 出站内 7 页；`skills/.../references` 出 `docs/99-模板文档/`） | `blog/src/workflow/` + `docs/99-模板文档/` |
 >
 > **全栈项目栏目还有第三个来源：本仓库的 `docs/`。** 它镜像到 `blog/src/projects/01-米奇妙妙屋/`，同步命令是 `npm run sync:project`。
 >
@@ -26,12 +26,13 @@
 ## 仓库结构
 
 ```text
-studynotes/
+Lantern全栈博客/     # 本地目录名；远端仓库仍是 studynotes
 ├─ README.md          # 仓库总览（本文件）
 ├─ AGENTS.md          # 给 AI 协作者 / 新人的约定
-├─ docs/              # 项目文档，8 个目录；同时是「全栈项目」栏目的内容源
-│  ├─ 01-产品/ … 07-审查/
-│  └─ 99-模板文档/     # Agent 工作流模板的副本（也由同步生成）
+├─ docs/              # 项目文档；同时是「全栈项目」栏目的内容源
+│  ├─ 01-设计/ … 07-审查/        # 七个角色目录
+│  ├─ 99-模板文档/                # 工作流 v2.0.0 规范与产物模板（同步生成）
+│  └─ 99-归档/                    # 归档，只进不出
 └─ blog/              # 站点工程（VuePress）
    ├─ package.json
    ├─ scripts/
@@ -92,7 +93,7 @@ NOTES_SRC=/path/to/fullstack-notes WORKFLOW_SRC=/path/to/fullstack-workflow npm 
 | Build output directory | `src/.vuepress/dist` |
 | 环境变量 | `NODE_VERSION=22` |
 
-> Cloudflare 构建环境里没有 `../fullstack-notes` 与 `../fullstack-workflow`，所以线上构建只用 `npm run build`——三个源（两个内容库 + `docs/`）的同步产物都已经提交进本仓库。完整步骤见 [docs/06-运维/03-运维手册.md](./docs/06-运维/03-运维手册.md)，写内容的约定见 [docs/04-开发/01-代码规范.md](./docs/04-开发/01-代码规范.md)。
+> Cloudflare 构建环境里没有 `../fullstack-notes` 与 `../fullstack-workflow`，所以线上构建只用 `npm run build`——三个源（两个内容库 + `docs/`）的同步产物都已经提交进本仓库。完整步骤见 [docs/06-运维/03-运维手册/01-运维手册.md](./docs/06-运维/03-运维手册/01-运维手册.md)，写内容的约定见 [docs/04-开发/01-代码规范/01-代码规范.md](./docs/04-开发/01-代码规范/01-代码规范.md)。
 
 ## 技术栈
 

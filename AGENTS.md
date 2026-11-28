@@ -17,21 +17,22 @@
 ## 仓库布局
 
 ```text
-studynotes/          # Git 仓库根
+Lantern全栈博客/     # Git 仓库根（本地名；远端仓库仍是 studynotes）
 ├─ README.md
 ├─ AGENTS.md         # 本文件
-├─ docs/             # 项目文档，8 个目录，结构固定
-│  ├─ README.md                     # 在途需求表 + 状态定义 + 不适用产物清单
-│  ├─ 01-产品/                      # PRD + 术语表（无 BRD/MRD）
-│  ├─ 02-设计/                      # 原型图 + 页面规格（无设计系统登记）
-│  ├─ 03-架构/                      # 系统架构 + 架构图示 + 环境规范（无 DB/ER/状态机）
+├─ docs/             # 项目文档，7 个角色目录 + 4 个工具目录，结构固定
+│  ├─ README.md                     # 在途需求表 + 待补清单 + 状态定义 + 不适用产物清单
+│  ├─ 01-设计/                      # 设计系统 + 原型图 + 页面规格（无组件规范）
+│  ├─ 02-产品/                      # PRD + 术语表（无需求池 / BRD / MRD）
+│  ├─ 03-架构/                      # 系统架构 + 架构图示 + 环境规范 + 3 份 ADR（无 DB/ER/状态机）
 │  ├─ 04-开发/                      # 代码规范 + 技术方案 + 实现记录
 │  ├─ 05-测试/                      # 测试策略 + 测试方案 + 测试报告（无 test/ 目录）
 │  ├─ 06-运维/                      # 服务详情 + 部署拓扑 + 运维手册 + 发布记录
-│  ├─ 07-审查/                      # 审查清单 + 审查报告
+│  ├─ 07-审查/                      # 审查清单 + CR1/CR2/CR3 三份阶段审查
 │  ├─ 99-tmp/                       # 临时区，不入库
 │  ├─ 99-外部文档/                  # 对外联调资料（当前为空）
-│  └─ 99-模板文档/                  # 同步产物：7 份 v1.0 模板（01–06 + README）
+│  ├─ 99-模板文档/                  # 同步产物：project-layout + questioning + 8 份产物模板
+│  └─ 99-归档/                      # 归档（版本 / 废弃 / 发布），只进不出
 └─ blog/             # 站点工程
    ├─ package.json
    ├─ scripts/
@@ -76,13 +77,15 @@ NOTES_SRC=/path/to/fullstack-notes WORKFLOW_SRC=/path/to/fullstack-workflow npm 
 
 `scripts/sync-content.mjs` 是唯一入口，它做四件事：
 
-1. **复制**：两个源仓库 → `src/notes/`、`src/workflow/`、`docs/99-模板文档/`
+1. **复制**：`fullstack-notes` → `src/notes/`；`fullstack-workflow/backup-docs` → `src/workflow/`；`fullstack-workflow/skills/fullstack-workflow/references` → `docs/99-模板文档/`（`project-layout.md` + `questioning.md` + `doc-templates/*.md`）
 2. **改名**：路径里的 `C++` 改成 `Cpp`。VuePress 会把 `+` 转义成 `_`，不改 `/notes/` 目录页那条链接会 404
 3. **修补**：三种源库写法会让 Vue 编译失败或渲染残缺，同步时自动处理
    - 标题带 `01-` 序号 → 去掉序号（页面标题不该带编号）
    - 行内代码里的 `${{ github.sha }}` → 包 `<span v-pre>`，否则 Vue 当插值，抛 TypeError 让整页内容残缺
    - 源库 README → `notes/00-导读.md`；无 H1 的页面补 `title`
 4. **校验**：扫全站 Markdown 的跨篇链接与图片引用，断链或缺图直接报出来，退出码非 0
+
+**两条线来源不同，别混：** `blog/src/workflow/` 发布的是 `fullstack-workflow/backup-docs` 的 7 份（站点「Agent 工作流」栏目仍按这一版的形态讲）；`docs/99-模板文档/` 复制的是 `skills/fullstack-workflow/references` 的 v2.0.0 规范与产物模板。改一处不影响另一处。
 
 验证：
 
@@ -112,6 +115,7 @@ blog/.wrangler/
 *.log
 .DS_Store
 .openchamber/
+docs/01-设计/03-原型图/.file-versions/
 ```
 
 ## 视觉与配置约定
@@ -129,7 +133,7 @@ blog/.wrangler/
 - 仓库分支：`master`
 - Cloudflare Pages：Root directory `blog`，构建命令 `npm run build`（线上没有源仓库，只构建已提交内容），输出 `src/.vuepress/dist`
 - 推送 `master` 即自动部署，不需要 GitHub Actions
-- 构建产物体积：当前 365 页、1,841 个文件、235 MB，Cloudflare 上限是 20,000 文件 / 单文件 25 MiB，还有余量
+- 构建产物体积：当前 368 页、1,854 个文件、237 MB，Cloudflare 上限是 20,000 文件 / 单文件 25 MiB，还有余量
 - 新增内容后**必须把同步产物一起提交**，否则线上还是旧内容
 
 ## 改动纪律
@@ -137,7 +141,7 @@ blog/.wrangler/
 - 改内容：去源仓库改，回来跑 `npm run sync`，再提交同步产物
 - 改项目文档：改 `<仓库根>/docs/`，回来跑 `npm run sync:project`，再提交 `src/projects/01-米奇妙妙屋` 的七个角色目录与 `public/project-assets/`；**`00-项目介绍`、`index.md`、`projects/README.md` 是手写，脚本不碰**
 - 改站点：直接改 `blog/src/.vuepress/` 或 `blog/scripts/`
-- 修改配置或布局后至少跑一次 `npm run build`，确认 365 页全部渲染、无 Vue 编译报错
+- 修改配置或布局后至少跑一次 `npm run build`，确认 368 页全部渲染、无 Vue 编译报错
 - 提交信息用「类型: 说明」格式，例如 `feat: 接入全栈笔记 v3`、`docs: 更新部署说明`
 
 ## 文档口径
@@ -145,6 +149,7 @@ blog/.wrangler/
 `docs/` 是「全栈项目」栏目的内容源，会被读者直接看到，所以按**已交付**的口径写：
 
 - 状态只写实际值：`已放行 · JimBo · <日期>`、`已通过（CR1，第 1 轮）`。不写「待确认」「待验收」「未验证」这类过程态
+- 链上产物文首必须有 `> **放行**：` 行；项目级产物只写 `最后更新`；审查报告不设放行行，只在裁决里写「通过 / 退回修改」
 - 产物写完就是完整产物，不写「事后补」「事后归纳」「当时没留下」这类自述
-- 缺的产物要在 `docs/README.md` 第五节与项目 `00-项目介绍` 里逐条说明理由，**不留下没解释的空位**
+- 缺的产物要在 `docs/README.md` 第六节「本项目不适用的产物」与项目 `00-项目介绍` 里逐条说明理由，**不留下没解释的空位**
 - 数字一律是构建产物实测值（页数、文件数、体积、链接数、用例数）。改完 `npm run build` 后同步更新 `AGENTS.md` 与相关文档里的数字
