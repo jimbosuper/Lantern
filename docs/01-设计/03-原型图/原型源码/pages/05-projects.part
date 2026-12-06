@@ -26,29 +26,27 @@
           </div>
         </header>
 
-        <div class="layout">
-          <main class="page">
-            <div class="state-panel" data-state="normal">
-              <header class="page-head">
-                <h1>全栈项目</h1>
-                <div class="meta"><span>完整走完一条交付链的实战项目</span></div>
-              </header>
-              <p class="page-intro">每个项目里的文档就是交付过程本身的产物：需求怎么定、原型怎么出、架构怎么切、代码怎么写、怎么测、怎么上线、审查挑出了什么。站内看到的是 <code>docs/</code> 的镜像。</p>
-              <div class="project-list" id="project-list"></div>
-            </div>
+        <main class="page">
+          <div class="state-panel" data-state="normal">
+            <header class="page-head">
+              <h1>全栈项目</h1>
+              <div class="meta"><span>完整走完一条交付链的实战项目</span></div>
+            </header>
+            <p class="page-intro">每个项目里的文档就是交付过程本身的产物：需求怎么定、原型怎么出、架构怎么切、代码怎么写、怎么测、怎么上线、审查挑出了什么。站内看到的是 <code>docs/</code> 的镜像。</p>
+            <div class="project-list" id="project-list"></div>
+          </div>
 
-            <div class="state-panel" data-state="empty">
-              <div class="state-note">
-                <div class="state-card">
-                  <h2>还没有项目走过完整交付链</h2>
-                  <p>这一栏只放真正走完三阶段的项目——有 PRD、原型、架构、技术方案、实现记录、测试报告与三份阶段审查。宁可空着，也不拿半成品凑数。</p>
-                  <div class="state-actions">
-                    <a class="btn btn-primary" href="#/workflow/">看交付规范</a>
-                    <a class="btn btn-secondary" href="#/notes/">先读笔记</a>
-                  </div>
+          <div class="state-panel" data-state="empty">
+            <div class="state-note">
+              <div class="state-card">
+                <h2>还没有项目走过完整交付链</h2>
+                <p>这一栏只放真正走完三阶段的项目——有 PRD、原型、架构、技术方案、实现记录、测试报告与三份阶段审查。宁可空着，也不拿半成品凑数。</p>
+                <div class="state-actions">
+                  <a class="btn btn-primary" href="#/workflow/">看交付规范</a>
+                  <a class="btn btn-secondary" href="#/notes/">先读笔记</a>
                 </div>
               </div>
             </div>
-          </main>
-        </div>
+          </div>
+        </main>
       </section>

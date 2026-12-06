@@ -689,6 +689,26 @@
     line-height: 1.5;
   }
 
+  /* 全栈项目：一行一个项目，不是卡片墙 */
+  .project-list { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+  .project-row {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) 90px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    background: var(--bg-subtle);
+  }
+  .project-row:hover { border-color: var(--border); background: var(--brand-tint); }
+  .project-row.is-placeholder { opacity: 0.72; }
+  .project-name { font-weight: 600; font-size: 0.9375rem; color: var(--text); }
+  .project-state { font-size: 0.75rem; color: var(--brand); }
+  .project-row.is-placeholder .project-state { color: var(--text-56); }
+  .project-desc { font-size: 0.8125rem; color: var(--text-78); line-height: 1.6; }
+  .rule-list { margin: 10px 0 0; padding-left: 20px; font-size: 0.875rem; line-height: 1.9; color: var(--text-78); }
+
   .page {
     width: 100%;
     max-width: var(--content-max);

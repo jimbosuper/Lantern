@@ -696,6 +696,26 @@
     line-height: 1.5;
   }
 
+  /* 全栈项目：一行一个项目，不是卡片墙 */
+  .project-list { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+  .project-row {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) 90px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    background: var(--bg-subtle);
+  }
+  .project-row:hover { border-color: var(--border); background: var(--brand-tint); }
+  .project-row.is-placeholder { opacity: 0.72; }
+  .project-name { font-weight: 600; font-size: 0.9375rem; color: var(--text); }
+  .project-state { font-size: 0.75rem; color: var(--brand); }
+  .project-row.is-placeholder .project-state { color: var(--text-56); }
+  .project-desc { font-size: 0.8125rem; color: var(--text-78); line-height: 1.6; }
+  .rule-list { margin: 10px 0 0; padding-left: 20px; font-size: 0.875rem; line-height: 1.9; color: var(--text-78); }
+
   .page {
     width: 100%;
     max-width: var(--content-max);
@@ -1601,31 +1621,29 @@
           </div>
         </header>
 
-        <div class="layout">
-          <main class="page">
-            <div class="state-panel" data-state="normal">
-              <header class="page-head">
-                <h1>全栈项目</h1>
-                <div class="meta"><span>完整走完一条交付链的实战项目</span></div>
-              </header>
-              <p class="page-intro">每个项目里的文档就是交付过程本身的产物：需求怎么定、原型怎么出、架构怎么切、代码怎么写、怎么测、怎么上线、审查挑出了什么。站内看到的是 <code>docs/</code> 的镜像。</p>
-              <div class="project-list" id="project-list"></div>
-            </div>
+        <main class="page">
+          <div class="state-panel" data-state="normal">
+            <header class="page-head">
+              <h1>全栈项目</h1>
+              <div class="meta"><span>完整走完一条交付链的实战项目</span></div>
+            </header>
+            <p class="page-intro">每个项目里的文档就是交付过程本身的产物：需求怎么定、原型怎么出、架构怎么切、代码怎么写、怎么测、怎么上线、审查挑出了什么。站内看到的是 <code>docs/</code> 的镜像。</p>
+            <div class="project-list" id="project-list"></div>
+          </div>
 
-            <div class="state-panel" data-state="empty">
-              <div class="state-note">
-                <div class="state-card">
-                  <h2>还没有项目走过完整交付链</h2>
-                  <p>这一栏只放真正走完三阶段的项目——有 PRD、原型、架构、技术方案、实现记录、测试报告与三份阶段审查。宁可空着，也不拿半成品凑数。</p>
-                  <div class="state-actions">
-                    <a class="btn btn-primary" href="#/workflow/">看交付规范</a>
-                    <a class="btn btn-secondary" href="#/notes/">先读笔记</a>
-                  </div>
+          <div class="state-panel" data-state="empty">
+            <div class="state-note">
+              <div class="state-card">
+                <h2>还没有项目走过完整交付链</h2>
+                <p>这一栏只放真正走完三阶段的项目——有 PRD、原型、架构、技术方案、实现记录、测试报告与三份阶段审查。宁可空着，也不拿半成品凑数。</p>
+                <div class="state-actions">
+                  <a class="btn btn-primary" href="#/workflow/">看交付规范</a>
+                  <a class="btn btn-secondary" href="#/notes/">先读笔记</a>
                 </div>
               </div>
             </div>
-          </main>
-        </div>
+          </div>
+        </main>
       </section>
 
       <!-- ===== 屏 6 · 优质资源 ===== -->
@@ -1708,7 +1726,7 @@
           </header>
           <p class="page-intro">这一栏收 8 个认知模型。每篇独立成页，按同一结构写：它解决什么问题、怎么落到一次具体的学习动作、什么情况下不要用。</p>
           <div class="table-wrap" id="method-table"></div>
-          <p class="more-note">学习方法决定<b>怎么读</b>，<a href="#/notes/">全栈笔记</a>决定<b>读什么</b>。</p>
+          <p class="page-intro" style="margin-top:24px">学习方法决定<b>怎么读</b>，<a href="#/notes/">全栈笔记</a>决定<b>读什么</b>。</p>
         </main>
       </section>
     </div>
