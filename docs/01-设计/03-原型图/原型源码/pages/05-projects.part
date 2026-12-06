@@ -1,0 +1,54 @@
+      <!-- ===== 屏 5 · 全栈项目 ===== -->
+      <section class="screen" data-screen="projects" data-view="normal" aria-label="全栈项目" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/" class="is-active" aria-current="page">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="layout">
+          <main class="page">
+            <div class="state-panel" data-state="normal">
+              <header class="page-head">
+                <h1>全栈项目</h1>
+                <div class="meta"><span>完整走完一条交付链的实战项目</span></div>
+              </header>
+              <p class="page-intro">每个项目里的文档就是交付过程本身的产物：需求怎么定、原型怎么出、架构怎么切、代码怎么写、怎么测、怎么上线、审查挑出了什么。站内看到的是 <code>docs/</code> 的镜像。</p>
+              <div class="project-list" id="project-list"></div>
+            </div>
+
+            <div class="state-panel" data-state="empty">
+              <div class="state-note">
+                <div class="state-card">
+                  <h2>还没有项目走过完整交付链</h2>
+                  <p>这一栏只放真正走完三阶段的项目——有 PRD、原型、架构、技术方案、实现记录、测试报告与三份阶段审查。宁可空着，也不拿半成品凑数。</p>
+                  <div class="state-actions">
+                    <a class="btn btn-primary" href="#/workflow/">看交付规范</a>
+                    <a class="btn btn-secondary" href="#/notes/">先读笔记</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </section>

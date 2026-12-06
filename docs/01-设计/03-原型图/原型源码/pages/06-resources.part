@@ -1,0 +1,44 @@
+      <!-- ===== 屏 6 · 优质资源 ===== -->
+      <section class="screen" data-screen="resources" data-view="normal" aria-label="优质资源" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/" class="is-active" aria-current="page">优质资源</a>
+              <a href="#/methods/">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main class="page">
+          <header class="page-head">
+            <h1>优质资源</h1>
+            <div class="meta"><span>值得反复回看的外部资源</span></div>
+          </header>
+          <p class="page-intro">收的标准只有一条：能直接解决一个具体问题。不收藏「看起来很厉害」的东西。</p>
+          <div class="table-wrap" id="resource-table"></div>
+
+          <h2 class="section-title">收录规则</h2>
+          <ol class="rule-list">
+            <li><strong>能复现</strong>：跟着做一遍能跑通，不是只有截图。</li>
+            <li><strong>有边界</strong>：说清什么场景不要用，而不是无脑推荐。</li>
+            <li><strong>还活着</strong>：近一年有更新，或虽停止维护但机制仍值得读。</li>
+          </ol>
+        </main>
+      </section>

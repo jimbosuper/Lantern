@@ -1,0 +1,119 @@
+      <!-- ===== 屏 4 · 笔记正文 ===== -->
+      <section class="screen" data-screen="note" data-view="normal" aria-label="笔记正文" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/" class="is-active" aria-current="page">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="note-layout">
+          <aside class="sidebar" aria-label="笔记目录">
+            <div class="side-group">全栈笔记</div>
+            <ul class="side-list" id="note-sidebar-list"></ul>
+          </aside>
+
+          <main class="article">
+            <div class="state-panel" data-state="normal">
+              <header class="page-head">
+                <h1>SpringBoot应用框架</h1>
+                <div class="meta"><span>JimBo</span><span>大约 14 分钟</span><span>方向 05-后端</span></div>
+              </header>
+
+              <blockquote class="quote">
+                <p>这篇从 Spring Boot 的约定和版本边界讲起，经过工程创建、自动配置、Starter、配置与 Profile、启动流程、三层结构、Actuator，最后落到打包部署、故障排查和一个可上线的库存服务案例。</p>
+                <p>学完能独立搭建 Spring Boot 3.5 应用，解释自动配置从哪来，按环境管理配置，并用 Actuator 和日志定位启动与运行问题。</p>
+              </blockquote>
+
+              <h2 class="section-title" id="s1">一、Spring Boot 的约定与版本边界</h2>
+              <p>Spring Boot 的约定决定了一个工程「默认不用配什么」：依赖版本由 BOM 收口，Servlet 容器内嵌在应用里，配置按固定顺序加载。先把版本边界划清楚，后面的自动配置、Starter 和 Profile 才不会互相打架。</p>
+
+              <div class="table-wrap">
+                <table class="data">
+                  <caption class="sr-only">Spring Boot 版本对照</caption>
+                  <thead>
+                    <tr><th scope="col">版本</th><th scope="col">Spring Framework</th><th scope="col">Java</th><th scope="col">主要变化</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Spring Boot 3.5.x</td><td>6.2.x</td><td>17–25</td><td>存量系统主线，Jakarta EE 10</td></tr>
+                    <tr><td>Spring Boot 4.1.x</td><td>7.x</td><td>17+</td><td>当前 OSS 主线，新项目首选</td></tr>
+                    <tr><td>Spring Boot 2.7.x</td><td>5.3.x</td><td>8–17</td><td>已停止维护，不用于新项目</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h2 class="section-title" id="s2">二、创建与最小运行</h2>
+              <p>最小可运行工程只需要一个带 <code>@SpringBootApplication</code> 的启动类；依赖加好之后直接运行 main 方法，端口、日志和自动配置的结果都在这条启动路径上暴露出来。</p>
+
+              <div class="code-block">
+                <div class="code-head"><span>DemoApplication.java</span><span>Java</span></div>
+                <pre class="code-body"><code><span class="code-line"><span class="tok-ann">@SpringBootApplication</span></span><span class="code-line"><span class="tok-kw">public class</span> <span class="tok-type">DemoApplication</span> {</span><span class="code-line">    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {</span><span class="code-line">        <span class="tok-type">SpringApplication</span>.<span class="tok-fn">run</span>(<span class="tok-type">DemoApplication</span>.<span class="tok-kw">class</span>, args);</span><span class="code-line">    }</span><span class="code-line">}</span></code></pre>
+              </div>
+
+              <h2 class="section-title" id="s3">三、Mermaid 图（两种状态可切）</h2>
+              <p>正文里的 Mermaid 在构建期渲染。这一块用四态切换器分别看「加载中」与「语法错」。</p>
+              <div class="mermaid-skeleton" id="mermaid-loading" hidden aria-label="Mermaid 加载中"></div>
+              <div class="mermaid-error" id="mermaid-error" hidden>
+                <strong>图表渲染失败</strong>：第 3 行缺少结束节点 <code>end</code>。其余正文不受影响；改源库那一段再同步即可。
+              </div>
+              <p class="slow-hint">切换器里的「加载」和「错误」两态就是这两块的形态。</p>
+
+              <h2 class="section-title" id="s4">四、最佳实践案例</h2>
+              <p>最后把前面讲过的版本边界、配置管理、启动流程和排障手段收束到一个可上线的库存服务案例里，按「先划边界、再给最小验证、最后落到完整案例」的顺序走一遍。</p>
+            </div>
+
+            <div class="state-panel" data-state="loading">
+              <div class="state-note">
+                <div class="state-card">
+                  <h2>正在渲染图表</h2>
+                  <p class="slow-hint">Mermaid 在构建期生成；这里是它还没就绪时的样子，其余正文可以照常读。</p>
+                  <div class="mermaid-skeleton"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="state-panel" data-state="error">
+              <div class="state-note">
+                <div class="state-card">
+                  <h2>图表渲染失败</h2>
+                  <p>第 3 行缺少结束节点 <code>end</code>。正文其余部分正常，复制这段错误信息给作者即可。</p>
+                  <div class="mermaid-error"><strong>Mermaid 语法错误</strong>：line 3, expected 'end'</div>
+                  <div class="state-actions">
+                    <a class="btn btn-primary" href="#/note/">重试</a>
+                    <a class="btn btn-secondary" href="#/notes/">换一篇读</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+
+          <aside class="toc" aria-label="此页内容">
+            <p class="toc-label">此页内容</p>
+            <ul class="toc-list">
+              <li><a href="#s1" class="is-active">一、Spring Boot 的约定与版本边界</a></li>
+              <li><a href="#s2">二、创建与最小运行</a></li>
+              <li><a href="#s3">三、Mermaid 图</a></li>
+              <li><a href="#s4">四、最佳实践案例</a></li>
+            </ul>
+          </aside>
+        </div>
+      </section>

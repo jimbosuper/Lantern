@@ -1,0 +1,38 @@
+      <!-- ===== 屏 7 · 学习方法 ===== -->
+      <section class="screen" data-screen="methods" data-view="normal" aria-label="学习方法" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/" class="is-active" aria-current="page">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main class="page">
+          <header class="page-head">
+            <h1>学习方法</h1>
+            <div class="meta"><span>怎么学，不是学什么</span></div>
+          </header>
+          <p class="page-intro">这一栏收 8 个认知模型。每篇独立成页，按同一结构写：它解决什么问题、怎么落到一次具体的学习动作、什么情况下不要用。</p>
+          <div class="table-wrap" id="method-table"></div>
+          <p class="more-note">学习方法决定<b>怎么读</b>，<a href="#/notes/">全栈笔记</a>决定<b>读什么</b>。</p>
+        </main>
+      </section>

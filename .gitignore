@@ -5,8 +5,7 @@
 # 工作流要求：临时区整目录不入库
 docs/99-tmp/
 
-# 原型工具内部版本库与交付收据，不入库
-docs/01-设计/03-原型图/.file-versions/
+# 图纸溯源封条与交付收据：图目录里只留 .html 与同名 .delivery.json，其余不入库
 *.artifact.json
 
 # 站点工程的依赖与产物由 blog/.gitignore 负责

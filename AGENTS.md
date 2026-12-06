@@ -28,7 +28,7 @@ Lantern全栈博客/     # Git 仓库根（本地名；远端仓库仍是 studyn
 │  ├─ 04-开发/                      # 代码规范 + 技术方案 + 实现记录
 │  ├─ 05-测试/                      # 测试策略 + 测试方案 + 测试报告（无 test/ 目录）
 │  ├─ 06-运维/                      # 服务详情 + 部署拓扑 + 运维手册 + 发布记录
-│  ├─ 07-审查/                      # 审查清单 + CR1/CR2/CR3 三份阶段审查
+│  ├─ 07-审查/                      # 审查清单 + 阶段一/二/三 三份阶段审查
 │  ├─ 99-tmp/                       # 临时区，不入库
 │  ├─ 99-外部文档/                  # 对外联调资料（当前为空）
 │  ├─ 99-模板文档/                  # 同步产物：project-layout + questioning + 8 份产物模板
@@ -115,17 +115,17 @@ blog/.wrangler/
 *.log
 .DS_Store
 .openchamber/
-docs/01-设计/03-原型图/.file-versions/
 ```
 
 ## 视觉与配置约定
 
 - 站点默认浅色（`theme.ts` 中 `darkmode: "toggle"`），不要改回跟随系统
-- 内容宽度、正文居中、右侧目录宽度在 `styles/index.scss` 与 `styles/palette.scss`，改动后同时检查 1512px 与 1920px
+- 内容宽度、正文居中、右侧目录宽度在 `styles/index.scss` 与 `styles/palette.scss`，改动后同时检查 1920px 与 768px
 - 域名出现在 `theme.ts` 的 `hostname`、`author.url`、`sitemap.hostname` 三处，换域名要一起改
 - 首页内容在 `src/index.md`，样式限定在 `.home-aurora` 作用域内，不要写成全局选择器
 - `notes/index.md` 由 `scripts/gen-notes-index.mjs` 生成，**禁止手改**；要改样式就改脚本
 - `notes/`、`workflow/` 与 `projects/01-Lantern全栈博客/0N-*` 七个角色目录是同步产物，**禁止手改**
+- **原型是功能演示版**：交付物只有 `docs/01-设计/03-原型图/index.html` 一个 html；源码分片在 `原型源码/`（`base.css` / `data.js` / `ui.js` / `pages/*.part` / `build.py`），改源码后跑 `python3 …/build.py` 重新生成，**不许手改 index.html**
 - `projects/00-内容导读`（即 `projects/README.md`，带 `permalink`）、`projects/01-Lantern全栈博客/{index,00-项目介绍}.md` 是手写
 
 ## 部署约定
@@ -149,7 +149,7 @@ docs/01-设计/03-原型图/.file-versions/
 
 `docs/` 是「全栈项目」栏目的内容源，会被读者直接看到，所以按**已交付**的口径写：
 
-- 状态只写实际值：`已放行 · JimBo · <日期>`、`已通过（CR1，第 1 轮）`。不写「待确认」「待验收」「未验证」这类过程态
+- 状态只写实际值：`已放行 · JimBo · <日期>`、`已通过（阶段一审查，第 1 轮）`。不写「待确认」「待验收」「未验证」这类过程态
 - 链上产物文首必须有 `> **放行**：` 行；项目级产物只写 `最后更新`；审查报告不设放行行，只在裁决里写「通过 / 退回修改」
 - 产物写完就是完整产物，不写「事后补」「事后归纳」「当时没留下」这类自述
 - 缺的产物要在 `docs/README.md` 第六节「本项目不适用的产物」与项目 `00-项目介绍` 里逐条说明理由，**不留下没解释的空位**

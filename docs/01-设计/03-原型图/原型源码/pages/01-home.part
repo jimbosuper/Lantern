@@ -1,0 +1,59 @@
+      <!-- ===== 屏 1 · 首页 ===== -->
+      <section class="screen is-active" data-screen="home" data-view="normal" aria-label="首页">
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/" class="is-active" aria-current="page">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main>
+          <div class="home-wrap">
+            <section class="hero">
+              <div class="avatar" role="img" aria-label="JimBo 头像占位">
+                <span class="avatar-mono" aria-hidden="true">J</span>
+              </div>
+              <div class="hero-copy">
+                <h1>JimBo的米奇妙妙屋</h1>
+                <p class="hero-sub">从指令到上线，从笔记到交付，你所知的一切</p>
+                <div class="hero-actions">
+                  <a class="btn btn-primary" href="#/notes/">开始读笔记</a>
+                  <a class="btn btn-secondary" href="#/projects/">全栈项目</a>
+                  <a class="btn btn-secondary" href="#/workflow/">Agent 工作流</a>
+                </div>
+              </div>
+            </section>
+
+            <section class="card-grid" id="home-cards" aria-label="方向入口"></section>
+
+            <section class="about">
+              <h2>米奇妙妙屋想解决什么？</h2>
+              <p>网上讲一个技术的文章很多，但大多停在「它能做什么」，很少回答真正卡住人的三件事：装好了怎么确认真的能用、出了事第一条命令敲什么、放到真实项目里边界在哪。</p>
+              <p>所以这里不写名词百科，按一条完整的交付链铺开：计算机基础 → 产品 → 设计 → 架构 → 前端/后端 → 测试 → 运维 → 移动端 → 大模型，219 篇，每个环节都能看到上游要什么、下游怎么接。</p>
+              <p>每一篇都按同一套结构写：先划边界，再给最小可运行验证，最后落到一个完整案例。看完能从「听说过」变成「敢在项目里用，坏了知道先看哪」。</p>
+              <p>开发编码只占正规项目的 20%，AI 至今没能高质量完成工程，本质仍是黑盒祈祷编程。与其追 Harness、Skills 这类几个月迭代一次的中间产物，不如把精力放在企业级规范开发流程上——Agent 工作流把产品、设计、架构、开发、测试、审查、运维七个角色和分阶段的门写成了可执行的规则，让 AI 的输出有人复核、有门把关，而不是自己写自己签字。</p>
+            </section>
+          </div>
+        </main>
+
+        <footer class="site-footer">CC BY-NC-SA 4.0 ｜Copyright © 2026 JimBo</footer>
+      </section>

@@ -1,0 +1,64 @@
+      <!-- ===== 屏 3 · Agent 工作流目录 ===== -->
+      <section class="screen" data-screen="workflow" data-view="normal" aria-label="Agent 工作流目录" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/" class="is-active" aria-current="page">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="layout">
+          <aside class="sidebar" aria-label="Agent 工作流目录">
+            <div class="side-group">Agent 工作流</div>
+            <ul class="side-list" id="workflow-sidebar-list"></ul>
+          </aside>
+
+          <main class="page">
+            <div class="state-panel" data-state="normal">
+              <header class="page-head">
+                <h1>Agent 工作流目录</h1>
+              </header>
+              <p class="lead">一套「AI + 人」的端到端交付规范：三阶段、四道门、六个停点、七个岗位角色，把人和 AI 的分工钉死。</p>
+              <p class="lead-sub">下表是全部 7 份文档，点标题进正文；左侧边栏是同一套顺序。</p>
+              <div class="table-wrap" id="workflow-table"></div>
+              <p class="table-note">1–3 是全局的，装一次；4 每个项目装一次；5、6 查用。</p>
+            </div>
+
+            <div class="state-panel" data-state="error">
+              <div class="state-note">
+                <div class="state-card">
+                  <h2>工作流文档没有同步进来</h2>
+                  <p>目录为空，因为构建时没找到 <code>fullstack-workflow/backup-docs</code>。线上构建不跑同步，所以这份产物必须是提交进仓库的。</p>
+                  <ul class="err-list">
+                    <li>本机：<code>npm run sync</code> 后重新构建</li>
+                    <li>线上：检查 <code>blog/src/workflow/</code> 是否已提交</li>
+                  </ul>
+                  <div class="state-actions">
+                    <a class="btn btn-primary" href="#/workflow/">重试</a>
+                    <a class="btn btn-secondary" href="#/notes/">先读笔记</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </section>

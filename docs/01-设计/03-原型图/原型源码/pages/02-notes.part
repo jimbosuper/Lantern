@@ -1,0 +1,77 @@
+      <!-- ===== 屏 2 · 笔记目录 ===== -->
+      <section class="screen" data-screen="notes" data-view="normal" aria-label="笔记目录" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/" class="is-active" aria-current="page">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="layout">
+          <aside class="sidebar" aria-label="笔记目录">
+            <div class="side-group">全栈笔记</div>
+            <ul class="side-list" id="notes-sidebar-list"></ul>
+          </aside>
+
+          <main class="page page-notes">
+            <div class="state-panel" data-state="normal">
+              <header class="page-head">
+                <h1>全栈笔记目录</h1>
+                <div class="meta"><span>JimBo</span><span>大约 22 分钟</span></div>
+              </header>
+              <p class="page-intro">全站共 10 个方向、63 个章节、219 篇笔记，按一条完整的交付链顺序排开，每个环节都能看到上游要什么、下游怎么接。</p>
+
+              <h2 class="section-title">总览</h2>
+              <div class="table-wrap" id="notes-overview"></div>
+
+              <h2 class="section-title">明细</h2>
+              <div id="notes-detail"></div>
+            </div>
+
+            <div class="state-panel" data-state="empty">
+              <div class="state-note">
+                <div class="state-card">
+                  <h2>这个方向还没有笔记</h2>
+                  <p>你点进来的方向下暂时没有 Markdown 文件，所以这里是空的——不是加载失败。目录按磁盘生成，源库里建了文件，这里就会自己出现。</p>
+                  <div class="state-actions">
+                    <a class="btn btn-primary" href="#/notes/">看其他方向</a>
+                    <a class="btn btn-secondary" href="#/note/">去读一篇现成的</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="state-panel" data-state="loading">
+              <div class="state-note">
+                <div class="state-card">
+                  <h2>正在读取目录</h2>
+                  <p class="slow-hint">通常不到一秒。超过 15 秒还没出来，说明同步脚本卡住了，去看构建日志。</p>
+                  <div class="skeleton-line w60"></div>
+                  <div class="skeleton-line w80"></div>
+                  <div class="skeleton-line w40"></div>
+                  <div class="skeleton-line w80"></div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </section>

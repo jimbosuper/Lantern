@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>妙妙屋 · 高保真静态原型</title>
+<title>Lantern 全栈博客 · 功能演示原型</title>
 <style>
+
   :root {
     --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "PingFang SC", sans-serif;
     --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
@@ -231,10 +232,11 @@
   }
 
   .app[data-device="mobile"] .stage { padding: 16px; }
+  .app[data-device="tablet"] .stage { padding: 20px; }
 
   .frame {
     width: 100%;
-    max-width: 1440px;
+    max-width: 1920px;
     height: 100%;
     overflow-x: hidden;
     overflow-y: auto;
@@ -243,8 +245,9 @@
     position: relative;
   }
 
+  .app[data-device="tablet"] .frame { width: 768px; max-width: 100%; border-radius: 14px; box-shadow: var(--frame-shadow), 0 0 0 1px var(--border); }
   .app[data-device="mobile"] .frame {
-    width: 375px;
+    width: 390px;
     max-width: 100%;
     border-radius: 18px;
     box-shadow: var(--frame-shadow), 0 0 0 1px var(--border);
@@ -368,6 +371,8 @@
   .nav-search:hover { background: var(--bg-subtle); color: var(--text); }
 
   .search-keys { display: flex; gap: 2px; }
+
+  .dir-desc { margin: 0; font-size: 0.8125rem; line-height: 1.6; color: var(--text-78); }
 
   .search-keys kbd {
     min-width: 20px;
@@ -1098,6 +1103,14 @@
     table.data td { padding: 9px 11px; }
   }
 
+  @media (max-width: 1180px) {
+    .proto-bar { flex-wrap: wrap; height: auto; padding: 6px 10px; gap: 6px; }
+    .proto-tabs { order: 1; }
+    .proto-states { order: 2; margin-left: 0; }
+    .proto-device { order: 3; margin-left: 0; }
+    .proto-device button { padding: 5px 8px; font-size: 0.75rem; }
+  }
+
   @media (max-width: 720px) {
     .proto-brand { display: none; }
     .proto-bar { gap: 8px; padding: 0 8px; }
@@ -1117,50 +1130,148 @@
       scroll-behavior: auto !important;
     }
   }
+
+  /* ---------- 深色令牌（手动切换，不跟随系统） ---------- */
+  [data-theme="dark"] {
+    --white: #1b1b1f;
+    --bg: #1b1b1f;
+    --bg-subtle: #202127;
+    --text: #ebebf5db;
+    --text-78: rgba(235, 235, 245, 0.78);
+    --text-56: rgba(235, 235, 245, 0.56);
+    --brand: #56c392;
+    --brand-hover: #6fdda8;
+    --brand-solid: #3fb37f;
+    --brand-tint: rgba(86, 195, 146, 0.12);
+    --brand-tint-strong: rgba(86, 195, 146, 0.2);
+    --border: #3c3f44;
+    --divider: #2e2e32;
+    --hover-tint: rgba(235, 235, 245, 0.06);
+    --gradient-text: linear-gradient(92deg, #6ee7b7 0%, #7ab8ff 55%, #c4a6ff 100%);
+    --glass-bg: rgba(32, 33, 39, 0.62);
+    --glass-shadow: 0 0 0 1px #3c3f44, 0 1px 2px rgba(0, 0, 0, 0.3);
+    --card-hover-shadow: 0 0 0 1px #4a4d54, 0 8px 20px rgba(0, 0, 0, 0.35);
+    --aurora-grid: rgba(235, 235, 245, 0.055);
+    --aurora-green: rgba(110, 231, 183, 0.2);
+    --aurora-blue: rgba(122, 184, 255, 0.18);
+    --aurora-purple: rgba(196, 166, 255, 0.15);
+    --nav-bg: rgba(27, 27, 31, 0.9);
+    --stage-bg: #111113;
+    --code-bg: #16161a;
+    --code-text: #d7d7e0;
+    --shimmer-base: #202127;
+    --shimmer-sweep: #2a2b31;
+    --danger-text: #f2a1a1;
+    --danger-border: #5b3333;
+    --danger-bg: #2a1c1c;
+  }
+
+  /* ---------- 四态 ---------- */
+  .state-panel { display: none; }
+  .screen[data-view="normal"] .state-panel[data-state="normal"],
+  .screen[data-view="empty"] .state-panel[data-state="empty"],
+  .screen[data-view="loading"] .state-panel[data-state="loading"],
+  .screen[data-view="error"] .state-panel[data-state="error"] { display: block; }
+
+  .state-note {
+    margin: 0 auto;
+    max-width: var(--content-max);
+    padding: 28px 24px 0;
+  }
+  .state-card {
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    padding: 24px 22px;
+  }
+  .state-card h2 { margin: 0 0 8px; font-size: 1.0625rem; }
+  .state-card p { margin: 0 0 14px; color: var(--text-78); font-size: 0.875rem; line-height: 1.7; }
+  .state-card .state-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .state-card .btn { font-size: 0.8125rem; }
+  .skeleton-line { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--shimmer-base) 25%, var(--shimmer-sweep) 37%, var(--shimmer-base) 63%); background-size: 400% 100%; animation: shimmer 1.4s ease-in-out infinite; margin: 10px 0; }
+  .skeleton-line.w60 { width: 60%; }
+  .skeleton-line.w80 { width: 80%; }
+  .skeleton-line.w40 { width: 40%; }
+  .slow-hint { font-size: 0.8125rem; color: var(--text-56); }
+  .err-list { margin: 0; padding-left: 18px; color: var(--text-78); font-size: 0.8125rem; line-height: 1.7; }
+
+  /* ---------- 原型工具条：四态 chip ---------- */
+  .proto-states { display: flex; gap: 2px; margin-left: auto; background: var(--bg-subtle); border: 1px solid var(--divider); border-radius: 999px; padding: 3px; }
+  .proto-states button { border: 0; background: transparent; color: var(--text-56); font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; cursor: pointer; font-family: inherit; }
+  .proto-states button.is-active { background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--divider); }
+  .proto-states button:hover { color: var(--text); }
+
+  /* ---------- 搜索面板 ---------- */
+  .search-layer { position: fixed; inset: 0; background: rgba(20, 20, 24, 0.38); display: none; z-index: 40; }
+  .search-layer.is-open { display: flex; align-items: flex-start; justify-content: center; padding-top: 12vh; }
+  .search-panel { width: 520px; max-width: calc(100% - 32px); background: var(--bg); border-radius: 12px; border: 1px solid var(--divider); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28); overflow: hidden; }
+  .search-input { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--divider); }
+  .search-input input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--text); font-family: inherit; font-size: 0.9375rem; }
+  .search-input kbd { font-size: 0.6875rem; color: var(--text-56); border: 1px solid var(--divider); border-radius: 4px; padding: 1px 5px; }
+  .search-results { max-height: 300px; overflow: auto; padding: 6px; }
+  .search-item { display: block; padding: 8px 10px; border-radius: 6px; color: var(--text); font-size: 0.8125rem; }
+  .search-item:hover, .search-item.is-active { background: var(--brand-tint); }
+  .search-item small { color: var(--text-56); margin-left: 6px; }
+  .search-empty { padding: 16px; font-size: 0.8125rem; color: var(--text-56); }
+
+  /* ---------- 侧栏展开 / 收起 ---------- */
+  .side-list ul { display: none; }
+  .side-list li.is-open > ul { display: block; }
+  .side-item { cursor: pointer; }
+
 </style>
 </head>
 <body>
 <div class="app" data-device="desktop">
 
   <div class="proto-bar">
-    <div class="proto-brand"><span class="proto-j" aria-hidden="true">J</span>妙妙屋 · 高保真原型</div>
+    <div class="proto-brand"><span class="proto-j" aria-hidden="true">J</span>Lantern 全栈博客 · 功能演示</div>
     <nav class="proto-tabs" aria-label="原型页面切换">
       <button type="button" class="proto-tab is-active" data-target="home" aria-pressed="true">首页</button>
       <button type="button" class="proto-tab" data-target="notes" aria-pressed="false">笔记目录</button>
       <button type="button" class="proto-tab" data-target="workflow" aria-pressed="false">工作流目录</button>
       <button type="button" class="proto-tab" data-target="note" aria-pressed="false">笔记正文</button>
+      <button type="button" class="proto-tab" data-target="projects" aria-pressed="false">全栈项目</button>
+      <button type="button" class="proto-tab" data-target="resources" aria-pressed="false">优质资源</button>
+      <button type="button" class="proto-tab" data-target="methods" aria-pressed="false">学习方法</button>
     </nav>
+    <div class="proto-states" role="group" aria-label="四态切换">
+      <button type="button" data-target="home" data-state="normal" class="is-active" aria-pressed="true">正常</button>
+      <button type="button" data-target="notes" data-state="empty" aria-pressed="false" style="display:none">空</button>
+      <button type="button" data-target="notes" data-state="loading" aria-pressed="false" style="display:none">加载</button>
+      <button type="button" data-target="workflow" data-state="error" aria-pressed="false" style="display:none">错误</button>
+    </div>
     <div class="proto-device" role="group" aria-label="预览宽度">
-      <button type="button" data-device="desktop" class="is-active" aria-pressed="true">桌面 1440</button>
-      <button type="button" data-device="mobile" aria-pressed="false">手机 375</button>
+      <button type="button" data-device="desktop" class="is-active" aria-pressed="true">桌面 1920</button>
+      <button type="button" data-device="tablet" aria-pressed="false">平板 768</button>
+      <button type="button" data-device="mobile" aria-pressed="false">手机 390</button>
     </div>
   </div>
 
   <div class="stage">
     <div class="frame" id="frame">
-
       <!-- ===== 屏 1 · 首页 ===== -->
-      <section class="screen is-active" data-screen="home" aria-label="首页">
+      <section class="screen is-active" data-screen="home" data-view="normal" aria-label="首页">
         <header class="site-topbar">
           <div class="nav-inner">
-            <a class="brand" href="#" aria-label="JimBo的米奇妙妙屋 首页">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
               <span class="brand-mark" aria-hidden="true">J</span>
               <span class="brand-name">JimBo的米奇妙妙屋</span>
             </a>
             <nav class="site-nav" aria-label="主导航">
-              <a href="#" class="is-active" aria-current="page">首页</a>
-              <a href="#">全栈笔记</a>
-              <a href="#">全栈项目</a>
-              <a href="#">Agent工作流</a>
-              <a href="#">优质资源</a>
-              <a href="#">学习方法</a>
+              <a href="#/" class="is-active" aria-current="page">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
             </nav>
             <div class="nav-actions">
               <button class="nav-search" type="button" aria-label="搜索">
                 <span>搜索</span>
                 <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
               </button>
-              <button class="nav-theme" type="button" aria-label="切换主题">
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
               </button>
             </div>
@@ -1177,106 +1288,21 @@
                 <h1>JimBo的米奇妙妙屋</h1>
                 <p class="hero-sub">从指令到上线，从笔记到交付，你所知的一切</p>
                 <div class="hero-actions">
-                  <a class="btn btn-primary" href="#">开始读笔记</a>
-                  <a class="btn btn-secondary" href="#">全栈项目</a>
-                  <a class="btn btn-secondary" href="#">Agent 工作流</a>
+                  <a class="btn btn-primary" href="#/notes/">开始读笔记</a>
+                  <a class="btn btn-secondary" href="#/projects/">全栈项目</a>
+                  <a class="btn btn-secondary" href="#/workflow/">Agent 工作流</a>
                 </div>
               </div>
             </section>
 
-            <section class="card-grid" aria-label="笔记方向">
-              <a class="dir-card" href="#">
-                <span class="dir-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>
-                </span>
-                <h3>计算机基础</h3>
-                <p>数据结构、组成原理、操作系统、网络、软件工程。</p>
-              </a>
-              <a class="dir-card" href="#">
-                <span class="dir-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>
-                </span>
-                <h3>产品</h3>
-                <p>需求与验收、规划与增长、商业化与 B 端、AI 产品。</p>
-              </a>
-              <a class="dir-card" href="#">
-                <span class="dir-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4.5-1.2L19 8.3a2.2 2.2 0 0 0-3.1-3.1L5.2 15.5 4 20z"/><path d="M14.5 6.5l3 3"/></svg>
-                </span>
-                <h3>设计</h3>
-                <p>视觉与规范、交互与设计系统、多端可用性、Figma 交付。</p>
-              </a>
-              <a class="dir-card" href="#">
-                <span class="dir-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5" rx="1"/><rect x="3" y="16" width="6" height="5" rx="1"/><rect x="15" y="16" width="6" height="5" rx="1"/><path d="M12 8v4M6 16v-4h12v4"/></svg>
-                </span>
-                <h3>架构</h3>
-                <p>架构决策与 ADR、领域边界、分布式一致性、容量与容灾。</p>
-              </a>
-              <a class="dir-card" href="#">
-                <span class="dir-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5M13 5l-2 14"/></svg>
-                </span>
-                <h3>前端</h3>
-                <p>HTML/CSS/TS、Vue3、React19、工程化、测试、性能与安全。</p>
-              </a>
-              <a class="dir-card" href="#">
-                <span class="dir-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
-                </span>
-                <h3>后端</h3>
-                <p>Java、Python、Go、C++、Rust，加数据库、中间件与 API。</p>
-              </a>
-              <a class="dir-card" href="#">
-                <span class="dir-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6l-5 9a1.8 1.8 0 0 0 1.6 3h10.8A1.8 1.8 0 0 0 19 18l-5-9V3"/><path d="M7.5 14h9"/></svg>
-                </span>
-                <h3>测试</h3>
-                <p>策略与用例、单元与集成、接口与 E2E、性能与安全、CI 治理。</p>
-              </a>
-              <a class="dir-card" href="#">
-                <span class="dir-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></svg>
-                </span>
-                <h3>运维</h3>
-                <p>Linux、Docker 与 K8s、Nginx、CI/CD、可观测性、故障复盘。</p>
-              </a>
-              <a class="dir-card" href="#">
-                <span class="dir-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>
-                </span>
-                <h3>移动端</h3>
-                <p>Android、iOS、鸿蒙、Flutter、RN、uni-app、H5 与集成。</p>
-              </a>
-              <a class="dir-card" href="#">
-                <span class="dir-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8L12 3z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8.8-2z"/></svg>
-                </span>
-                <h3>大模型</h3>
-                <p>模型接入、Prompt 与结构化、RAG、Agent、Spring AI、AI 安全。</p>
-              </a>
-              <a class="dir-card" href="#">
-                <span class="dir-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5z"/></svg>
-                </span>
-                <h3>优质资源</h3>
-                <p>开源项目、代码规范、学习文档、实用网站。</p>
-              </a>
-              <a class="dir-card" href="#">
-                <span class="dir-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9.5L12 5l9 4.5-9 4.5-9-4.5z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4.5M21 9.5V14"/></svg>
-                </span>
-                <h3>学习方法</h3>
-                <p>学习金字塔、布鲁姆层级、费曼学习、刻意练习。</p>
-              </a>
-            </section>
+            <section class="card-grid" id="home-cards" aria-label="方向入口"></section>
 
             <section class="about">
               <h2>米奇妙妙屋想解决什么？</h2>
               <p>网上讲一个技术的文章很多，但大多停在「它能做什么」，很少回答真正卡住人的三件事：装好了怎么确认真的能用、出了事第一条命令敲什么、放到真实项目里边界在哪。</p>
               <p>所以这里不写名词百科，按一条完整的交付链铺开：计算机基础 → 产品 → 设计 → 架构 → 前端/后端 → 测试 → 运维 → 移动端 → 大模型，219 篇，每个环节都能看到上游要什么、下游怎么接。</p>
               <p>每一篇都按同一套结构写：先划边界，再给最小可运行验证，最后落到一个完整案例。看完能从「听说过」变成「敢在项目里用，坏了知道先看哪」。</p>
-              <p>开发编码只占正规项目的 20%，AI 至今没能高质量完成工程，本质仍是黑盒祈祷编程。与其追 Harness、Skills 这类几个月迭代一次的中间产物，不如把精力放在企业级规范开发流程上——Agent 工作流把产品、设计、架构、开发、测试、审查、运维七个角色和八道门写成了可执行的规则，让 AI 的输出有人复核、有门把关，而不是自己写自己签字。</p>
+              <p>开发编码只占正规项目的 20%，AI 至今没能高质量完成工程，本质仍是黑盒祈祷编程。与其追 Harness、Skills 这类几个月迭代一次的中间产物，不如把精力放在企业级规范开发流程上——Agent 工作流把产品、设计、架构、开发、测试、审查、运维七个角色和分阶段的门写成了可执行的规则，让 AI 的输出有人复核、有门把关，而不是自己写自己签字。</p>
             </section>
           </div>
         </main>
@@ -1285,27 +1311,27 @@
       </section>
 
       <!-- ===== 屏 2 · 笔记目录 ===== -->
-      <section class="screen" data-screen="notes" aria-label="笔记目录" hidden>
+      <section class="screen" data-screen="notes" data-view="normal" aria-label="笔记目录" hidden>
         <header class="site-topbar">
           <div class="nav-inner">
-            <a class="brand" href="#" aria-label="JimBo的米奇妙妙屋 首页">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
               <span class="brand-mark" aria-hidden="true">J</span>
               <span class="brand-name">JimBo的米奇妙妙屋</span>
             </a>
             <nav class="site-nav" aria-label="主导航">
-              <a href="#">首页</a>
-              <a href="#" class="is-active" aria-current="page">全栈笔记</a>
-              <a href="#">全栈项目</a>
-              <a href="#">Agent工作流</a>
-              <a href="#">优质资源</a>
-              <a href="#">学习方法</a>
+              <a href="#/">首页</a>
+              <a href="#/notes/" class="is-active" aria-current="page">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
             </nav>
             <div class="nav-actions">
               <button class="nav-search" type="button" aria-label="搜索">
                 <span>搜索</span>
                 <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
               </button>
-              <button class="nav-theme" type="button" aria-label="切换主题">
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
               </button>
             </div>
@@ -1315,139 +1341,75 @@
         <div class="layout">
           <aside class="sidebar" aria-label="笔记目录">
             <div class="side-group">全栈笔记</div>
-            <ul class="side-list">
-              <li><a class="side-item is-active" href="#" aria-current="page">00-内容导读<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">00-计算机基础<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">01-产品<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">02-设计<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">03-架构<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">04-前端<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">05-后端<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">06-测试<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">07-运维<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">08-移动端<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">09-大模型<span class="chev" aria-hidden="true">›</span></a></li>
-            </ul>
+            <ul class="side-list" id="notes-sidebar-list"></ul>
           </aside>
 
           <main class="page page-notes">
-            <header class="page-head">
-              <h1>全栈笔记目录</h1>
-              <div class="meta"><span>JimBo</span><span>大约 22 分钟</span></div>
-            </header>
-            <p class="page-intro">全站共 10 个方向、63 个章节、219 篇笔记，按一条完整的交付链顺序排开，每个环节都能看到上游要什么、下游怎么接。</p>
+            <div class="state-panel" data-state="normal">
+              <header class="page-head">
+                <h1>全栈笔记目录</h1>
+                <div class="meta"><span>JimBo</span><span>大约 22 分钟</span></div>
+              </header>
+              <p class="page-intro">全站共 10 个方向、63 个章节、219 篇笔记，按一条完整的交付链顺序排开，每个环节都能看到上游要什么、下游怎么接。</p>
 
-            <h2 class="section-title">总览</h2>
-            <div class="table-wrap">
-              <table class="data">
-                <caption class="sr-only">全栈笔记方向总览</caption>
-                <thead>
-                  <tr><th scope="col">方向</th><th scope="col" class="num">篇数</th><th scope="col" class="num">章节</th><th scope="col">覆盖</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>00-计算机基础</td><td class="num">34</td><td class="num">5</td><td>01–05</td></tr>
-                  <tr><td>01-产品</td><td class="num">9</td><td class="num">4</td><td>01–04</td></tr>
-                  <tr><td>02-设计</td><td class="num">8</td><td class="num">4</td><td>01–04</td></tr>
-                  <tr><td>03-架构</td><td class="num">14</td><td class="num">5</td><td>01–05</td></tr>
-                  <tr><td>04-前端</td><td class="num">25</td><td class="num">8</td><td>01–08</td></tr>
-                  <tr><td>05-后端</td><td class="num">74</td><td class="num">9</td><td>01–09</td></tr>
-                  <tr><td>06-测试</td><td class="num">10</td><td class="num">7</td><td>01–07</td></tr>
-                  <tr><td>07-运维</td><td class="num">18</td><td class="num">7</td><td>01–07</td></tr>
-                  <tr><td>08-移动端</td><td class="num">12</td><td class="num">7</td><td>01–07</td></tr>
-                  <tr><td>09-大模型</td><td class="num">15</td><td class="num">7</td><td>01–07</td></tr>
-                  <tr class="total"><td>合计</td><td class="num">219</td><td class="num">63</td><td>10 个方向 · 63 章</td></tr>
-                </tbody>
-              </table>
+              <h2 class="section-title">总览</h2>
+              <div class="table-wrap" id="notes-overview"></div>
+
+              <h2 class="section-title">明细</h2>
+              <div id="notes-detail"></div>
             </div>
 
-            <h2 class="section-title">明细</h2>
-
-            <section class="detail-block">
-              <div class="detail-head"><h3>00-计算机基础</h3><span>34 篇 · 5 章</span></div>
-              <div class="table-wrap">
-                <table class="data">
-                  <caption class="sr-only">00-计算机基础 明细</caption>
-                  <thead>
-                    <tr><th scope="col">章节</th><th scope="col" class="num">篇数</th><th scope="col">篇目</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>01-数据结构</td>
-                      <td class="num">8</td>
-                      <td><a href="#">01-绪论</a><span class="sep"> · </span><a href="#">02-线性表</a><span class="sep"> · </span><a href="#">03-栈、队列、数组</a><span class="sep"> · </span><a href="#">04-字符串</a><span class="sep"> · </span><a href="#">05-树与二叉树</a><span class="sep"> · </span><a href="#">06-图</a><span class="sep"> · </span><a href="#">07-查找</a><span class="sep"> · </span><a href="#">08-排序</a></td>
-                    </tr>
-                    <tr><td>02-计算机组成原理</td><td class="num">6</td><td><span class="dash">—</span></td></tr>
-                    <tr><td>03-操作系统</td><td class="num">5</td><td><span class="dash">—</span></td></tr>
-                    <tr><td>04-计算机网络</td><td class="num">6</td><td><span class="dash">—</span></td></tr>
-                    <tr><td>05-软件工程</td><td class="num">9</td><td><span class="dash">—</span></td></tr>
-                  </tbody>
-                </table>
+            <div class="state-panel" data-state="empty">
+              <div class="state-note">
+                <div class="state-card">
+                  <h2>这个方向还没有笔记</h2>
+                  <p>你点进来的方向下暂时没有 Markdown 文件，所以这里是空的——不是加载失败。目录按磁盘生成，源库里建了文件，这里就会自己出现。</p>
+                  <div class="state-actions">
+                    <a class="btn btn-primary" href="#/notes/">看其他方向</a>
+                    <a class="btn btn-secondary" href="#/note/">去读一篇现成的</a>
+                  </div>
+                </div>
               </div>
-            </section>
+            </div>
 
-            <section class="detail-block">
-              <div class="detail-head"><h3>05-后端</h3><span>74 篇 · 9 章</span></div>
-              <div class="table-wrap">
-                <table class="data">
-                  <caption class="sr-only">05-后端 明细</caption>
-                  <thead>
-                    <tr><th scope="col">章节</th><th scope="col" class="num">篇数</th><th scope="col">篇目</th></tr>
-                  </thead>
-                  <tbody>
-                    <tr>
-                      <td>01-Java</td>
-                      <td class="num">20</td>
-                      <td>
-                        <div class="subtoc">
-                          <span>01-Java语法 <i>(3)</i></span>
-                          <span>02-Java常用库 <i>(3)</i></span>
-                          <span>03-Java工程化 <i>(1)</i></span>
-                          <span>04-Java数据库 <i>(1)</i></span>
-                          <span>05-Java常用框架 <i>(6)</i></span>
-                          <span>06-Java微服务 <i>(6)</i></span>
-                        </div>
-                      </td>
-                    </tr>
-                    <tr><td>02-Python</td><td class="num">10</td><td><span class="dash">—</span></td></tr>
-                    <tr><td>03-Go</td><td class="num">13</td><td><span class="dash">—</span></td></tr>
-                    <tr><td>04-Cpp</td><td class="num">6</td><td><span class="dash">—</span></td></tr>
-                    <tr><td>05-Rust</td><td class="num">9</td><td><span class="dash">—</span></td></tr>
-                    <tr><td>06-数据库</td><td class="num">5</td><td><span class="dash">—</span></td></tr>
-                    <tr><td>07-中间件</td><td class="num">6</td><td><span class="dash">—</span></td></tr>
-                    <tr><td>08-Web与API</td><td class="num">3</td><td><span class="dash">—</span></td></tr>
-                    <tr><td>09-安全</td><td class="num">2</td><td><span class="dash">—</span></td></tr>
-                  </tbody>
-                </table>
+            <div class="state-panel" data-state="loading">
+              <div class="state-note">
+                <div class="state-card">
+                  <h2>正在读取目录</h2>
+                  <p class="slow-hint">通常不到一秒。超过 15 秒还没出来，说明同步脚本卡住了，去看构建日志。</p>
+                  <div class="skeleton-line w60"></div>
+                  <div class="skeleton-line w80"></div>
+                  <div class="skeleton-line w40"></div>
+                  <div class="skeleton-line w80"></div>
+                </div>
               </div>
-            </section>
-
-            <p class="more-note">… 其余 8 个方向明细从略 …</p>
+            </div>
           </main>
         </div>
       </section>
 
       <!-- ===== 屏 3 · Agent 工作流目录 ===== -->
-      <section class="screen" data-screen="workflow" aria-label="Agent 工作流目录" hidden>
+      <section class="screen" data-screen="workflow" data-view="normal" aria-label="Agent 工作流目录" hidden>
         <header class="site-topbar">
           <div class="nav-inner">
-            <a class="brand" href="#" aria-label="JimBo的米奇妙妙屋 首页">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
               <span class="brand-mark" aria-hidden="true">J</span>
               <span class="brand-name">JimBo的米奇妙妙屋</span>
             </a>
             <nav class="site-nav" aria-label="主导航">
-              <a href="#">首页</a>
-              <a href="#">全栈笔记</a>
-              <a href="#">全栈项目</a>
-              <a href="#" class="is-active" aria-current="page">Agent工作流</a>
-              <a href="#">优质资源</a>
-              <a href="#">学习方法</a>
+              <a href="#/">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/" class="is-active" aria-current="page">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
             </nav>
             <div class="nav-actions">
               <button class="nav-search" type="button" aria-label="搜索">
                 <span>搜索</span>
                 <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
               </button>
-              <button class="nav-theme" type="button" aria-label="切换主题">
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
               </button>
             </div>
@@ -1457,68 +1419,62 @@
         <div class="layout">
           <aside class="sidebar" aria-label="Agent 工作流目录">
             <div class="side-group">Agent 工作流</div>
-            <ul class="side-list">
-              <li><a class="side-item is-active" href="#" aria-current="page">00-内容导读<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">01-全局AGENTS模板<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">02-subagent模板<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">03-skill与mcp模板<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">04-项目AGENTS模板<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">05-docs文档模板<span class="chev" aria-hidden="true">›</span></a></li>
-              <li><a class="side-item" href="#">06-项目目录模板<span class="chev" aria-hidden="true">›</span></a></li>
-            </ul>
+            <ul class="side-list" id="workflow-sidebar-list"></ul>
           </aside>
 
           <main class="page">
-            <header class="page-head">
-              <h1>Agent 工作流目录</h1>
-            </header>
-            <p class="lead">一套「AI + 人」的端到端交付规范：七个岗位角色、八道门，把人和 AI 的分工钉死。</p>
-            <p class="lead-sub">下表是全部 7 份文档，点标题进正文；左侧边栏是同一套顺序。</p>
-
-            <div class="table-wrap">
-              <table class="data">
-                <caption class="sr-only">Agent 工作流文档清单</caption>
-                <thead>
-                  <tr><th scope="col" class="num">#</th><th scope="col">文档</th><th scope="col">装到哪</th><th scope="col">讲什么</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td class="num">0</td><td><a href="#">00-内容导读</a></td><td>读完就懂</td><td>装什么、怎么让 AI 装、装完怎么用</td></tr>
-                  <tr><td class="num">1</td><td><a href="#">01-全局AGENTS模板</a></td><td><code>~/.config/opencode/AGENTS.md</code></td><td>行为底线、任务分级、八道门</td></tr>
-                  <tr><td class="num">2</td><td><a href="#">02-subagent模板</a></td><td>拆成 7 个文件进 <code>agents/</code></td><td>七个角色的系统提示词</td></tr>
-                  <tr><td class="num">3</td><td><a href="#">03-skill与mcp模板</a></td><td>按表装配</td><td>每角色用哪个 skill、连哪个 MCP</td></tr>
-                  <tr><td class="num">4</td><td><a href="#">04-项目AGENTS模板</a></td><td>每个项目复制成 <code>AGENTS.md</code></td><td>项目特有的事实与命令</td></tr>
-                  <tr><td class="num">5</td><td><a href="#">05-docs文档模板</a></td><td>不装，查用</td><td><code>docs/</code> 下每份文档写哪几节</td></tr>
-                  <tr><td class="num">6</td><td><a href="#">06-项目目录模板</a></td><td>不装，查用</td><td>目录怎么建、怎么裁剪</td></tr>
-                </tbody>
-              </table>
+            <div class="state-panel" data-state="normal">
+              <header class="page-head">
+                <h1>Agent 工作流目录</h1>
+              </header>
+              <p class="lead">一套「AI + 人」的端到端交付规范：三阶段、四道门、六个停点、七个岗位角色，把人和 AI 的分工钉死。</p>
+              <p class="lead-sub">下表是全部 7 份文档，点标题进正文；左侧边栏是同一套顺序。</p>
+              <div class="table-wrap" id="workflow-table"></div>
+              <p class="table-note">1–3 是全局的，装一次；4 每个项目装一次；5、6 查用。</p>
             </div>
-            <p class="table-note">1–3 是全局的，装一次；4 每个项目装一次；5、6 查用。</p>
+
+            <div class="state-panel" data-state="error">
+              <div class="state-note">
+                <div class="state-card">
+                  <h2>工作流文档没有同步进来</h2>
+                  <p>目录为空，因为构建时没找到 <code>fullstack-workflow/backup-docs</code>。线上构建不跑同步，所以这份产物必须是提交进仓库的。</p>
+                  <ul class="err-list">
+                    <li>本机：<code>npm run sync</code> 后重新构建</li>
+                    <li>线上：检查 <code>blog/src/workflow/</code> 是否已提交</li>
+                  </ul>
+                  <div class="state-actions">
+                    <a class="btn btn-primary" href="#/workflow/">重试</a>
+                    <a class="btn btn-secondary" href="#/notes/">先读笔记</a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </main>
         </div>
       </section>
 
       <!-- ===== 屏 4 · 笔记正文 ===== -->
-      <section class="screen" data-screen="note" aria-label="笔记正文" hidden>
+      <section class="screen" data-screen="note" data-view="normal" aria-label="笔记正文" hidden>
         <header class="site-topbar">
           <div class="nav-inner">
-            <a class="brand" href="#" aria-label="JimBo的米奇妙妙屋 首页">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
               <span class="brand-mark" aria-hidden="true">J</span>
               <span class="brand-name">JimBo的米奇妙妙屋</span>
             </a>
             <nav class="site-nav" aria-label="主导航">
-              <a href="#">首页</a>
-              <a href="#" class="is-active" aria-current="page">全栈笔记</a>
-              <a href="#">全栈项目</a>
-              <a href="#">Agent工作流</a>
-              <a href="#">优质资源</a>
-              <a href="#">学习方法</a>
+              <a href="#/">首页</a>
+              <a href="#/notes/" class="is-active" aria-current="page">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
             </nav>
             <div class="nav-actions">
               <button class="nav-search" type="button" aria-label="搜索">
                 <span>搜索</span>
                 <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
               </button>
-              <button class="nav-theme" type="button" aria-label="切换主题">
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
               </button>
             </div>
@@ -1528,66 +1484,81 @@
         <div class="note-layout">
           <aside class="sidebar" aria-label="笔记目录">
             <div class="side-group">全栈笔记</div>
-            <ul class="side-list">
-              <li><a class="side-item" href="#">00-计算机基础<span class="chev" aria-hidden="true">›</span></a></li>
-              <li>
-                <a class="side-item is-open" href="#">05-后端<span class="chev" aria-hidden="true">⌄</span></a>
-                <ul>
-                  <li>
-                    <a class="side-item is-open" href="#">01-Java<span class="chev" aria-hidden="true">⌄</span></a>
-                    <ul>
-                      <li>
-                        <a class="side-item is-open" href="#">05-Java常用框架<span class="chev" aria-hidden="true">⌄</span></a>
-                        <ul>
-                          <li><a class="side-item is-active" href="#" aria-current="page">02-SpringBoot应用框架</a></li>
-                          <li><span class="side-note">其余 5 篇 …</span></li>
-                        </ul>
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </li>
-            </ul>
+            <ul class="side-list" id="note-sidebar-list"></ul>
           </aside>
 
           <main class="article">
-            <header class="page-head">
-              <h1>SpringBoot应用框架</h1>
-              <div class="meta"><span>JimBo</span><span>大约 14 分钟</span><span>方向 05-后端</span></div>
-            </header>
+            <div class="state-panel" data-state="normal">
+              <header class="page-head">
+                <h1>SpringBoot应用框架</h1>
+                <div class="meta"><span>JimBo</span><span>大约 14 分钟</span><span>方向 05-后端</span></div>
+              </header>
 
-            <blockquote class="quote">
-              <p>这篇从 Spring Boot 的约定和版本边界讲起，经过工程创建、自动配置、Starter、配置与 Profile、启动流程、三层结构、Actuator，最后落到打包部署、故障排查和一个可上线的库存服务案例。</p>
-              <p>学完能独立搭建 Spring Boot 3.5 应用，解释自动配置从哪来，按环境管理配置，并用 Actuator 和日志定位启动与运行问题。</p>
-            </blockquote>
+              <blockquote class="quote">
+                <p>这篇从 Spring Boot 的约定和版本边界讲起，经过工程创建、自动配置、Starter、配置与 Profile、启动流程、三层结构、Actuator，最后落到打包部署、故障排查和一个可上线的库存服务案例。</p>
+                <p>学完能独立搭建 Spring Boot 3.5 应用，解释自动配置从哪来，按环境管理配置，并用 Actuator 和日志定位启动与运行问题。</p>
+              </blockquote>
 
-            <h2 class="section-title" id="s1">一、Spring Boot 的约定与版本边界</h2>
-            <p>Spring Boot 的约定决定了一个工程「默认不用配什么」：依赖版本由 BOM 收口，Servlet 容器内嵌在应用里，配置按固定顺序加载。先把版本边界划清楚，后面的自动配置、Starter 和 Profile 才不会互相打架。</p>
+              <h2 class="section-title" id="s1">一、Spring Boot 的约定与版本边界</h2>
+              <p>Spring Boot 的约定决定了一个工程「默认不用配什么」：依赖版本由 BOM 收口，Servlet 容器内嵌在应用里，配置按固定顺序加载。先把版本边界划清楚，后面的自动配置、Starter 和 Profile 才不会互相打架。</p>
 
-            <div class="table-wrap">
-              <table class="data">
-                <caption class="sr-only">Spring Boot 版本对照</caption>
-                <thead>
-                  <tr><th scope="col">版本</th><th scope="col">Spring Framework</th><th scope="col">Java</th><th scope="col">主要变化</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Spring Boot 3.5.x</td><td>6.2.x</td><td>17–25</td><td>存量系统主线，Jakarta EE 10</td></tr>
-                  <tr><td>Spring Boot 4.1.x</td><td>7.x</td><td>17+</td><td>当前 OSS 主线，新项目首选</td></tr>
-                  <tr><td>Spring Boot 2.7.x</td><td>5.3.x</td><td>8–17</td><td>已停止维护，不用于新项目</td></tr>
-                </tbody>
-              </table>
+              <div class="table-wrap">
+                <table class="data">
+                  <caption class="sr-only">Spring Boot 版本对照</caption>
+                  <thead>
+                    <tr><th scope="col">版本</th><th scope="col">Spring Framework</th><th scope="col">Java</th><th scope="col">主要变化</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Spring Boot 3.5.x</td><td>6.2.x</td><td>17–25</td><td>存量系统主线，Jakarta EE 10</td></tr>
+                    <tr><td>Spring Boot 4.1.x</td><td>7.x</td><td>17+</td><td>当前 OSS 主线，新项目首选</td></tr>
+                    <tr><td>Spring Boot 2.7.x</td><td>5.3.x</td><td>8–17</td><td>已停止维护，不用于新项目</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h2 class="section-title" id="s2">二、创建与最小运行</h2>
+              <p>最小可运行工程只需要一个带 <code>@SpringBootApplication</code> 的启动类；依赖加好之后直接运行 main 方法，端口、日志和自动配置的结果都在这条启动路径上暴露出来。</p>
+
+              <div class="code-block">
+                <div class="code-head"><span>DemoApplication.java</span><span>Java</span></div>
+                <pre class="code-body"><code><span class="code-line"><span class="tok-ann">@SpringBootApplication</span></span><span class="code-line"><span class="tok-kw">public class</span> <span class="tok-type">DemoApplication</span> {</span><span class="code-line">    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {</span><span class="code-line">        <span class="tok-type">SpringApplication</span>.<span class="tok-fn">run</span>(<span class="tok-type">DemoApplication</span>.<span class="tok-kw">class</span>, args);</span><span class="code-line">    }</span><span class="code-line">}</span></code></pre>
+              </div>
+
+              <h2 class="section-title" id="s3">三、Mermaid 图（两种状态可切）</h2>
+              <p>正文里的 Mermaid 在构建期渲染。这一块用四态切换器分别看「加载中」与「语法错」。</p>
+              <div class="mermaid-skeleton" id="mermaid-loading" hidden aria-label="Mermaid 加载中"></div>
+              <div class="mermaid-error" id="mermaid-error" hidden>
+                <strong>图表渲染失败</strong>：第 3 行缺少结束节点 <code>end</code>。其余正文不受影响；改源库那一段再同步即可。
+              </div>
+              <p class="slow-hint">切换器里的「加载」和「错误」两态就是这两块的形态。</p>
+
+              <h2 class="section-title" id="s4">四、最佳实践案例</h2>
+              <p>最后把前面讲过的版本边界、配置管理、启动流程和排障手段收束到一个可上线的库存服务案例里，按「先划边界、再给最小验证、最后落到完整案例」的顺序走一遍。</p>
             </div>
 
-            <h2 class="section-title" id="s2">二、创建与最小运行</h2>
-            <p>最小可运行工程只需要一个带 <code>@SpringBootApplication</code> 的启动类；依赖加好之后直接运行 main 方法，端口、日志和自动配置的结果都在这条启动路径上暴露出来。</p>
-
-            <div class="code-block">
-              <div class="code-head"><span>DemoApplication.java</span><span>Java</span></div>
-              <pre class="code-body"><code><span class="code-line"><span class="tok-ann">@SpringBootApplication</span></span><span class="code-line"><span class="tok-kw">public class</span> <span class="tok-type">DemoApplication</span> {</span><span class="code-line">    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {</span><span class="code-line">        <span class="tok-type">SpringApplication</span>.<span class="tok-fn">run</span>(<span class="tok-type">DemoApplication</span>.<span class="tok-kw">class</span>, args);</span><span class="code-line">    }</span><span class="code-line">}</span></code></pre>
+            <div class="state-panel" data-state="loading">
+              <div class="state-note">
+                <div class="state-card">
+                  <h2>正在渲染图表</h2>
+                  <p class="slow-hint">Mermaid 在构建期生成；这里是它还没就绪时的样子，其余正文可以照常读。</p>
+                  <div class="mermaid-skeleton"></div>
+                </div>
+              </div>
             </div>
 
-            <h2 class="section-title" id="s3">十一、最佳实践案例</h2>
-            <p>最后把前面讲过的版本边界、配置管理、启动流程和排障手段收束到一个可上线的库存服务案例里，按「先划边界、再给最小验证、最后落到完整案例」的顺序走一遍。</p>
+            <div class="state-panel" data-state="error">
+              <div class="state-note">
+                <div class="state-card">
+                  <h2>图表渲染失败</h2>
+                  <p>第 3 行缺少结束节点 <code>end</code>。正文其余部分正常，复制这段错误信息给作者即可。</p>
+                  <div class="mermaid-error"><strong>Mermaid 语法错误</strong>：line 3, expected 'end'</div>
+                  <div class="state-actions">
+                    <a class="btn btn-primary" href="#/note/">重试</a>
+                    <a class="btn btn-secondary" href="#/notes/">换一篇读</a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </main>
 
           <aside class="toc" aria-label="此页内容">
@@ -1595,65 +1566,887 @@
             <ul class="toc-list">
               <li><a href="#s1" class="is-active">一、Spring Boot 的约定与版本边界</a></li>
               <li><a href="#s2">二、创建与最小运行</a></li>
-              <li><a href="#s3">十一、最佳实践案例</a></li>
+              <li><a href="#s3">三、Mermaid 图</a></li>
+              <li><a href="#s4">四、最佳实践案例</a></li>
             </ul>
           </aside>
         </div>
       </section>
 
+      <!-- ===== 屏 5 · 全栈项目 ===== -->
+      <section class="screen" data-screen="projects" data-view="normal" aria-label="全栈项目" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/" class="is-active" aria-current="page">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <div class="layout">
+          <main class="page">
+            <div class="state-panel" data-state="normal">
+              <header class="page-head">
+                <h1>全栈项目</h1>
+                <div class="meta"><span>完整走完一条交付链的实战项目</span></div>
+              </header>
+              <p class="page-intro">每个项目里的文档就是交付过程本身的产物：需求怎么定、原型怎么出、架构怎么切、代码怎么写、怎么测、怎么上线、审查挑出了什么。站内看到的是 <code>docs/</code> 的镜像。</p>
+              <div class="project-list" id="project-list"></div>
+            </div>
+
+            <div class="state-panel" data-state="empty">
+              <div class="state-note">
+                <div class="state-card">
+                  <h2>还没有项目走过完整交付链</h2>
+                  <p>这一栏只放真正走完三阶段的项目——有 PRD、原型、架构、技术方案、实现记录、测试报告与三份阶段审查。宁可空着，也不拿半成品凑数。</p>
+                  <div class="state-actions">
+                    <a class="btn btn-primary" href="#/workflow/">看交付规范</a>
+                    <a class="btn btn-secondary" href="#/notes/">先读笔记</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+      </section>
+
+      <!-- ===== 屏 6 · 优质资源 ===== -->
+      <section class="screen" data-screen="resources" data-view="normal" aria-label="优质资源" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/" class="is-active" aria-current="page">优质资源</a>
+              <a href="#/methods/">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main class="page">
+          <header class="page-head">
+            <h1>优质资源</h1>
+            <div class="meta"><span>值得反复回看的外部资源</span></div>
+          </header>
+          <p class="page-intro">收的标准只有一条：能直接解决一个具体问题。不收藏「看起来很厉害」的东西。</p>
+          <div class="table-wrap" id="resource-table"></div>
+
+          <h2 class="section-title">收录规则</h2>
+          <ol class="rule-list">
+            <li><strong>能复现</strong>：跟着做一遍能跑通，不是只有截图。</li>
+            <li><strong>有边界</strong>：说清什么场景不要用，而不是无脑推荐。</li>
+            <li><strong>还活着</strong>：近一年有更新，或虽停止维护但机制仍值得读。</li>
+          </ol>
+        </main>
+      </section>
+
+      <!-- ===== 屏 7 · 学习方法 ===== -->
+      <section class="screen" data-screen="methods" data-view="normal" aria-label="学习方法" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/" class="is-active" aria-current="page">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <main class="page">
+          <header class="page-head">
+            <h1>学习方法</h1>
+            <div class="meta"><span>怎么学，不是学什么</span></div>
+          </header>
+          <p class="page-intro">这一栏收 8 个认知模型。每篇独立成页，按同一结构写：它解决什么问题、怎么落到一次具体的学习动作、什么情况下不要用。</p>
+          <div class="table-wrap" id="method-table"></div>
+          <p class="more-note">学习方法决定<b>怎么读</b>，<a href="#/notes/">全栈笔记</a>决定<b>读什么</b>。</p>
+        </main>
+      </section>
     </div>
   </div>
 </div>
 
+<div class="search-layer" id="search-layer">
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="search-input">
+      <input id="search-input" type="search" placeholder="搜方向、章节、篇名" aria-label="搜索笔记">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
 <script>
-  (function () {
-    var app = document.querySelector('.app');
-    var frame = document.getElementById('frame');
-    var tabs = Array.prototype.slice.call(document.querySelectorAll('.proto-tab'));
-    var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+/**
+ * 假数据：全部来自真实站点（10 方向 / 63 章 / 219 篇），不 fetch。
+ * 构建时由 build.py 内联进 index.html 的同一个 <script>。
+ */
+window.DB = {
+  site: {
+    name: "JimBo的米奇妙妙屋",
+    tagline: "从指令到上线，从笔记到交付，你所知的一切",
+    footer: "CC BY-NC-SA 4.0 ｜Copyright © 2026 JimBo",
+  },
 
-    function show(id) {
-      screens.forEach(function (screen) {
-        var on = screen.getAttribute('data-screen') === id;
-        screen.classList.toggle('is-active', on);
-        if (on) {
-          screen.removeAttribute('hidden');
-        } else {
-          screen.setAttribute('hidden', '');
-        }
-      });
-      tabs.forEach(function (tab) {
-        var on = tab.getAttribute('data-target') === id;
-        tab.classList.toggle('is-active', on);
-        tab.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      frame.scrollTop = 0;
+  nav: [
+    { text: "首页", route: "#/" },
+    { text: "全栈笔记", route: "#/notes/" },
+    { text: "全栈项目", route: "#/projects/" },
+    { text: "Agent工作流", route: "#/workflow/" },
+    { text: "优质资源", route: "#/resources/" },
+    { text: "学习方法", route: "#/methods/" },
+  ],
+
+  directions: [
+    { name: "00-计算机基础", desc: "数据结构、组成原理、操作系统、网络、软件工程。", pages: 34, chapters: [
+      { name: "01-数据结构", notes: ["01-绪论", "02-线性表", "03-栈、队列、数组", "04-字符串", "05-树与二叉树", "06-图", "07-查找", "08-排序"] },
+      { name: "02-计算机组成原理", notes: ["01-概述", "02-数据表示和计算", "03-存储系统", "04-指令系统", "05-中央处理器", "06-总线与输入输出系统"] },
+      { name: "03-操作系统", notes: ["01-操作系统概述", "02-进程管理", "03-内存管理", "04-文件管理", "05-IO管理"] },
+      { name: "04-计算机网络", notes: ["01-计算机网络体系结构", "02-物理层", "03-数据链路层", "04-网络层", "05-传输层", "06-应用层"] },
+      { name: "05-软件工程", notes: ["01-软件工程图典", "02-可行性分析", "03-立项评审", "04-需求分析", "05-系统设计", "06-系统实现", "07-系统测试", "08-系统部署与维护", "09-项目管理"] },
+    ] },
+    { name: "01-产品", desc: "需求与验收、规划与增长、商业化与 B 端、AI 产品。", pages: 9, chapters: [
+      { name: "01-需求与验收", notes: ["01-需求分析与优先级", "02-PRD与原型验收"] },
+      { name: "02-规划与增长", notes: ["01-项目规划与敏捷", "02-指标体系与数据分析", "03-上线与增长"] },
+      { name: "03-商业化与B端", notes: ["01-商业模式与计费", "02-产品类型与交付形态", "03-B端与SaaS产品设计"] },
+      { name: "04-AI产品", notes: ["01-AI产品设计与评测"] },
+    ] },
+    { name: "02-设计", desc: "视觉与规范、交互与设计系统、多端可用性、Figma 交付。", pages: 8, chapters: [
+      { name: "01-视觉与规范", notes: ["01-视觉基础与设计原则", "02-后台界面规范"] },
+      { name: "02-交互与设计系统", notes: ["01-交互与页面结构", "02-设计系统与DesignToken"] },
+      { name: "03-多端与可用性", notes: ["01-多端适配", "02-可用性与可访问性"] },
+      { name: "04-交付与资产", notes: ["01-Figma与设计交付", "02-动效与资产"] },
+    ] },
+    { name: "03-架构", desc: "架构决策与 ADR、领域边界、分布式一致性、容量与容灾。", pages: 14, chapters: [
+      { name: "01-架构决策", notes: ["01-架构认知与质量属性", "02-架构风格与选型", "03-架构决策与ADR", "04-应用安全架构"] },
+      { name: "02-领域与边界", notes: ["01-业务架构与领域建模", "02-服务拆分与数据归属"] },
+      { name: "03-分布式与一致性", notes: ["01-分布式基础与一致性", "02-分布式事务与最终一致性", "03-服务通信与消息"] },
+      { name: "04-容量与高可用", notes: ["01-容量估算与压测", "02-缓存与数据扩展", "03-存储选型与分库分表", "04-高可用与容灾"] },
+      { name: "05-演进与治理", notes: ["01-演进与治理"] },
+    ] },
+    { name: "04-前端", desc: "HTML/CSS/TS、Vue3、React19、工程化、测试、性能与安全。", pages: 25, chapters: [
+      { name: "01-语言基础", notes: ["01-HTML5与语义化", "02-CSS3布局与层叠", "03-JavaScript核心与异步", "04-DOM事件与浏览器API", "05-TypeScript类型标注"] },
+      { name: "02-Vue3生态", notes: ["01-Vue3组件与组合式API", "02-VueRouter路由与权限", "03-Pinia状态管理", "04-Vue3组件库与设计体系", "05-Nuxt4全栈与Nitro", "06-Vue3管理端项目实战"] },
+      { name: "03-React生态", notes: ["01-React19组件与Hooks", "02-React状态管理与数据请求", "03-Nextjs16全栈与RSC"] },
+      { name: "04-数据与表单", notes: ["01-数据请求与缓存", "02-表单与校验"] },
+      { name: "05-样式工程", notes: ["01-CSS工程化与Tailwind"] },
+      { name: "06-构建与规范", notes: ["01-Vite构建与部署", "02-包管理与依赖供应链", "03-代码规范与提交约束"] },
+      { name: "07-测试", notes: ["01-Vitest单元与组件测试", "02-Playwright端到端测试"] },
+      { name: "08-浏览器与性能", notes: ["01-浏览器渲染与事件循环", "02-性能优化与CoreWebVitals", "03-前端安全与可访问性"] },
+    ] },
+    { name: "05-后端", desc: "Java、Python、Go、C++、Rust，加数据库、中间件与 API。", pages: 74, chapters: [
+      { name: "01-Java", groups: [{ name: "01-Java语法", notes: ["01-Java基本语法", "02-Java面向对象", "03-Java反射与注解"] }, { name: "02-Java常用库", notes: ["01-Java集合框架", "02-Java异常与IO", "03-Java多线程与并发"] }, { name: "03-Java工程化", notes: ["01-Maven项目构建"] }, { name: "04-Java数据库", notes: ["01-MyBatis-Plus数据访问"] }, { name: "05-Java常用框架", notes: ["01-HTTP协议与REST", "02-SpringBoot应用框架", "03-SpringMVC请求处理", "04-SpringSecurity安全认证", "05-SpringIoC与AOP原理", "06-SpringBoot常用组件"] }, { name: "06-Java微服务", notes: ["01-Nacos注册与配置", "02-OpenFeign服务调用", "03-Gateway服务网关", "04-Sentinel限流熔断", "05-Seata分布式事务", "06-OAuth2与JWT认证授权"] }] },
+      { name: "02-Python", groups: [{ name: "01-Python语法", notes: ["01-Python基本语法", "02-Python面向对象", "03-Python类型注解"] }, { name: "02-Python常用库", notes: ["01-Python并发与异步"] }, { name: "03-Python工程化", notes: ["01-Python工程化与测试"] }, { name: "04-Python数据库", notes: ["01-SQLAlchemy数据访问", "02-Alembic数据库迁移"] }, { name: "05-Python常用框架", notes: ["01-FastAPI应用框架", "02-FastAPI认证与授权", "03-Python常用组件"] }] },
+      { name: "03-Go", groups: [{ name: "01-Go语法", notes: ["01-Go基本语法", "02-Go复合类型与接口", "03-Go错误处理与IO"] }, { name: "02-Go常用库", notes: ["01-Go集合与标准库", "02-Go并发模型", "03-Go常用组件"] }, { name: "03-Go工程化", notes: ["01-Go模块与项目构建"] }, { name: "04-Go数据库", notes: ["01-Go数据库访问"] }, { name: "05-Go常用框架", notes: ["01-GoWeb框架与路由", "02-Go请求处理与校验", "03-Go认证与授权"] }, { name: "06-Go微服务", notes: ["01-gRPC远程调用", "02-Go服务治理"] }] },
+      { name: "04-Cpp", groups: [{ name: "01-Cpp语法", notes: ["01-Cpp基本语法", "02-Cpp面向对象与内存模型"] }, { name: "02-Cpp常用库", notes: ["01-CppSTL与泛型", "02-Cpp并发与性能"] }, { name: "03-Cpp工程化", notes: ["01-CMake构建系统", "02-Cpp依赖管理与测试"] }] },
+      { name: "05-Rust", groups: [{ name: "01-Rust语法", notes: ["01-Rust基本语法", "02-Rust所有权与借用", "03-Rust特征与错误处理"] }, { name: "02-Rust常用库", notes: ["01-Rust集合与智能指针", "02-Rust并发模型", "03-Rust异步编程与tokio"] }, { name: "03-Rust工程化", notes: ["01-Cargo依赖与工程化", "02-RustFFI与PyO3"] }, { name: "04-Rust常用框架", notes: ["01-RustWeb服务与Axum"] }] },
+      { name: "06-数据库", notes: ["01-SQL基础与查询优化", "02-MySQL关系数据库", "03-PostgreSQL关系数据库", "04-MongoDB文档数据库", "05-SQLite嵌入式数据库"] },
+      { name: "07-中间件", notes: ["01-Redis缓存", "02-RabbitMQ消息队列", "03-Kafka消息队列", "04-Elasticsearch搜索引擎", "05-MinIO对象存储", "06-XXL-Job任务调度"] },
+      { name: "08-Web与API", notes: ["01-OpenAPI与接口契约", "02-WebSocket与SSE", "03-文件与对象存储"] },
+      { name: "09-安全", notes: ["01-认证与授权", "02-输入校验与注入"] },
+    ] },
+    { name: "06-测试", desc: "策略与用例、单元与集成、接口与 E2E、性能与安全、CI 治理。", pages: 10, chapters: [
+      { name: "01-测试基础", notes: ["01-测试策略与用例设计", "02-测试数据与覆盖率"] },
+      { name: "02-单元与集成", notes: ["01-JUnit5与Mockito", "02-Testcontainers与契约测试"] },
+      { name: "03-接口测试", notes: ["01-API测试与RestAssured"] },
+      { name: "04-端到端与UI", notes: ["01-Playwright端到端", "02-可访问性与视觉回归"] },
+      { name: "05-性能测试", notes: ["01-k6与JMeter性能测试"] },
+      { name: "06-安全测试", notes: ["01-安全测试与依赖扫描"] },
+      { name: "07-CI与治理", notes: ["01-CI流水线与测试治理"] },
+    ] },
+    { name: "07-运维", desc: "Linux、Docker 与 K8s、Nginx、CI/CD、可观测性、故障复盘。", pages: 18, chapters: [
+      { name: "01-Linux与系统", notes: ["01-Linux系统与命令", "02-Linux性能与网络排错", "03-Shell脚本与自动化"] },
+      { name: "02-容器与编排", notes: ["01-Docker容器引擎", "02-containerd容器运行时", "03-Kubernetes集群与核心对象", "04-Kubernetes网络存储与调度", "05-Helm与Kustomize"] },
+      { name: "03-Web入口", notes: ["01-Nginx反向代理与负载均衡"] },
+      { name: "04-版本控制", notes: ["01-Git版本控制"] },
+      { name: "05-CI与交付", notes: ["01-持续集成流水线", "02-GitOps与渐进式发布"] },
+      { name: "06-可观测性", notes: ["01-Prometheus指标监控", "02-Grafana可视化看板", "03-Loki日志聚合", "04-OpenTelemetry链路追踪"] },
+      { name: "07-安全与应急", notes: ["01-容器安全与供应链", "02-SRE故障应急与复盘"] },
+    ] },
+    { name: "08-移动端", desc: "Android、iOS、鸿蒙、Flutter、RN、uni-app、H5 与集成。", pages: 12, chapters: [
+      { name: "01-Android", notes: ["01-Android与Kotlin基础", "02-Android Jetpack Compose与工程化"] },
+      { name: "02-iOS", notes: ["01-iOS与Swift基础", "02-iOS SwiftUI与工程化"] },
+      { name: "03-HarmonyOS", notes: ["01-HarmonyOS与ArkTS与ArkUI"] },
+      { name: "04-跨平台", notes: ["01-Flutter与Dart", "02-ReactNative与Expo", "03-uni-app与小程序"] },
+      { name: "05-移动Web", notes: ["01-移动Web与H5适配"] },
+      { name: "06-工程与测试", notes: ["01-移动端工程化与发布", "02-移动端测试与性能"] },
+      { name: "07-集成", notes: ["01-移动端与后端集成"] },
+    ] },
+    { name: "09-大模型", desc: "模型接入、Prompt 与结构化、RAG、Agent、Spring AI、AI 安全。", pages: 15, chapters: [
+      { name: "01-模型接入", notes: ["01-大模型基础与API"] },
+      { name: "02-Prompt与结构化", notes: ["01-Prompt工程", "02-上下文工程", "03-结构化输出", "04-FunctionCalling与MCP"] },
+      { name: "03-RAG", notes: ["01-Embedding与向量库", "02-RAG基础", "03-RAG优化与评估"] },
+      { name: "04-Agent", notes: ["01-Agent基础", "02-Agent工作流与LangGraph", "03-智能体架构模式", "04-AI应用追踪与评估"] },
+      { name: "05-Java集成", notes: ["01-SpringAI应用开发"] },
+      { name: "06-AI安全", notes: ["01-AI安全"] },
+      { name: "07-AI工程", notes: ["01-AI应用工程"] },
+    ] },
+  ],
+
+  workflow: [
+    { n: 0, title: "00-内容导读", where: "读完就懂", what: "装什么、怎么让 AI 装、装完怎么用" },
+    { n: 1, title: "01-全局AGENTS模板", where: "~/.config/opencode/AGENTS.md", what: "行为底线、任务分级、四道门" },
+    { n: 2, title: "02-subagent模板", where: "拆成 7 个文件进 agents/", what: "七个角色的系统提示词" },
+    { n: 3, title: "03-skill与mcp模板", where: "按表装配", what: "每角色用哪个 skill、连哪个 MCP" },
+    { n: 4, title: "04-项目AGENTS模板", where: "每个项目复制成 AGENTS.md", what: "项目特有的事实与命令" },
+    { n: 5, title: "05-docs文档模板", where: "不装，查用", what: "docs/ 下每份文档写哪几节" },
+    { n: 6, title: "06-项目目录模板", where: "不装，查用", what: "目录怎么建、怎么裁剪" },
+  ],
+
+  projects: [
+    { name: "01-Lantern 全栈博客", state: "已上线", desc: "个人全栈知识库站点：219 篇笔记 + 7 份工作流文档，纯静态发布", route: "#/projects/01-Lantern全栈博客/" },
+  ],
+  projectPlaceholders: ["02-Janus 中转站", "03-Trove 知识库", "04-Haven 基层医疗"],
+
+  resources: [
+    { name: "开源项目", take: "能读源码学结构的中小型项目", skip: "只堆 star 不写文档的" },
+    { name: "代码规范", take: "官方风格指南、Lint 规则集、提交约定", skip: "一家之言当成通例的" },
+    { name: "学习文档", take: "官方手册、权威教材、有习题的课程", skip: "二手转述、过期的教程站" },
+    { name: "实用网站", take: "能替代手工步骤的在线工具与查询站", skip: "噱头型站点、收费墙后面才有内容的" },
+  ],
+
+  methods: [
+    { n: "01", name: "学习金字塔", q: "被动听和主动讲，留存量差多少" },
+    { n: "02", name: "布鲁姆认知层级", q: "记住、理解、应用、分析、评价、创造，六层怎么往上走" },
+    { n: "03", name: "费曼学习法", q: "讲不明白的地方，就是没懂的边界" },
+    { n: "04", name: "西蒙学习法", q: "六个月内能不能学会一个领域" },
+    { n: "05", name: "学习区理论", q: "太难与太易都不长本事，难度该落在哪" },
+    { n: "06", name: "目标学习法", q: "先定输出目标，再倒推学什么" },
+    { n: "07", name: "SQ3R 阅读法", q: "读一篇长文怎么不白读" },
+    { n: "08", name: "刻意练习", q: "有反馈的重复，和无反馈的重复差在哪" },
+  ],
+};
+/**
+ * ui.js —— 渲染页面 + 交互（下拉 / 弹窗 / toast / 主题 / 搜索 / 四态）。
+ *
+ * 规矩：数据只来自 window.DB（data.js），这里只负责画和响应；
+ *      整片包 IIFE，查询限定在当前屏内。
+ */
+(function (window, document) {
+  "use strict";
+
+  var DB = window.DB;
+  var app = document.querySelector(".app");
+  var frame = document.getElementById("frame");
+  var screens = Array.prototype.slice.call(document.querySelectorAll(".screen"));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".proto-tab"));
+  var devices = Array.prototype.slice.call(document.querySelectorAll("[data-device]"));
+  var stateButtons = Array.prototype.slice.call(document.querySelectorAll(".proto-states button"));
+
+  var STATES = {
+    home: ["normal"],
+    notes: ["normal", "empty", "loading"],
+    workflow: ["normal", "error"],
+    note: ["normal", "loading", "error"],
+    projects: ["normal", "empty"],
+    resources: ["normal"],
+    methods: ["normal"],
+  };
+
+  /* ---------------- 小工具 ---------------- */
+
+  function esc(text) {
+    return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  }
+
+  function el(html) {
+    var box = document.createElement("div");
+    box.innerHTML = html.trim();
+    return box.firstElementChild;
+  }
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function notesOf(chapter) {
+    var notes = (chapter.notes || []).slice();
+    (chapter.groups || []).forEach(function (group) {
+      notes = notes.concat(group.notes || []);
+    });
+    return notes;
+  }
+
+  function toast(message) {
+    var node = $("toast");
+    if (!node) {
+      node = el('<div id="toast" class="toast" role="status" aria-live="polite"></div>');
+      document.body.appendChild(node);
     }
+    node.textContent = message;
+    node.classList.add("is-on");
+    window.clearTimeout(toast.timer);
+    toast.timer = window.setTimeout(function () {
+      node.classList.remove("is-on");
+    }, 2200);
+  }
 
+  /* ---------------- 首页 ---------------- */
+
+  function renderHome() {
+    var grid = $("home-cards");
+    if (!grid) return;
+    grid.innerHTML = DB.directions
+      .map(function (dir) {
+        return (
+          '<a class="dir-card" href="#/notes/" data-dir="' +
+          esc(dir.name) +
+          '">' +
+          '<span class="dir-icon" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>' +
+          "</span>" +
+          "<h3>" +
+          esc(dir.name.replace(/^\d\d-/, "")) +
+          "</h3>" +
+          '<p class="dir-desc">' +
+          esc(dir.desc) +
+          "</p>" +
+          "</a>"
+        );
+      })
+      .join("")
+      .concat(
+        '<a class="dir-card" href="#/resources/" data-go="resources"><span class="dir-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5z"/></svg></span><h3>优质资源</h3><p class="dir-meta">4 类 · 按规则收</p></a>' +
+          '<a class="dir-card" href="#/methods/" data-go="methods"><span class="dir-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9.5L12 5l9 4.5-9 4.5-9-4.5z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4.5"/></svg></span><h3>学习方法</h3><p class="dir-meta">8 个认知模型</p></a>',
+      );
+  }
+
+  /* ---------------- 侧栏 ---------------- */
+
+  function renderNotesSidebar() {
+    var box = $("notes-sidebar-list");
+    if (!box) return;
+    box.innerHTML =
+      '<li><a class="side-item is-active" href="#/notes/" aria-current="page">00-内容导读</a></li>' +
+      DB.directions
+        .map(function (dir) {
+          var chapters = dir.chapters
+            .map(function (chapter) {
+              var notes = notesOf(chapter);
+              return (
+                "<li>" +
+                '<a class="side-item" href="#/note/"><span class="side-text">' +
+                esc(chapter.name) +
+                "</span><span class=\"chev\" aria-hidden=\"true\">›</span></a>" +
+                (notes.length
+                  ? "<ul>" +
+                    notes
+                      .slice(0, 8)
+                      .map(function (note) {
+                        return '<li><a class="side-item" href="#/note/">' + esc(note) + "</a></li>";
+                      })
+                      .join("") +
+                    (notes.length > 8
+                      ? '<li><span class="side-note">其余 ' + (notes.length - 8) + " 篇 …</span></li>"
+                      : "") +
+                    "</ul>"
+                  : "") +
+                "</li>"
+              );
+            })
+            .join("");
+          return (
+            "<li>" +
+            '<a class="side-item" href="#/notes/"><span class="side-text">' +
+            esc(dir.name) +
+            '</span><span class="chev" aria-hidden="true">›</span></a>' +
+            "<ul>" +
+            chapters +
+            "</ul></li>"
+          );
+        })
+        .join("");
+  }
+
+  function renderWorkflowSidebar() {
+    var box = $("workflow-sidebar-list");
+    if (!box) return;
+    box.innerHTML = DB.workflow
+      .map(function (doc, index) {
+        return (
+          '<li><a class="side-item' +
+          (index === 0 ? " is-active" : "") +
+          '" href="#/workflow/"' +
+          (index === 0 ? ' aria-current="page"' : "") +
+          ">" +
+          esc(doc.title) +
+          '<span class="chev" aria-hidden="true">›</span></a></li>'
+        );
+      })
+      .join("");
+  }
+
+  function renderNoteSidebar() {
+    var box = $("note-sidebar-list");
+    if (!box) return;
+    box.innerHTML =
+      '<li><a class="side-item" href="#/notes/">00-内容导读</a></li>' +
+      '<li><a class="side-item" href="#/notes/">00-计算机基础</a></li>' +
+      '<li><a class="side-item is-open" href="#/notes/"><span class="side-text">05-后端</span><span class="chev">⌄</span></a>' +
+      '<ul><li><a class="side-item is-open" href="#/notes/"><span class="side-text">01-Java</span><span class="chev">⌄</span></a>' +
+      '<ul><li><a class="side-item is-open" href="#/notes/"><span class="side-text">05-Java常用框架</span><span class="chev">⌄</span></a>' +
+      '<ul><li><a class="side-item is-active" href="#/note/" aria-current="page">02-SpringBoot应用框架</a></li>' +
+      '<li><span class="side-note">其余 5 篇 …</span></li></ul></li></ul></li></ul></li>';
+  }
+
+  /* ---------------- 笔记目录 ---------------- */
+
+  function renderNotes() {
+    var overview = $("notes-overview");
+    var detail = $("notes-detail");
+    if (!overview || !detail) return;
+
+    var totalPages = DB.directions.reduce(function (sum, dir) {
+      return sum + dir.pages;
+    }, 0);
+    var totalChapters = DB.directions.reduce(function (sum, dir) {
+      return sum + dir.chapters.length;
+    }, 0);
+
+    overview.innerHTML =
+      '<table class="data"><caption class="sr-only">全栈笔记方向总览</caption>' +
+      "<thead><tr><th scope=\"col\">方向</th><th scope=\"col\" class=\"num\">篇数</th><th scope=\"col\" class=\"num\">章节</th><th scope=\"col\">覆盖</th></tr></thead><tbody>" +
+      DB.directions
+        .map(function (dir) {
+          return (
+            "<tr><td>" +
+            esc(dir.name) +
+            '</td><td class="num">' +
+            dir.pages +
+            '</td><td class="num">' +
+            dir.chapters.length +
+            "</td><td>" +
+            (dir.chapters.length
+              ? "01–" + String(dir.chapters.length).padStart(2, "0")
+              : "—") +
+            "</td></tr>"
+          );
+        })
+        .join("") +
+      '<tr class="total"><td>合计</td><td class="num">' +
+      totalPages +
+      '</td><td class="num">' +
+      totalChapters +
+      "</td><td>" +
+      DB.directions.length +
+      " 个方向 · " +
+      totalChapters +
+      " 章</td></tr></tbody></table>";
+
+    detail.innerHTML = DB.directions
+      .slice(0, 3)
+      .map(function (dir) {
+        var rows = dir.chapters
+          .map(function (chapter) {
+            var notes = notesOf(chapter);
+            var cell =
+              notes.length
+                ? notes
+                    .map(function (note) {
+                      return '<a href="#/note/">' + esc(note) + "</a>";
+                    })
+                    .join('<span class="sep"> · </span>')
+                : '<span class="dash">—</span>';
+            if (chapter.groups && chapter.groups.length) {
+              cell =
+                '<div class="subtoc">' +
+                chapter.groups
+                  .map(function (group) {
+                    return "<span>" + esc(group.name) + " <i>(" + group.notes.length + ")</i></span>";
+                  })
+                  .join("") +
+                "</div>";
+            }
+            return (
+              "<tr><td>" +
+              esc(chapter.name) +
+              '</td><td class="num">' +
+              notes.length +
+              "</td><td>" +
+              cell +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        return (
+          '<section class="detail-block"><div class="detail-head"><h3>' +
+          esc(dir.name) +
+          "</h3><span>" +
+          dir.pages +
+          " 篇 · " +
+          dir.chapters.length +
+          ' 章</span></div><div class="table-wrap"><table class="data">' +
+          '<caption class="sr-only">' +
+          esc(dir.name) +
+          ' 明细</caption><thead><tr><th scope="col">章节</th><th scope="col" class="num">篇数</th><th scope="col">篇目</th></tr></thead><tbody>' +
+          rows +
+          "</tbody></table></div></section>"
+        );
+      })
+      .join("") +
+      '<p class="more-note">… 其余 ' +
+      (DB.directions.length - 3) +
+      " 个方向明细从略 …</p>";
+  }
+
+  /* ---------------- 工作流目录 ---------------- */
+
+  function renderWorkflowTable() {
+    var box = $("workflow-table");
+    if (!box) return;
+    box.innerHTML =
+      '<table class="data"><caption class="sr-only">Agent 工作流文档清单</caption>' +
+      '<thead><tr><th scope="col" class="num">#</th><th scope="col">文档</th><th scope="col">装到哪</th><th scope="col">讲什么</th></tr></thead><tbody>' +
+      DB.workflow
+        .map(function (doc) {
+          return (
+            '<tr><td class="num">' +
+            doc.n +
+            '</td><td><a href="#/workflow/">' +
+            esc(doc.title) +
+            "</a></td><td><code>" +
+            esc(doc.where) +
+            "</code></td><td>" +
+            esc(doc.what) +
+            "</td></tr>"
+          );
+        })
+        .join("") +
+      "</tbody></table>";
+  }
+
+  /* ---------------- 全栈项目 ---------------- */
+
+  function renderProjects() {
+    var box = $("project-list");
+    if (!box) return;
+    box.innerHTML =
+      DB.projects
+        .map(function (project) {
+          return (
+            '<a class="project-row" href="#/projects/">' +
+            "<span class=\"project-name\">" +
+            esc(project.name) +
+            '</span><span class="project-state">' +
+            esc(project.state) +
+            "</span><span class=\"project-desc\">" +
+            esc(project.desc) +
+            "</span></a>"
+          );
+        })
+        .join("") +
+      DB.projectPlaceholders
+        .map(function (name) {
+          return '<div class="project-row is-placeholder"><span class="project-name">' + esc(name) + '</span><span class="project-state">未开始</span><span class="project-desc">占位，等目录建出来</span></div>';
+        })
+        .join("");
+  }
+
+  /* ---------------- 优质资源 / 学习方法 ---------------- */
+
+  function renderResources() {
+    var box = $("resource-table");
+    if (!box) return;
+    box.innerHTML =
+      '<table class="data"><caption class="sr-only">优质资源分类与收录标准</caption>' +
+      '<thead><tr><th scope="col">分类</th><th scope="col">收什么</th><th scope="col">不收什么</th></tr></thead><tbody>' +
+      DB.resources
+        .map(function (row) {
+          return "<tr><td>" + esc(row.name) + "</td><td>" + esc(row.take) + "</td><td>" + esc(row.skip) + "</td></tr>";
+        })
+        .join("") +
+      "</tbody></table>";
+  }
+
+  function renderMethods() {
+    var box = $("method-table");
+    if (!box) return;
+    box.innerHTML =
+      '<table class="data"><caption class="sr-only">学习方法清单</caption>' +
+      '<thead><tr><th scope="col" class="num">#</th><th scope="col">方法</th><th scope="col">回答的问题</th></tr></thead><tbody>' +
+      DB.methods
+        .map(function (row) {
+          return (
+            '<tr><td class="num">' +
+            esc(row.n) +
+            '</td><td><a href="#/methods/">' +
+            esc(row.name) +
+            "</a></td><td>" +
+            esc(row.q) +
+            "</td></tr>"
+          );
+        })
+        .join("") +
+      "</tbody></table>";
+  }
+
+  /* ---------------- 屏切换 / 四态 / 宽度 ---------------- */
+
+  function show(id) {
+    screens.forEach(function (screen) {
+      var on = screen.getAttribute("data-screen") === id;
+      screen.classList.toggle("is-active", on);
+      if (on) screen.removeAttribute("hidden");
+      else screen.setAttribute("hidden", "");
+    });
     tabs.forEach(function (tab) {
-      tab.addEventListener('click', function () {
-        show(tab.getAttribute('data-target'));
-      });
+      var on = tab.getAttribute("data-target") === id;
+      tab.classList.toggle("is-active", on);
+      tab.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    stateButtons.forEach(function (button) {
+      var on = button.getAttribute("data-target") === id;
+      button.hidden = !on;
+      button.style.display = on ? "" : "none";
+      var isNormal = button.getAttribute("data-state") === "normal";
+      button.classList.toggle("is-active", on && isNormal);
+      button.setAttribute("aria-pressed", on && isNormal ? "true" : "false");
+    });
+    setState(id, "normal");
+    frame.scrollTop = 0;
+  }
 
-    Array.prototype.slice.call(document.querySelectorAll('[data-device]')).forEach(function (button) {
-      button.addEventListener('click', function () {
-        var device = button.getAttribute('data-device');
-        app.setAttribute('data-device', device);
-        Array.prototype.slice.call(document.querySelectorAll('[data-device]')).forEach(function (item) {
-          var on = item.getAttribute('data-device') === device;
-          item.classList.toggle('is-active', on);
-          item.setAttribute('aria-pressed', on ? 'true' : 'false');
+  function setState(id, state) {
+    var screen = screens.filter(function (item) {
+      return item.getAttribute("data-screen") === id;
+    })[0];
+    if (!screen) return;
+    screen.setAttribute("data-view", state);
+    stateButtons.forEach(function (button) {
+      if (button.getAttribute("data-target") !== id) return;
+      var on = button.getAttribute("data-state") === state;
+      button.classList.toggle("is-active", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      show(tab.getAttribute("data-target"));
+    });
+  });
+
+  stateButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      setState(button.getAttribute("data-target"), button.getAttribute("data-state"));
+    });
+  });
+
+  function setDevice(device) {
+    app.setAttribute("data-device", device);
+    devices.forEach(function (button) {
+      var on = button.getAttribute("data-device") === device;
+      button.classList.toggle("is-active", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    frame.scrollTop = 0;
+  }
+
+  devices.forEach(function (button) {
+    button.addEventListener("click", function () {
+      setDevice(button.getAttribute("data-device"));
+    });
+  });
+
+  /* ---------------- 主题 ---------------- */
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.querySelectorAll(".nav-theme").forEach(function (button) {
+      button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      button.setAttribute("aria-label", theme === "dark" ? "切换到浅色" : "切换到深色");
+    });
+  }
+
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".nav-theme")) return;
+    setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    toast(document.documentElement.getAttribute("data-theme") === "dark" ? "已切到深色" : "已切到浅色");
+  });
+
+  /* ---------------- 搜索 ---------------- */
+
+  var layer = $("search-layer");
+  var input = $("search-input");
+  var results = $("search-results");
+  var INDEX = [];
+
+  function buildIndex() {
+    DB.directions.forEach(function (dir) {
+      INDEX.push({ text: dir.name, kind: "方向" });
+      dir.chapters.forEach(function (chapter) {
+        INDEX.push({ text: chapter.name, kind: "章节 · " + dir.name });
+        notesOf(chapter).forEach(function (note) {
+          INDEX.push({ text: note, kind: "篇 · " + dir.name + " · " + chapter.name });
         });
-        frame.scrollTop = 0;
       });
     });
-
-    document.addEventListener('click', function (event) {
-      var link = event.target.closest('a[href="#"]');
-      if (link) { event.preventDefault(); }
+    DB.nav.forEach(function (item) {
+      INDEX.push({ text: item.text, kind: "栏目" });
     });
-  })();
+    DB.methods.forEach(function (item) {
+      INDEX.push({ text: item.name, kind: "学习方法" });
+    });
+  }
+
+  function renderResults(keyword) {
+    if (!results) return;
+    var list = keyword
+      ? INDEX.filter(function (item) {
+          return item.text.indexOf(keyword) !== -1;
+        }).slice(0, 12)
+      : INDEX.slice(0, 8);
+    results.innerHTML = list.length
+      ? list
+          .map(function (item) {
+            return (
+              '<a class="search-item" href="#/note/">' +
+              esc(item.text) +
+              "<small>" +
+              esc(item.kind) +
+              "</small></a>"
+            );
+          })
+          .join("")
+      : '<p class="search-empty">没有匹配。试试方向名，或篇名里的词。</p>';
+  }
+
+  function openSearch() {
+    if (!layer) return;
+    layer.classList.add("is-open");
+    if (input) {
+      input.value = "";
+      renderResults("");
+      input.focus();
+    }
+  }
+
+  function closeSearch() {
+    if (layer) layer.classList.remove("is-open");
+  }
+
+  document.addEventListener("click", function (event) {
+    if (event.target.closest(".nav-search")) {
+      event.preventDefault();
+      openSearch();
+    } else if (event.target === layer) {
+      closeSearch();
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if ((event.metaKey || event.ctrlKey) && event.key === "k") {
+      event.preventDefault();
+      openSearch();
+    }
+    if (event.key === "Escape") closeSearch();
+  });
+
+  if (input) {
+    input.addEventListener("input", function () {
+      renderResults(input.value.trim());
+    });
+  }
+
+  /* ---------------- 侧栏展开 ---------------- */
+
+  document.addEventListener("click", function (event) {
+    var item = event.target.closest(".side-item");
+    if (!item) return;
+    var li = item.parentElement;
+    if (!li || !li.querySelector("ul")) return;
+    event.preventDefault();
+    li.classList.toggle("is-open");
+    item.classList.toggle("is-open", li.classList.contains("is-open"));
+    var chev = item.querySelector(".chev");
+    if (chev) chev.textContent = li.classList.contains("is-open") ? "⌄" : "›";
+  });
+
+  /* ---------------- 路由 ---------------- */
+
+  var ROUTES = {
+    "#/": "home",
+    "#/notes/": "notes",
+    "#/workflow/": "workflow",
+    "#/note/": "note",
+    "#/projects/": "projects",
+    "#/resources/": "resources",
+    "#/methods/": "methods",
+  };
+
+  window.addEventListener("hashchange", function () {
+    var id = ROUTES[window.location.hash || "#/"];
+    if (id) show(id);
+  });
+
+  /* ---------------- 初始化 ---------------- */
+
+  renderHome();
+  renderNotesSidebar();
+  renderWorkflowSidebar();
+  renderNoteSidebar();
+  renderNotes();
+  renderWorkflowTable();
+  renderProjects();
+  renderResources();
+  renderMethods();
+  buildIndex();
+  setTheme("light");
+  var initial = ROUTES[window.location.hash || "#/"] || "home";
+  show(initial);
+  renderResults("");
+})(window, document);
+
 </script>
 </body>
 </html>
