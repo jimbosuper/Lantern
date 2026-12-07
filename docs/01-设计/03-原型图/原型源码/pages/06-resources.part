@@ -26,7 +26,10 @@
           </div>
         </header>
 
+
         <main class="page">
+          <div class="state-panel" data-states="normal,empty,loading,error"></div>
+          <div class="screen-body">
           <header class="page-head">
             <h1>优质资源</h1>
             <div class="meta"><span>值得反复回看的外部资源</span></div>
@@ -40,5 +43,6 @@
             <li><strong>有边界</strong>：说清什么场景不要用，而不是无脑推荐。</li>
             <li><strong>还活着</strong>：近一年有更新，或虽停止维护但机制仍值得读。</li>
           </ol>
+          </div>
         </main>
       </section>

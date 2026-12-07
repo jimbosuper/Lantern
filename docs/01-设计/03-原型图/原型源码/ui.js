@@ -365,55 +365,140 @@
 
   /* ---------------- 屏切换 / 四态 / 宽度 ---------------- */
 
-  function show(id) {
-    screens.forEach(function (screen) {
-      var on = screen.getAttribute("data-screen") === id;
-      screen.classList.toggle("is-active", on);
-      if (on) screen.removeAttribute("hidden");
-      else screen.setAttribute("hidden", "");
-    });
-    tabs.forEach(function (tab) {
-      var on = tab.getAttribute("data-target") === id;
-      tab.classList.toggle("is-active", on);
-      tab.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    stateButtons.forEach(function (button) {
-      var on = button.getAttribute("data-target") === id;
-      button.hidden = !on;
-      button.style.display = on ? "" : "none";
-      var isNormal = button.getAttribute("data-state") === "normal";
-      button.classList.toggle("is-active", on && isNormal);
-      button.setAttribute("aria-pressed", on && isNormal ? "true" : "false");
-    });
-    setState(id, "normal");
-    frame.scrollTop = 0;
-  }
+  var currentState = "normal";
 
-  function setState(id, state) {
-    var screen = screens.filter(function (item) {
+  function screenOf(id) {
+    return screens.filter(function (item) {
       return item.getAttribute("data-screen") === id;
     })[0];
-    if (!screen) return;
-    screen.setAttribute("data-view", state);
+  }
+
+  function setState(state) {
+    currentState = state;
+    document.querySelectorAll(".state-panel").forEach(function (panel) {
+      var screen = panel.closest(".screen");
+      var body = screen.querySelector(".screen-body");
+
+      // 非正常态：正文让位给状态面板；正常态反过来
+      panel.classList.toggle("is-on", state !== "normal");
+      if (body) body.classList.toggle("is-hidden", state !== "normal");
+
+      // 每屏自带一份四态内容，按当前态渲染
+      if (state !== "normal" && panel.getAttribute("data-rendered") !== state) {
+        panel.innerHTML = buildStatePanel(screen.getAttribute("data-screen"), state);
+        panel.setAttribute("data-rendered", state);
+      }
+    });
     stateButtons.forEach(function (button) {
-      if (button.getAttribute("data-target") !== id) return;
       var on = button.getAttribute("data-state") === state;
       button.classList.toggle("is-active", on);
       button.setAttribute("aria-pressed", on ? "true" : "false");
     });
+    if (state !== "normal") frame.scrollTop = 0;
   }
-
-  tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      show(tab.getAttribute("data-target"));
-    });
-  });
 
   stateButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      setState(button.getAttribute("data-target"), button.getAttribute("data-state"));
+      setState(button.getAttribute("data-state"));
     });
   });
+
+  /** 每屏 × 每态的具体内容；文案按页面写，不共用同一句 */
+  function buildStatePanel(id, state) {
+    var config = {
+      home: {
+        empty: ["首页没有可展示的方向",
+          "方向是按磁盘目录生成的，一个都没读到，说明同步没有跑或者源库是空的。",
+          ["去笔记目录看结构|#/notes/", "看工作流规范|#/workflow/"]],
+        loading: ["正在加载首页", "首次进入要等构建产物就绪，方向卡片与首页正文会一起出现。", []],
+        error: ["首页加载失败", "方向卡片的数据没能读出来，页面只剩框架。刷新能恢复就说明是构建产物没就绪。",
+          ["重试|#/", "先读笔记|#/notes/"]],
+      },
+      notes: {
+        empty: ["这个方向还没有笔记",
+          "你点进来的方向下暂时没有 Markdown 文件，所以这里是空的——不是加载失败。目录按磁盘生成，源库里建了文件，这里就会自己出现。",
+          ["看其他方向|#/notes/", "去读一篇现成的|#/note/"]],
+        loading: ["正在读取目录", "总览表与逐方向明细一起生成，通常不到一秒。", []],
+        error: ["目录读取失败", "扫描磁盘时出错，总览表和明细表都拿不到数据。常见原因是源库里有一个不可读的目录。",
+          ["重试|#/notes/", "先读一篇笔记|#/note/"]],
+      },
+      workflow: {
+        empty: ["工作流文档还没同步进来",
+          "目录为空，因为构建时没找到 fullstack-workflow 的 backup-docs。份数是固定的 7 份，空了就说明同步产物没提交。",
+          ["去笔记目录|#/notes/", "看全栈项目|#/projects/"]],
+        loading: ["正在载入工作流文档", "7 份文档随构建一起生成，通常一次就到。", []],
+        error: ["工作流文档没有同步进来",
+          "目录为空，因为构建时没找到 backup-docs。本机先跑同步再构建；线上检查 blog/src/workflow 是否已提交。",
+          ["重试|#/workflow/", "先读笔记|#/notes/"]],
+      },
+      note: {
+        empty: ["这篇笔记是空的",
+          "文件存在，但正文为空或只有 frontmatter。源库里补上正文，下一次同步就会带过来。",
+          ["换一篇读|#/notes/", "看目录结构|#/notes/"]],
+        loading: ["正在渲染正文和图表", "Mermaid 在构建期生成，这里表示它还没就绪，其余正文可以照常读。", []],
+        error: ["图表渲染失败",
+          "第 3 行缺少结束节点 end。正文其余部分正常，把这段错误信息复制给作者即可。",
+          ["重试|#/note/", "换一篇读|#/notes/"]],
+      },
+      projects: {
+        empty: ["还没有项目走过完整交付链",
+          "这一栏只放真正走完三阶段的项目——有 PRD、原型、架构、技术方案、实现记录、测试报告与三份阶段审查。宁可空着，也不拿半成品凑数。",
+          ["看交付规范|#/workflow/", "先读笔记|#/notes/"]],
+        loading: ["正在载入项目列表", "项目清单来自 docs/ 的镜像，构建时生成。", []],
+        error: ["项目列表加载失败", "docs/ 的镜像没能生成，页面拿不到项目行。先在本机跑一次 sync:project。",
+          ["重试|#/projects/", "看交付规范|#/workflow/"]],
+      },
+      resources: {
+        empty: ["还没有登记任何资源",
+          "分类与收录规则已经定好，条目按类分批收。没有条目时，这里不摆空表。",
+          ["先读笔记|#/notes/", "看学习方法|#/methods/"]],
+        loading: ["正在载入资源表", "分类是固定的四行，条目按批补充。", []],
+        error: ["资源表加载失败", "分类数据没能读出来。刷新恢复就说明是构建产物没就绪。",
+          ["重试|#/resources/", "先读笔记|#/notes/"]],
+      },
+      methods: {
+        empty: ["学习方法正文还没写",
+          "8 个认知模型的目录与入口已经建好，正文按篇补。现在点进来的这一篇还没有内容。",
+          ["回方法列表|#/methods/", "先读笔记|#/notes/"]],
+        loading: ["正在载入方法清单", "8 个模型是固定清单，随构建生成。", []],
+        error: ["方法清单加载失败", "清单没能读出来，刷新能恢复就说明是构建产物没就绪。",
+          ["重试|#/methods/", "先读笔记|#/notes/"]],
+      },
+    };
+
+    var item = config[id] && config[id][state];
+    if (!item) return "";
+    var title = item[0], desc = item[1], actions = item[2] || [];
+
+    var icon = '';
+    if (state === "loading") {
+      icon = '<div class="skeleton-line w60"></div><div class="skeleton-line w80"></div><div class="skeleton-line w40"></div>';
+    }
+
+    var actionsHtml = actions.length
+      ? '<div class="state-actions">' +
+        actions
+          .map(function (pair, index) {
+            var parts = pair.split("|");
+            var cls = index === 0 ? "btn btn-primary" : "btn btn-secondary";
+            return '<a class="' + cls + '" href="' + parts[1] + '">' + parts[0] + "</a>";
+          })
+          .join("") +
+        "</div>"
+      : "";
+
+    var slow = state === "loading"
+      ? '<p class="slow-hint">超过 15 秒还没出来，说明构建产物没就绪。</p>'
+      : "";
+
+    return (
+      '<div class="state-note"><div class="state-card state-' + state + '">' +
+      "<h2>" + title + "</h2>" +
+      "<p>" + desc + "</p>" +
+      slow + icon + actionsHtml +
+      "</div></div>"
+    );
+  }
 
   function setDevice(device) {
     app.setAttribute("data-device", device);
@@ -430,6 +515,19 @@
       setDevice(button.getAttribute("data-device"));
     });
   });
+
+  /* ---------------- 切屏 ---------------- */
+
+  function show(id) {
+    screens.forEach(function (screen) {
+      var on = screen.getAttribute("data-screen") === id;
+      screen.classList.toggle("is-active", on);
+      if (on) screen.removeAttribute("hidden");
+      else screen.setAttribute("hidden", "");
+    });
+    setState(currentState);
+    frame.scrollTop = 0;
+  }
 
   /* ---------------- 主题 ---------------- */
 

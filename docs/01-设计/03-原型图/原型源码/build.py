@@ -5,7 +5,7 @@
 
 拼装顺序：base.css → data.js → ui.js → pages/*.part
 输出：docs/01-设计/03-原型图/index.html（不许手改，改源码）
-自检：只有一个 html、没有禁止词、令牌之外无裸色值、七屏齐全
+自检：只有一个 html、没有禁止词、令牌之外无裸色值、七屏齐全、每屏四态齐全
 """
 import base64
 import glob
@@ -32,20 +32,11 @@ SHELL_HEAD = """<!DOCTYPE html>
 
   <div class="proto-bar">
     <div class="proto-brand"><span class="proto-j" aria-hidden="true">J</span>Lantern 全栈博客 · 功能演示</div>
-    <nav class="proto-tabs" aria-label="原型页面切换">
-      <button type="button" class="proto-tab is-active" data-target="home" aria-pressed="true">首页</button>
-      <button type="button" class="proto-tab" data-target="notes" aria-pressed="false">笔记目录</button>
-      <button type="button" class="proto-tab" data-target="workflow" aria-pressed="false">工作流目录</button>
-      <button type="button" class="proto-tab" data-target="note" aria-pressed="false">笔记正文</button>
-      <button type="button" class="proto-tab" data-target="projects" aria-pressed="false">全栈项目</button>
-      <button type="button" class="proto-tab" data-target="resources" aria-pressed="false">优质资源</button>
-      <button type="button" class="proto-tab" data-target="methods" aria-pressed="false">学习方法</button>
-    </nav>
     <div class="proto-states" role="group" aria-label="四态切换">
-      <button type="button" data-target="home" data-state="normal" class="is-active" aria-pressed="true">正常</button>
-      <button type="button" data-target="notes" data-state="empty" aria-pressed="false" style="display:none">空</button>
-      <button type="button" data-target="notes" data-state="loading" aria-pressed="false" style="display:none">加载</button>
-      <button type="button" data-target="workflow" data-state="error" aria-pressed="false" style="display:none">错误</button>
+      <button type="button" data-state="normal" class="is-active" aria-pressed="true">正常</button>
+      <button type="button" data-state="error" aria-pressed="false">错误</button>
+      <button type="button" data-state="loading" aria-pressed="false">加载</button>
+      <button type="button" data-state="empty" aria-pressed="false">空</button>
     </div>
     <div class="proto-device" role="group" aria-label="预览宽度">
       <button type="button" data-device="desktop" class="is-active" aria-pressed="true">桌面 1920</button>
@@ -80,6 +71,8 @@ SHELL_TAIL = """    </div>
 """
 
 FORBIDDEN = ["示意操作", "示意链接", "未实现"]
+SCREENS = ["home", "notes", "workflow", "note", "projects", "resources", "methods"]
+STATES = ["normal", "empty", "loading", "error"]
 
 
 def read(path):
@@ -144,17 +137,31 @@ def check(html):
     if '<script type="module"' in html or re.search(r'<script\s+src=', html):
         problems.append("有外部脚本，file:// 下会被拦")
 
-    states = re.findall(r'data-screen="(\w+)"', html)
-    if len(states) < 7:
-        problems.append("屏数不足 7：实际 %d" % len(states))
-
-    if 'data-state="normal"' not in html:
-        problems.append("缺四态结构")
-
-    expected = ["home", "notes", "workflow", "note", "projects", "resources", "methods"]
-    for screen in expected:
+    for screen in SCREENS:
         if 'data-screen="%s"' % screen not in html:
             problems.append("缺屏：" + screen)
+            continue
+        # 每屏一个状态面板，声明支持的四态
+        if not re.search(
+            r'<section class="screen[^"]*" data-screen="%s"' % screen, html
+        ):
+            problems.append("屏结构不完整：" + screen)
+            continue
+        if '<div class="state-panel" data-states="normal,empty,loading,error"></div>' not in html:
+            problems.append("缺状态面板：%s" % screen)
+
+    # ui.js 里的四态文案必须覆盖 7 屏 × 3 个非正常态
+    for screen in SCREENS:
+        block = re.search(r"\n      %s: \{(.*?)\n      \}," % screen, html, flags=re.S)
+        if not block:
+            problems.append("四态文案缺屏：" + screen)
+            continue
+        for state in ["empty", "loading", "error"]:
+            if not re.search(r"\n        %s: \[" % state, block.group(1)):
+                problems.append("四态文案缺态：%s.%s" % (screen, state))
+
+    if '<nav class="proto-tabs"' in html:
+        problems.append("原型工具条里仍有屏标签行，会和站内导航重复")
 
     return problems
 
@@ -169,7 +176,7 @@ def main():
         for p in problems:
             print("  -", p)
         sys.exit(1)
-    print("自检通过：1 个 html / 无禁止词 / 无裸色值 / 无外部脚本 / 屏数 ≥ 7")
+    print("自检通过：1 个 html / 无禁止词 / 无裸色值 / 无外部脚本 / 7 屏 × 4 态齐全 / 工具条无屏标签")
 
 
 if __name__ == "__main__":

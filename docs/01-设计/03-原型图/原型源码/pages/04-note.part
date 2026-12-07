@@ -26,6 +26,7 @@
           </div>
         </header>
 
+
         <div class="note-layout">
           <aside class="sidebar" aria-label="笔记目录">
             <div class="side-group">全栈笔记</div>
@@ -33,7 +34,8 @@
           </aside>
 
           <main class="article">
-            <div class="state-panel" data-state="normal">
+            <div class="state-panel" data-states="normal,empty,loading,error"></div>
+            <div class="screen-body">
               <header class="page-head">
                 <h1>SpringBoot应用框架</h1>
                 <div class="meta"><span>JimBo</span><span>大约 14 分钟</span><span>方向 05-后端</span></div>
@@ -80,31 +82,7 @@
               <h2 class="section-title" id="s4">四、最佳实践案例</h2>
               <p>最后把前面讲过的版本边界、配置管理、启动流程和排障手段收束到一个可上线的库存服务案例里，按「先划边界、再给最小验证、最后落到完整案例」的顺序走一遍。</p>
             </div>
-
-            <div class="state-panel" data-state="loading">
-              <div class="state-note">
-                <div class="state-card">
-                  <h2>正在渲染图表</h2>
-                  <p class="slow-hint">Mermaid 在构建期生成；这里是它还没就绪时的样子，其余正文可以照常读。</p>
-                  <div class="mermaid-skeleton"></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="state-panel" data-state="error">
-              <div class="state-note">
-                <div class="state-card">
-                  <h2>图表渲染失败</h2>
-                  <p>第 3 行缺少结束节点 <code>end</code>。正文其余部分正常，复制这段错误信息给作者即可。</p>
-                  <div class="mermaid-error"><strong>Mermaid 语法错误</strong>：line 3, expected 'end'</div>
-                  <div class="state-actions">
-                    <a class="btn btn-primary" href="#/note/">重试</a>
-                    <a class="btn btn-secondary" href="#/notes/">换一篇读</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </main>
+        </main>
 
           <aside class="toc" aria-label="此页内容">
             <p class="toc-label">此页内容</p>

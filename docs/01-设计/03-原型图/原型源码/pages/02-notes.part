@@ -26,6 +26,7 @@
           </div>
         </header>
 
+
         <div class="layout">
           <aside class="sidebar" aria-label="笔记目录">
             <div class="side-group">全栈笔记</div>
@@ -33,7 +34,8 @@
           </aside>
 
           <main class="page page-notes">
-            <div class="state-panel" data-state="normal">
+            <div class="state-panel" data-states="normal,empty,loading,error"></div>
+            <div class="screen-body">
               <header class="page-head">
                 <h1>全栈笔记目录</h1>
                 <div class="meta"><span>JimBo</span><span>大约 22 分钟</span></div>
@@ -46,32 +48,6 @@
               <h2 class="section-title">明细</h2>
               <div id="notes-detail"></div>
             </div>
-
-            <div class="state-panel" data-state="empty">
-              <div class="state-note">
-                <div class="state-card">
-                  <h2>这个方向还没有笔记</h2>
-                  <p>你点进来的方向下暂时没有 Markdown 文件，所以这里是空的——不是加载失败。目录按磁盘生成，源库里建了文件，这里就会自己出现。</p>
-                  <div class="state-actions">
-                    <a class="btn btn-primary" href="#/notes/">看其他方向</a>
-                    <a class="btn btn-secondary" href="#/note/">去读一篇现成的</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div class="state-panel" data-state="loading">
-              <div class="state-note">
-                <div class="state-card">
-                  <h2>正在读取目录</h2>
-                  <p class="slow-hint">通常不到一秒。超过 15 秒还没出来，说明同步脚本卡住了，去看构建日志。</p>
-                  <div class="skeleton-line w60"></div>
-                  <div class="skeleton-line w80"></div>
-                  <div class="skeleton-line w40"></div>
-                  <div class="skeleton-line w80"></div>
-                </div>
-              </div>
-            </div>
-          </main>
+        </main>
         </div>
       </section>

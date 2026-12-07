@@ -155,12 +155,7 @@
   }
 
   .proto-tabs {
-    display: flex;
-    gap: 4px;
-    padding: 4px;
-    margin: 0 auto;
-    background: var(--bg-subtle);
-    border-radius: 10px;
+    display: none;
   }
 
   .proto-tab {
@@ -188,6 +183,7 @@
   .proto-device {
     display: flex;
     gap: 2px;
+    margin-left: auto;
     padding: 4px;
     background: var(--bg-subtle);
     border-radius: 10px;
@@ -1180,39 +1176,68 @@
   }
 
   /* ---------- 四态 ---------- */
+
+  .screen-body { display: block; }
+  .screen-body.is-hidden { display: none; }
+
   .state-panel { display: none; }
-  .screen[data-view="normal"] .state-panel[data-state="normal"],
-  .screen[data-view="empty"] .state-panel[data-state="empty"],
-  .screen[data-view="loading"] .state-panel[data-state="loading"],
-  .screen[data-view="error"] .state-panel[data-state="error"] { display: block; }
+  .state-panel.is-on { display: block; }
 
   .state-note {
     margin: 0 auto;
     max-width: var(--content-max);
-    padding: 28px 24px 0;
+    padding: 40px 48px 96px;
+  }
+
+  /* 状态面板只在正文区里：宽屏走版心，窄屏跟着内容区缩 */
+  @container (max-width: 900px) {
+    .state-note { padding: 32px 28px 80px; }
+  }
+  @container (max-width: 620px) {
+    .state-note { padding: 24px 18px 64px; }
   }
   .state-card {
     border: 1px solid var(--divider);
     border-radius: 12px;
     background: var(--bg-subtle);
-    padding: 24px 22px;
+    padding: 28px 26px;
   }
+  .state-card.state-error { border-color: var(--danger-border); background: var(--danger-bg); }
   .state-card h2 { margin: 0 0 8px; font-size: 1.0625rem; }
-  .state-card p { margin: 0 0 14px; color: var(--text-78); font-size: 0.875rem; line-height: 1.7; }
-  .state-card .state-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .state-card p { margin: 0 0 16px; color: var(--text-78); font-size: 0.875rem; line-height: 1.75; max-width: 60ch; }
+  .state-card .state-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
   .state-card .btn { font-size: 0.8125rem; }
   .skeleton-line { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--shimmer-base) 25%, var(--shimmer-sweep) 37%, var(--shimmer-base) 63%); background-size: 400% 100%; animation: shimmer 1.4s ease-in-out infinite; margin: 10px 0; }
   .skeleton-line.w60 { width: 60%; }
   .skeleton-line.w80 { width: 80%; }
   .skeleton-line.w40 { width: 40%; }
   .slow-hint { font-size: 0.8125rem; color: var(--text-56); }
-  .err-list { margin: 0; padding-left: 18px; color: var(--text-78); font-size: 0.8125rem; line-height: 1.7; }
 
   /* ---------- 原型工具条：四态 chip ---------- */
-  .proto-states { display: flex; gap: 2px; margin-left: auto; background: var(--bg-subtle); border: 1px solid var(--divider); border-radius: 999px; padding: 3px; }
-  .proto-states button { border: 0; background: transparent; color: var(--text-56); font-size: 0.75rem; padding: 4px 10px; border-radius: 999px; cursor: pointer; font-family: inherit; }
-  .proto-states button.is-active { background: var(--bg); color: var(--text); box-shadow: 0 0 0 1px var(--divider); }
-  .proto-states button:hover { color: var(--text); }
+  .proto-states {
+    display: flex;
+    gap: 2px;
+    margin-left: 24px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    padding: 4px;
+  }
+  .proto-states button {
+    border: 0;
+    background: transparent;
+    color: var(--text-56);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    padding: 5px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: background 0.18s var(--ease), color 0.18s var(--ease);
+  }
+  .proto-states button:hover { color: var(--text); background: var(--hover-tint); }
+  .proto-states button.is-active { background: var(--tab-active-bg); color: var(--white); }
 
   /* ---------- 搜索面板 ---------- */
   .search-layer { position: fixed; inset: 0; background: rgba(20, 20, 24, 0.38); display: none; z-index: 40; }

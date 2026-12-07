@@ -26,7 +26,10 @@
           </div>
         </header>
 
+
         <main>
+          <div class="state-panel" data-states="normal,empty,loading,error"></div>
+          <div class="screen-body">
           <div class="home-wrap">
             <section class="hero">
               <div class="avatar" role="img" aria-label="JimBo 头像占位">
@@ -52,6 +55,7 @@
               <p>每一篇都按同一套结构写：先划边界，再给最小可运行验证，最后落到一个完整案例。看完能从「听说过」变成「敢在项目里用，坏了知道先看哪」。</p>
               <p>开发编码只占正规项目的 20%，AI 至今没能高质量完成工程，本质仍是黑盒祈祷编程。与其追 Harness、Skills 这类几个月迭代一次的中间产物，不如把精力放在企业级规范开发流程上——Agent 工作流把产品、设计、架构、开发、测试、审查、运维七个角色和分阶段的门写成了可执行的规则，让 AI 的输出有人复核、有门把关，而不是自己写自己签字。</p>
             </section>
+          </div>
           </div>
         </main>
 

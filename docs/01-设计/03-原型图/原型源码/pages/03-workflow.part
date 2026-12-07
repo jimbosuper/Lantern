@@ -26,6 +26,7 @@
           </div>
         </header>
 
+
         <div class="layout">
           <aside class="sidebar" aria-label="Agent 工作流目录">
             <div class="side-group">Agent 工作流</div>
@@ -33,7 +34,8 @@
           </aside>
 
           <main class="page">
-            <div class="state-panel" data-state="normal">
+            <div class="state-panel" data-states="normal,empty,loading,error"></div>
+            <div class="screen-body">
               <header class="page-head">
                 <h1>Agent 工作流目录</h1>
               </header>
@@ -42,23 +44,6 @@
               <div class="table-wrap" id="workflow-table"></div>
               <p class="table-note">1–3 是全局的，装一次；4 每个项目装一次；5、6 查用。</p>
             </div>
-
-            <div class="state-panel" data-state="error">
-              <div class="state-note">
-                <div class="state-card">
-                  <h2>工作流文档没有同步进来</h2>
-                  <p>目录为空，因为构建时没找到 <code>fullstack-workflow/backup-docs</code>。线上构建不跑同步，所以这份产物必须是提交进仓库的。</p>
-                  <ul class="err-list">
-                    <li>本机：<code>npm run sync</code> 后重新构建</li>
-                    <li>线上：检查 <code>blog/src/workflow/</code> 是否已提交</li>
-                  </ul>
-                  <div class="state-actions">
-                    <a class="btn btn-primary" href="#/workflow/">重试</a>
-                    <a class="btn btn-secondary" href="#/notes/">先读笔记</a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </main>
+        </main>
         </div>
       </section>

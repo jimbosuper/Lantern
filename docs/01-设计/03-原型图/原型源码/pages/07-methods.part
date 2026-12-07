@@ -26,7 +26,10 @@
           </div>
         </header>
 
+
         <main class="page">
+          <div class="state-panel" data-states="normal,empty,loading,error"></div>
+          <div class="screen-body">
           <header class="page-head">
             <h1>学习方法</h1>
             <div class="meta"><span>怎么学，不是学什么</span></div>
@@ -34,5 +37,6 @@
           <p class="page-intro">这一栏收 8 个认知模型。每篇独立成页，按同一结构写：它解决什么问题、怎么落到一次具体的学习动作、什么情况下不要用。</p>
           <div class="table-wrap" id="method-table"></div>
           <p class="page-intro" style="margin-top:24px">学习方法决定<b>怎么读</b>，<a href="#/notes/">全栈笔记</a>决定<b>读什么</b>。</p>
+          </div>
         </main>
       </section>
