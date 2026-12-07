@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "sync": "node scripts/sync-content.mjs",
+    "sync:workflow": "WORKFLOW_ONLY=1 node scripts/sync-content.mjs",
     "sync:project": "node scripts/sync-project.mjs",
     "gen:notes": "node scripts/gen-notes-index.mjs",
     "dev": "npm run gen:notes && vuepress dev src",

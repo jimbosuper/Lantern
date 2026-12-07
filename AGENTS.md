@@ -58,6 +58,7 @@ Lantern全栈博客/     # Git 仓库根（本地名；远端仓库仍是 studyn
 ```bash
 npm install
 npm run sync          # 从两个源仓库拉内容（首次必须）
+npm run sync:workflow # 只同步 Agent 工作流与模板副本（笔记冻结时用）
 npm run sync:project  # 把 <仓库根>/docs/ 镜像成 src/projects/01-Lantern全栈博客
 npm run dev           # 开发服务器 http://localhost:8080
 npm run build         # 产物 blog/src/.vuepress/dist
@@ -85,7 +86,7 @@ NOTES_SRC=/path/to/fullstack-notes WORKFLOW_SRC=/path/to/fullstack-workflow npm 
    - 源库 README → `notes/00-导读.md`；无 H1 的页面补 `title`
 4. **校验**：扫全站 Markdown 的跨篇链接与图片引用，断链或缺图直接报出来，退出码非 0
 
-**两条线来源不同，别混：** `blog/src/workflow/` 发布的是 `fullstack-workflow/backup-docs` 的 7 份（站点「Agent 工作流」栏目仍按这一版的形态讲）；`docs/99-模板文档/` 复制的是 `skills/fullstack-workflow/references` 的 v2.0.0 规范与产物模板。改一处不影响另一处。
+**两条线同源、同时跟进：** `blog/src/workflow/` 发布 `fullstack-workflow/backup-docs` 的 7 份（当前 v2.2.1）；`docs/99-模板文档/` 复制 `skills/fullstack-workflow/references` 的规范与 8 份产物模板。两者由同一次 `npm run sync` 更新。
 
 验证：
 
@@ -133,7 +134,7 @@ blog/.wrangler/
 - 仓库分支：`master`
 - Cloudflare Pages：Root directory `blog`，构建命令 `npm run build`（线上没有源仓库，只构建已提交内容），输出 `src/.vuepress/dist`
 - 推送 `master` 即自动部署，不需要 GitHub Actions
-- 构建产物体积：当前 368 页、1,855 个文件、237 MB，Cloudflare 上限是 20,000 文件 / 单文件 25 MiB，还有余量
+- 构建产物体积：当前 368 页、1,855 个文件、238 MB，Cloudflare 上限是 20,000 文件 / 单文件 25 MiB，还有余量
 - 新增内容后**必须把同步产物一起提交**，否则线上还是旧内容
 - 旧链接重定向写在 `blog/src/.vuepress/public/_redirects`（Cloudflare Pages 读取），随构建产物上线
 

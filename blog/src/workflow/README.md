@@ -5,314 +5,172 @@ permalink: "/workflow/00-内容导读.html"
 
 # Agent 工作流
 
-> 这套规范是 v1.0.0 定稿版：7 份文档，装好 OpenChamber 之后整套丢给 AI 就能配好并开工。
+> 这套规范是 v2.2.1 定稿版：7 份文档，装好 OpenChamber 之后整套丢给 AI 就能配好并开工。
 
-给 OpenChamber 用的全栈交付规范。**装好 OpenChamber 之后，把这整个目录丢给 AI，它读完就能配好、也能开始干活。**
+给 OpenChamber 用的全栈交付规范。**核心是三阶段、四道门、六个停点、七个角色，外加一个只做大任务的主 agent。**
 
-## 一、装什么
+## 一、这套东西长什么样
+
+**三个入口，级别由人选 agent 决定**：`build` 做小任务、`plan` + `build` 做中任务、`fullstack-workflow` 做大任务与做项目。
+
+**一条大任务走三阶段、四道门、六个停点**，七个角色各写一个 `docs/` 目录，每个阶段审一次、人放行一次。
+
+**`docs/` 的形态：项目级一个产物一个目录**（`01-设计/01-设计系统/01-设计系统.md`），**链上产物目录里再套 `v<版本>/`**（`02-产品/04-PRD产品需求/v1.0.0/01-短名_PRD_v1.0.0_日期.md`）。项目级不带版本与日期，链上带 `_v<版本>_<日期>`。
+
+**需求先进 `02-产品/01-需求池/01-需求池清单.md`**，一条一行；立项的搬进 `04-PRD产品需求/v<版本>/`。**池子不占版本号，进池也不代表会做。**
+
+**门规则不在全局 `AGENTS.md` 里，只在主 agent 正文里。** 全局只留 9 节地板——安全、纪律、事实、交付、上下文；这样 `build` 修一个 bug 时读不到整套门规则。
+
+## 二、装什么
 
 | # | 文件 | 装到哪 | 内容 |
 |---|---|---|---|
-| 1 | `01-全局AGENTS模板.md` | `~/.config/opencode/AGENTS.md` | 行为底线、任务分级、八道门 |
-| 2 | `02-subagent模版.md` | 拆成 7 个文件进 `~/.config/opencode/agents/` | 七个角色的系统提示词 |
+| 1 | `01-全局AGENTS模板.md` | `~/.config/opencode/AGENTS.md` | **9 节地板**：安全、纪律、事实、交付、上下文。**不含门规则** |
+| 2 | `02-subagent模版.md` | 拆成 8 个文件进 `~/.config/opencode/agents/` | 1 个主 agent（`primary`）+ 7 个角色（`subagent`） |
 | 3 | `03-skill与mcp模板.md` | 按表装配 | 每个角色用哪个 skill、连哪个 MCP |
 | 4 | `04-项目AGENTS模板.md` | 每个项目复制成 `AGENTS.md` | 项目特有的事实与命令 |
-| 5 | `05-docs文档模板.md` | 不装 | `docs/` 下每份文档写哪几节 |
-| 6 | `06-项目目录模板.md` | 不装 | 目录怎么建、怎么裁剪 |
+| 5 | `05-docs文档模板.md` | 不装 | `docs/` 下每份产物写哪几节；每份第一节是「本文结论」 |
+| 6 | `06-项目目录模板.md` | 不装 | 根目录 / `src/` / `test/` / `deploy/` / `docs/` 五棵树的形态。**只有目录，不写规则** |
 
 **1–3 是全局的，装一次。4 每个项目装一次。5、6 是查用。**
 
-**但这 7 个文件都要拷进项目的 `docs/99-模板文档/`。** 装完以后，项目里所有交叉引用都走 `docs/99-模板文档/<文件名>`，不依赖你机器上这份源目录。
+## 三、三个入口：级别由人选 agent 决定
 
-## 二、让 AI 帮你做
+| 入口 | 级别 | 干什么 | 产物落哪 |
+|---|---|---|---|
+| `build`（内置） | 小 | 单文件、可一次回滚 | commit + 一句说明 |
+| `plan` → `build`（内置） | 中 | 多文件、跨模块，但不动表结构 | plan 文件 + commit |
+| **`fullstack-workflow`** | **大 / 做项目** | 三阶段、四道门、七个角色 | **整套 `docs/`** |
 
-装好 OpenChamber 之后，把整个目录给 AI，说这句：
+**级别不由模型判断，由人选哪个 agent 决定。** 「拿不准就升一级」会把所有小事升成大任务；选 agent 就没有这个模糊地带。
+
+**选错了由人手动切走。** 不设自动降级；主 agent 唯一允许的例外动作是**拒收**：「这个适合 build / plan，请切换」。
+
+**小任务和中任务不是不产出，是不落 `docs/`。** 中任务的方案在 plan 文件里，结果在 commit 里；`git log` 就是它的档案。
+
+## 四、三阶段、三次审查、四道门六个停点
 
 ```text
-读这个目录的 README.md，按它把我这台机器上的 OpenChamber 配好，
-再把这 7 个文件拷进我项目的 docs/99-模板文档/。
-装完把每一步验证命令的输出贴给我。
+阶段 1 · 设计与产品
+  grill-me → 问清范围 →【停点 1】人确认范围 → 设计画原型（人提改到满意）
+  →【停点 2】人确认原型 → 设计文档 → 产品文档
+  → 阶段 1 审查 → 返修 →【门 1】人放行
+
+阶段 2 · 架构与实现
+  架构全套 → 架构自检 → 技术方案
+  →【门 2A】人确认方案（代码未写）
+  → 代码 → 自测 → 实现记录
+  → 阶段 2 审查 → 返修 →【门 2B】人验收
+
+阶段 3 · 验证与发布
+  测试全套（含真跑）→ 运维全套
+  → 阶段 3 审查 → 返修 →【门 3】人放行 → 上线
 ```
 
-AI 会做这六件事：
+**四道门**：1 设计与产品 / 2A 方案（代码前）/ 2B 实现（阶段 2 审查后）/ 3 验证与发布。
+**两个非门停点**：范围确认、原型确认——不写审查报告，但人不说过就不进下游。
 
-```text
-1. 读 README.md（本文）与 01、02、03
-2. 把 01 装成 ~/.config/opencode/AGENTS.md
-3. 把 02 拆成 7 个角色文件，装进 ~/.config/opencode/agents/
-4. 按 03 列出的清单装 skill、配 MCP
-5. 跑验证命令，确认 7 个角色都能被调起来
-6. 把这 7 个文件拷进目标项目的 docs/99-模板文档/
-```
+**门后必须是机器无法代判的内容。** 审查能判「对不对」，判不了「是不是我们要的」。
 
-## 三、装之前确认四件事
+**门不设代决**：人没说「过」，状态就是 `待确认`，不进下游。推断、沉默、「你觉得呢」都不算。
 
-| 项 | 怎么确认 | 没有会怎样 |
+**六个停点意味着不能无人值守过夜跑**，也不设「预授权批量过门」。
+
+## 五、七个角色，全派不挑
+
+| 角色 | 写全哪个目录 | 为什么不能省 |
 |---|---|---|
-| OpenChamber 已安装 | `opencode --version` | 后面全部做不了 |
-| 至少配好一个 provider | 会话里输入 `/models`，能看到模型 | 角色装上了但跑不起来 |
-| Git 配了真人身份 | `git config --global user.name` 有值 | 提交记录追不到人 |
-| 目标项目已 `git init` | 项目目录里有 `.git/` | 分支、提交、审查全失效 |
+| 设计 | `01-设计/` | 原型由**它自己写**，**验收、单文件校验、组件规范、页面规格都是它的活** |
+| 产品 | `02-产品/` | 只读原型 + 派发问答，**不读设计文档**，保证阶段 1 审查的交叉核对有效 |
+| 架构 | `03-架构/` | 7 件产物；数据库设计里每张表都要写「与上游不一致处」；交活前要核 PRD 每条规则有没有落点 |
+| 开发 | `04-开发/` + `src/` | 技术方案先落盘、过门 2A，才有第一个 commit |
+| 测试 | `05-测试/` | 用例从 AC 反推，不是从代码反推 |
+| 审查 | `07-审查/` | 每阶段一次，求差集，不复审 |
+| 运维 | `06-运维/` | 交的文档是**人拿着去发布和回滚的**，不是给 AI 看的 |
 
-## 四、手工装（不想让 AI 装）
+**只有架构的「写多少」按需**：角色每次都派，但已有架构文档时只更新受影响的章节。
 
-### 4.1 全局指令
+**主 agent 不写代码，但权限上不受限。**
 
-```bash
-mkdir -p ~/.config/opencode
-cp 01-全局AGENTS模板.md ~/.config/opencode/AGENTS.md
-```
-
-验证：新开会话，问「你的任务分级规则是什么」，能答出小 / 中 / 大三级。
-
-### 4.2 七个角色
-
-`02-subagent模版.md` 里有 7 个 ````markdown 块，每块是一个角色，**自带 frontmatter**，整块复制成文件即可：
-
-```text
-~/.config/opencode/agents/
-├─ product-manager.md
-├─ designer.md
-├─ architect.md
-├─ fullstack-dev.md
-├─ test-runner.md
-├─ ops-engineer.md
-└─ code-reviewer.md
-```
-
-只需改每块里的 `model` 一行为你本机有的模型。**`mode: subagent` 不能删**——不写会被当成主 agent，还抢走本该派给子代理的活。
-
-验证：`ls ~/.config/opencode/agents/` 有 7 个文件；新会话里说「用产品角色写个 PRD」，能被派出去。
-
-### 4.3 技能与 MCP
-
-**先装通用的（skills 市场 + 常用 MCP），再单独接两个工具：OpenDesign 与 Archify。**
-
-按 `03-skill与mcp模板.md` 的表格装：
-
-```bash
-# 技能来源
-/plugin marketplace add anthropics/skills
-/plugin marketplace add obra/superpowers
-
-# 产品角色的提问技能（只装这两个，不装 grill-with-docs）
-npx skills@latest add mattpocock/skills --skill=grill-me --skill=grilling -a opencode
-
-# MCP 按需添加
-opencode mcp add context7 --global --url https://mcp.context7.com/mcp
-opencode mcp add gitlab --global --url https://gitlab.example.com/api/v4/mcp
-```
-
-验证：`opencode mcp list` 里已配的 server 显示 `connected`；`ls ~/.agents/skills/` 能看到 `grill-me` 与 `grilling`。
-
-**`grill-with-docs` 不装。** 它会往仓库根写 `GLOSSARY.md`、往 `docs/adr/` 写 ADR，和我们的 `docs/01-产品/04-产品术语表.md` / `docs/03-架构/07-ADR重要决策/` 是两套。两套术语表同时存在比没有更糟。
-
-**`grill-me` 的已知限制**：它的 frontmatter 带 `disable-model-invocation: true`，只能由人在会话里 `/grill-me` 手动触发，**子代理自己调不动**。所以 `02-subagent模版.md` 产品 §4.3 把 grilling 的协议内联进了文档——skill 触发不了也能按文档做。
-
-**下面两个工具不走上面这套**：OpenDesign 是 MCP + CLI，Archify 是 skill + CLI，各有各的装法。
-
-#### OpenDesign（设计角色出原型）
-
-官方 `od mcp install opencode` 生成的配置**不能直接用**，两个坑：`od` 在 macOS 上被 `/usr/bin/od`（八进制 dump）占住；daemon 端口随机，不一定是 7456。
-
-**三步装好：**
-
-```bash
-# 1. 打开桌面版（daemon 必须开着）
-open -a "Open Design"
-
-# 2. 查实际端口
-lsof -nP -iTCP -sTCP:LISTEN | grep -i design
-```
-
-```jsonc
-// 3. 写进 ~/.config/opencode/opencode.json 的 mcp 段
-"open-design": {
-  "type": "local",
-  "command": [
-    "/Users/<你>/.local/bin/node",
-    "/Applications/Open Design.app/Contents/Resources/app/prebundled/daemon/daemon-cli.mjs",
-    "mcp",
-    "--daemon-url", "http://127.0.0.1:<上一步查到的端口>"
-  ],
-  "enabled": true
-}
-```
-
-**三个必须**：`node` 用绝对路径；`daemon-cli.mjs` 用绝对路径；`--daemon-url` 写真实端口。少一样就连不上。
-
-**CLI 兜底**（MCP 不通时等价可用）：
-
-```bash
-export OD_DAEMON_URL=http://127.0.0.1:<端口>
-node "/Applications/Open Design.app/Contents/Resources/app/prebundled/daemon/daemon-cli.mjs" project list --json
-```
-
-验证：重启 OpenChamber，让它调 `list_projects`，能返回项目列表（空列表也算通）。
-
-**端口会变。** 每次重开桌面版端口都可能不同，连不上时先重新查端口改配置。
-
-#### Archify（架构角色与运维角色出图）
-
-**它是 skill + Node CLI，不是 MCP。** skill 让 agent 知道怎么画，CLI 负责校验和渲染。
-
-**走代理，否则克隆会 300 秒超时。** 下面按 Clash 默认端口 7897 写，你自己的端口用 `nc -z 127.0.0.1 7897` 之类确认：
-
-```bash
-export https_proxy=http://127.0.0.1:7897
-export http_proxy=http://127.0.0.1:7897
-
-# 全局装（推荐）
-npx -y skills@latest add https://archify.si --skill archify --agent opencode --global --copy --yes
-```
-
-**源必须是 `https://archify.si`，不是 `archify.si`。** 前者走 well-known 端点只拉 skill 本体（203 个文件），后者会被当成 git 仓库去克隆，直接报 `repository 'archify.si' does not exist`。也不要写 `tt-a1i/archify`——仓库 141 MB，大概率超时。
-
-装到 `~/.agents/skills/archify`。
-
-**验证：**
-
-```bash
-node ~/.agents/skills/archify/bin/archify.mjs doctor
-```
-
-20 多项全 `[ok]` 才算装好（Node 版本、11 个 renderer、schema、viewer 运行时）。
-
-**怎么用：** 填一份 JSON 描述结构，跑 `finalize`，它做四个校验（schema / 交付 / 产物 / 真实浏览器渲染）。
-
-```bash
-node ~/.agents/skills/archify/bin/archify.mjs finalize architecture \
-  candidate.json 02-架构图示.html --quality showcase --json
-```
-
-**四个校验全过才算交付。** 过了还要看返回里的 `visualReviewRecommendation`——有交叉连线就按它给的 hints 调坐标重跑，最多两轮。**校验过了不等于图好看。**
-
-| 项 | 说明 |
+| 项 | 事实 |
 |---|---|
-| 产物 | **单个自包含 HTML**（约 850 KB），零依赖，`file://` 直接打开 |
-| 附带 | `.finalize.json` + `.browser-check.json` 交付凭据 |
-| 导出 | PNG / JPEG / WebP / SVG（双主题）/ WebM（带运动） |
-| 运行依赖 | Node.js ≥ 18，无其他依赖 |
-| 输出位置 | 架构角色 → `docs/03-架构/02-架构图示.html`（或 `02-架构图示/`）、`03-状态机/`、`06-ER图/`（后两个恒为目录，文件名带序号，不建 `index.html`）；运维角色 → `docs/06-运维/02-部署拓扑.html`（或 `02-部署拓扑/`） |
+| 权限 | **没有路径禁区**。对所有目录与内容都能读写，方便干特别的事（一次性排查、改 `docs/` 结构、临时脚本） |
+| 规范 | 项目代码仍只由开发子代理写；主 agent 自己动手等于绕过开发与阶段 2 审查，**必须在交付里写明为什么** |
+| 部署 | 发布动作仍由人执行 |
 
-**10 种图型**：架构、工作流、时序、数据流、生命周期、ERD、类图、树、时间线、瀑布。
+**权限不设限是为了不被卡住；走不走流程靠规则和交付记录约束**——「能做」不等于「该做」。
 
-**两条硬约束：**
+## 六、三条内接缝
 
-| 约束 | 值 |
-|---|---|
-| 节点数 | **8–12 个**，超过就拆图 |
-| 画布宽 | ≤ 1240px（宽高比 ≥ 1.55 时可到 1790px）；再宽文字会小到读不了 |
+| 接缝 | 丢什么 | 补什么 |
+|---|---|---|
+| 设计 → 产品 | 产品会照着设计写需求，两个视角趋同 | **产品不读设计文档**，只读原型 + 派发问答 |
+| 架构 → 开发 | 技术方案后补（实测代码早 52 分钟） | **技术方案必须先落盘并经门 2A 放行**；判据是时间戳 |
+| 测试 → 运维 | 运维不知道测试发现的脆弱点 | 运维读测试报告，手册的「回滚」要对应测试报告里的风险项 |
 
-**它不是绘图编辑器，也不是 Mermaid 换皮。** 官方定位是「把技术意图变成可沟通的产物」——不做拖拽精修，不做托管分享，不是无限画布。复杂到 40 个节点以上，该拆成多张图。
+## 七、审查怎么跑
 
-**我们只用它画三种东西：**
+**每个阶段一次，共 3 次。** 每次是一整套产物交叉核对，不是每个文件审一遍。
 
-| 图 | Archify 类型 | 产物 | 谁产出 |
-|---|---|---|---|
-| 架构图示（逻辑架构 + 系统上下文） | `architecture` | `02-架构图示.html` | 架构角色 |
-| 状态机 | `lifecycle` | `03-状态机/1-<实体>.html`（每个实体一张，恒为目录） | 架构角色 |
-| ER 图（全字段表结构） | `erd` | `06-ER图/<N>-<域>.html`（一张 8–12 表） | 架构角色 |
-| 部署拓扑（测试 + 生产，各一个区域 + 私网） | `architecture` + `engineering_profile: deployment-ownership` | `02-部署拓扑.html` | 运维角色 |
+| 审查 | 核心工序 | 时间上限 |
+|---|---|---|
+| 阶段 1 | 五道工序：PRD 说的页面 − 原型实际有 − 页面规格写了 → 差集 | 45 分钟 |
+| 阶段 2 | 规则链：PRD 规则 → 架构落点 → 技术方案路径 → 代码位置 | 60 分钟 |
+| 阶段 3 | AC 链：AC → 测试方案用例 → 测试报告结果 → 运维兜底 | 30 分钟 |
 
-**一次 `finalize` 只能出一种图。** Archify 的 `meta.views` 是同一张图的聚焦切换（比如只高亮某几个节点），不是把架构图和状态机拼在一起——两者 schema 完全不同。所以架构、状态机、ER 是三个独立文件。
+**差集才是主要产出。** 通读只能看出「写了什么」，看不出「缺了什么」。
 
-**流程时序图仍然用 Mermaid 写在 `01-系统架构.md` 里。** 它数量多、改得勤、要对着读，做成 HTML 不划算。
+**不复审**：每条 P0/P1 必须写成一条能跑的命令，作者改完自己跑，把输出贴进报告；人放行时只看有没有 🔴。
 
-### 4.4 项目级配置
+**自检表是入口**：作者交活前照 `docs/07-审查/01-审查清单/01-审查清单.md` 过一遍。**可发现且作者填了 ✅ 的占比 > 30% → 判「自检造假」，退回重写。**
 
-**第一步，把这套文档拷进项目。**
+## 八、装完怎么验
 
 ```bash
-cd <项目根>
-mkdir -p docs/99-模板文档
-cp <本目录>/*.md docs/99-模板文档/
+# 1. agent 应为 8（1 主 + 7 角色），primary 只能有一份
+ls ~/.config/opencode/agents/ | wc -l
+grep -l "^mode: primary" ~/.config/opencode/agents/*.md
+
+# 2. skill 应为 8 个 workflow
+ls ~/.agents/skills/ | grep -c workflow
+
+# 3. 全局 AGENTS.md 应为 9 节，且搜不到门规则
+grep -c "^## " ~/.config/opencode/AGENTS.md
+grep -c "任务分级" ~/.config/opencode/AGENTS.md      # 必须为 0
+
+# 4. 门规则在 agent 里
+grep -c "四道门" ~/.config/opencode/agents/fullstack-workflow.md   # ≥ 1
 ```
 
-**第二步，生成项目自己的 `AGENTS.md`。**
+**两条只能人验**：在那个主 agent 里说「改个错别字」→ 它应该拒收；说「做个 X」→ 它应该先调 `init-project` 建骨架，再问清范围。
 
-```bash
-cp docs/99-模板文档/04-项目AGENTS模板.md AGENTS.md
-```
-
-把「待补充」换成实际值：技术栈、命令、受保护分支。**保持 100 行以内**——规则堆多了遵守率反而下降。
-
-**模块级规矩不要写在根目录，写进那个目录自己的 `AGENTS.md`。** OpenChamber 从当前目录向上找到项目根，沿途的 `AGENTS.md` 全部加载。
-
-**第三步，按目录模板建另外三个目录。**
-
-```text
-docs/     ← 照抄，一个字不改（99-模板文档 也在这里）
-src/      ← 按技术栈裁剪
-test/     ← 按工具裁剪
-deploy/   ← 按平台裁剪
-```
-
-验证：`ls docs/99-模板文档/` 有 7 个文件；`ls docs/0*` 能看到 7 个产物目录。
-
-## 五、装完怎么用
-
-### 5.1 第一次开工
-
-```text
-1. 在项目里开一个 OpenChamber 会话
-2. 说「按 PRD1 做」，主 agent 自己判断该派哪个角色
-3. 每交完一份产物就停下等人放行：产品 → 设计 → 架构 → 技术方案 → 测试方案 → 运维 → 验收 → 上线（8 道门）
-4. 你说过「可以」，它才继续
-```
-
-### 5.2 主 agent 会怎么走
-
-| 任务级别 | 怎么判断 | 派谁 | 过几道门 |
-|---|---|---|---|
-| 小 | 单文件、不改数据结构、可一次回滚 | 自己做，不派 | **0 道** |
-| 中 | 多文件、跨模块、新增功能 | 产品 → 全栈开发 → 测试 → 审查 | **3 道**：门 1 / 门 4 / 门 7 |
-| 大 | 改数据结构、需迁移、上生产 | 七个角色，架构按需介入 | **8 道**，每道一个角色 |
-
-**每派完一个角色，就停下等人放行。** 人只回答一个问题（「这是不是真的」），不判断质量——质量归审查。
-
-**有些产物要先审过人过：** 大任务的 PRD（CR1）、架构 + TD（CR2）、代码（CR3）。审查没过，人不看这一版。其余四道（设计 / TP / 运维 / 上线）只过人，不审。
-
-### 5.3 产物落在哪
-
-```text
-docs/01-产品/      PRD（链上，带版本）、BRD / MRD / 术语表（项目级，不带版本）
-docs/02-设计/      页面规格（链上）、设计系统登记 / 原型图（项目级）
-docs/03-架构/      系统架构 / 架构图示 / 状态机 / 数据库设计 / ER 图 / ADR（链上）
-                  项目环境规范（项目级）
-docs/04-开发/      技术方案 / 实现记录（链上）、代码规范（项目级）
-docs/05-测试/      测试方案 / 测试报告（链上）、测试策略（项目级）
-docs/06-运维/      服务详细情况 / 部署拓扑 / 运维手册 / 发布记录（全项目级）
-docs/07-审查/      审查报告（链上）、审查清单（项目级）
-docs/99-tmp/       技能原料，任务结束清空，不入库
-docs/99-归档/      版本 / 废弃 / 发布快照，只读；**只在 dev 分支上**
-```
-
-**链上的产物带版本号且全链同版本；项目级的不带版本，靠 git log 追历史。** 见 `06-项目目录模板.md` 的 5.1。
-
-## 六、三条铁律
-
-| 规则 | 说明 |
-|---|---|
-| `docs/` 是唯一状态源 | 飞书、看板只做镜像，不得反向写状态 |
-| 合并与上线权在人 | `test` / `prod` 只有人能合；AI 最高推到 `dev` |
-| 审查是生效判定 | 写完不算，测试通过也不算，审查通过才算 |
-
-## 七、常见问题
+## 九、卡住时
 
 | 现象 | 原因 | 怎么修 |
 |---|---|---|
-| 角色装上了但调不出来 | 缺 `mode: subagent` | 补上，重启 OpenChamber |
-| 主 agent 自己把活干完了 | `description` 太笼统 | 写清「什么时候用」，例如「需求模糊、验收标准不清楚时使用」 |
-| 技能不触发 | `description` 与实际任务不匹配 | 改 `description`，写清触发场景 |
-| 该用的技能没在表里 | 表只覆盖常用 | 让它用 `find-skills` 现找 |
-| MCP 显示 needs authentication | 远程 server 要 OAuth | 会话里跑 `/mcps`，选中它登录 |
-| 子代理读不到文件 | 路径写成了相对当前目录 | 文档里一律用项目根开始的相对路径 |
-| 它一次派了多个角色 | 没读到「一次只派一个环节」 | 确认 `01` 已装成全局 `AGENTS.md` |
-| 越权改了不该改的目录 | 子代理权限没配 | 检查该角色 frontmatter 里的 `permissions` |
-| OpenDesign 连不上 | daemon 端口变了，或没开桌面版 | 重查端口改 `--daemon-url`；桌面版必须开着 |
-| Archify 装不上，报 clone timeout | 没走代理，或源写成了 `archify.si` | 导出 `https_proxy`；源写 `https://archify.si` |
-| Archify 说图不好看但门都过了 | 有交叉连线没修 | 看 `visualReviewRecommendation` 的 hints，调 `pos` 重跑 |
-| 部署拓扑报 `deployment-private-state` | 数据库没放进 security-group | 每个环境建一个私网安全组，包住应用 + 数据库 |
-| 部署拓扑报 `deployment-crossing-mechanism` | 连线 label 太笼统 | 写成「协议 + 端口 + 路径」，如 `HTTP 8080 轮询` |
-| ER 图报 `references unknown entity` | `references` 写成了表名 | 用 entity 的 `id`：`"user.id"` 而不是 `"users.id"` |
+| 选不到主 agent | 文件没装或 `mode` 不是 `primary` | `grep -l "^mode: primary"` |
+| 主 agent 自己把活干完了 | 它被装成了 `subagent` | 检查 frontmatter |
+| 小改动也开三阶段 | 选错 agent | 手动切 `build`，这是设计行为不是 bug |
+| 角色调不出来 | 该角色缺 `mode: subagent` | 检查 frontmatter |
+| 一次派了多个角色 | 没读到「一次只派一个环节」 | 确认职责链 |
+| 设计角色拿不到对标站截图 | 浏览器内核没装，或页面要登录 | 装 `webapp-testing` 的浏览器；登录态找编排者要 |
+| Archify 安装超时 | 没走代理，或源写成 `archify.si` | 导出 `https_proxy`；源写 `https://archify.si` |
+| Archify 说图不好看但门都过了 | 有交叉连线没修 | 看 `visualReviewRecommendation` 调 `pos` 重跑 |
+| 部署拓扑报 `deployment-private-state` | 数据库没放进 security-group | 每个环境一个私网安全组，包住应用 + 数据库 |
+| ER 图报 `references unknown entity` | `references` 写成了表名 | 用 entity 的 `id` |
+
+## 十、活版本在哪
+
+| 这份备份 | 活版本 |
+|---|---|
+| `01-全局AGENTS模板.md` | `templates/AGENTS.md` |
+| `02-subagent模版.md` | `agents/*.md`（8 个） |
+| `03-skill与mcp模板.md` | `skills/init-environment/SKILL.md` 第四节 |
+| `04-项目AGENTS模板.md` | `templates/project-AGENTS.md` |
+| `05-docs文档模板.md` | `skills/fullstack-workflow/references/doc-templates/`（8 份模板） |
+| `06-项目目录模板.md` | `skills/fullstack-workflow/references/project-layout.md` |
+| 本文件 | 仓库根 `README.md` |
+
+**改了活版本要回来同步这里；只改这里不算生效。**
+
+**05 与 8 份文件怎么对**：`00-readme.md` → 一、README；`02-design.md` → 二、设计；`01-product.md` → 三、产品；`03-architecture.md` → 四、架构；`04-dev.md` → 五、开发；`05-test.md` → 六、测试；`06-ops.md` → 七、运维；`07-review.md` → 八、审查。

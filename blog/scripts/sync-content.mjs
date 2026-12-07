@@ -8,7 +8,8 @@
  * 在站点里手改会被下一次同步覆盖。改内容去改源仓库。
  *
  * 用法：
- *   npm run sync
+ *   npm run sync                                  # 笔记 + 工作流 + 模板副本
+ *   WORKFLOW_ONLY=1 npm run sync:workflow         # 只同步工作流与模板副本（笔记内容冻结时用）
  *   NOTES_SRC=/path/to/fullstack-notes WORKFLOW_SRC=/path/to/fullstack-workflow npm run sync
  */
 import fs from "node:fs";
@@ -36,6 +37,14 @@ const RENAMES = [["C++", "Cpp"]];
 
 const SKIP_DIRS = new Set([".git", ".openchamber", "node_modules"]);
 const SKIP_FILES = new Set([".DS_Store"]);
+
+/**
+ * 默认两条都跑；WORKFLOW_ONLY=1 时只同步 Agent 工作流与模板副本。
+ *
+ * 为什么要有这个开关：fullstack-notes 正在大改，站点这边要先把笔记内容冻在当前版，
+ * 只跟进 fullstack-workflow。等笔记定稿了去掉 WORKFLOW_ONLY 再整体同步一次。
+ */
+const workflowOnly = process.env.WORKFLOW_ONLY === "1";
 
 const read = (file) => fs.readFileSync(file, "utf8");
 const write = (file, text) => {
@@ -119,6 +128,47 @@ const h1Of = (text) => {
   const line = text.split("\n").find((l) => l.startsWith("# "));
   return line ? line.slice(2).trim() : null;
 };
+
+/**
+ * 裸尖括号占位符（<版本>、<短名>、<SHA> …）会让 Vue 当成 HTML 标签，
+ * 整页报「Element is missing end tag」，构建直接挂。包成行内代码即可。
+ *
+ * 只处理围栏之外的正文：围栏可能是 ``` 也可能是 ````（模板里套模板），
+ * 所以按开启时那串反引号的长度配对关闭，不能见 ``` 就当边界。
+ */
+function protectPlaceholder(text) {
+  const lines = text.split("\n");
+  let fence = null;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    const open = /^\s*(`{3,})/.exec(line);
+
+    if (fence) {
+      // 只有反引号数不少于开启长度的行才算关闭
+      if (open && open[1].length >= fence.length && line.trim().replace(/`/g, "") === "") {
+        fence = null;
+      }
+      continue;
+    }
+    if (open) {
+      fence = open[1];
+      continue;
+    }
+    if (!line.includes("<")) continue;
+
+    // 按行内代码分段：反引号包住的部分原样保留，只处理正文段
+    lines[i] = line
+      .split(/(`[^`\n]*`)/)
+      .map((seg) =>
+        seg.startsWith("`") && seg.endsWith("`") && seg.length >= 2
+          ? seg
+          : seg.replace(/<([^<>\s]{1,40})>/g, "`<$1>`"),
+      )
+      .join("");
+  }
+  return lines.join("\n");
+}
 
 /* ---------------- 目标一：全栈笔记 ---------------- */
 
@@ -211,8 +261,8 @@ const WORKFLOW_DOCS = [
   {
     file: "02-subagent模版.md",
     title: "02-subagent模板",
-    summary: "七个角色的系统提示词",
-    target: "拆成 7 个文件进 `~/.config/opencode/agents/`",
+    summary: "1 个主 agent + 7 个角色，各自的系统提示词",
+    target: "拆成 8 个文件进 `~/.config/opencode/agents/`",
   },
   {
     file: "03-skill与mcp模板.md",
@@ -249,7 +299,7 @@ const buildWorkflowHome = () =>
     "",
     "# Agent 工作流目录",
     "",
-    "一套「AI + 人」的端到端交付规范：七个岗位角色、八道门，把人和 AI 的分工钉死。",
+    "一套「AI + 人」的端到端交付规范：三阶段、四道门、六个停点、七个岗位角色，把人和 AI 的分工钉死。",
     "",
     "下表是全部 7 份文档，点标题进正文；左侧边栏是同一套顺序。",
     "",
@@ -287,10 +337,10 @@ function syncWorkflow() {
       text = text
         // 站内页面标题用中文名，不用仓库名
         .replace(/^# fullstack-workflow$/m, "# Agent 工作流")
-        // 站点上不需要「存档 / 活版本在哪」这类仓库内说明
+        // 站点上不需要「合订本备份 / 活版本在哪」这类仓库内说明，换成一句给读者的定位
         .replace(
-          /^> \*\*这是 v1\.0\.0 定稿存档[\s\S]*?不是给新项目装的。\n/m,
-          "> 这套规范是 v1.0.0 定稿版：7 份文档，装好 OpenChamber 之后整套丢给 AI 就能配好并开工。\n",
+          /^(> \*\*这是合订本备份[\s\S]*?两者内容必须一致：改了活版本，这里要跟着改；改了这里，活版本也要改。\n)/m,
+          "> 这套规范是 v2.2.1 定稿版：7 份文档，装好 OpenChamber 之后整套丢给 AI 就能配好并开工。\n",
         )
         // 源仓库里的安装路径换成站点里能点的链接
         .replace(
@@ -299,10 +349,22 @@ function syncWorkflow() {
         );
     }
 
+    // 站点读者不需要「这是备份 / 活版本在哪」这类仓库内说明。
+    // 它们可能出现在文件最开头（H1 之前），也可能在 H1 之后，两处都去掉。
+    text = text.replace(/^> \*\*这是备份[\s\S]*?(?=\n[^>\n]|\n#)/m, "");
+    text = text.replace(/^(# [^\n]+\n\n)> \*\*这是备份[\s\S]*?(?=\n[^>\n]|\n$)/m, "$1");
+
+    // 工作流正文里大量 <版本>、<短名> 这类占位符，不包成代码 Vue 会把整页编译挂掉
+    text = protectPlaceholder(text);
+    // 去掉说明块后常留下多余空行；frontmatter 与 H1 之间也不例外
+    text = text.replace(/\n{3,}/g, "\n\n");
+
     // README 用 permalink 落到 00-内容导读，避免和首页 index.md 抢 /workflow/
     const fm = { title: doc.title };
     if (doc.permalink) fm.permalink = doc.permalink;
     text = withFrontmatter(text, fm);
+    // frontmatter 之后再压一次：frontmatter 与 H1 之间只留一个空行
+    text = text.replace(/^(---\n[\s\S]*?\n---\n)\n{2,}/, "$1\n");
 
     write(path.join(DEST_WORKFLOW, name), text);
     pages++;
@@ -334,6 +396,7 @@ function syncWorkflow() {
   }
 
   console.log(
+    (workflowOnly ? "（仅工作流）" : "") +
     `workflow ${path.relative(repoDir, WORKFLOW_SRC)}/backup-docs -> ` +
       `blog/src/workflow（${pages} 页 + 目录首页）`,
   );
@@ -412,6 +475,6 @@ function check() {
   return problems.length;
 }
 
-syncNotes();
+if (!workflowOnly) syncNotes();
 syncWorkflow();
 process.exitCode = check() ? 1 : 0;

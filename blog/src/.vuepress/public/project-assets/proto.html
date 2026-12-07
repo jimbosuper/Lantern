@@ -174,32 +174,6 @@
     flex: 0 0 auto;
   }
 
-  .proto-tabs {
-    display: none;
-  }
-
-  .proto-tab {
-    appearance: none;
-    border: 0;
-    background: transparent;
-    font-family: inherit;
-    font-size: 0.8125rem;
-    line-height: 1.4;
-    color: var(--text-78);
-    padding: 6px 12px;
-    border-radius: 7px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.18s var(--ease), color 0.18s var(--ease);
-  }
-
-  .proto-tab:hover { color: var(--text); background: var(--hover-tint); }
-
-  .proto-tab.is-active {
-    background: var(--tab-active-bg);
-    color: var(--white);
-  }
-
   .proto-device {
     display: flex;
     gap: 2px;
@@ -1138,7 +1112,6 @@
 
   @media (max-width: 1180px) {
     .proto-bar { flex-wrap: wrap; height: auto; padding: 6px 10px; gap: 6px; }
-    .proto-tabs { order: 1; }
     .proto-states { order: 2; margin-left: 0; }
     .proto-device { order: 3; margin-left: 0; }
     .proto-device button { padding: 5px 8px; font-size: 0.75rem; }

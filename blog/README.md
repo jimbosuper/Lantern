@@ -15,6 +15,7 @@ VuePress 2 + vuepress-theme-hope 2，发布在 Cloudflare Pages：<https://study
 ```bash
 npm install
 npm run sync          # 从两个内容源仓库拉笔记与工作流（首次必须）
+npm run sync:workflow # 只同步工作流与模板副本（笔记冻结时用）
 npm run sync:project  # 从 ../docs/ 生成项目栏目（首次也必须）
 npm run dev           # http://localhost:8080
 npm run build         # 产物在 src/.vuepress/dist
