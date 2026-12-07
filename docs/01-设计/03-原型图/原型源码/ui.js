@@ -375,9 +375,18 @@
 
   function setState(state) {
     currentState = state;
+    // 只作用于当前屏：其他屏的面板不该被点亮（它们被 hidden 藏着，
+    // 打开会让切回来时带着上一条链的态）
     document.querySelectorAll(".state-panel").forEach(function (panel) {
       var screen = panel.closest(".screen");
+      var isActive = screen.classList.contains("is-active");
       var body = screen.querySelector(".screen-body");
+
+      if (!isActive) {
+        panel.classList.remove("is-on");
+        if (body) body.classList.remove("is-hidden");
+        return;
+      }
 
       // 非正常态：正文让位给状态面板；正常态反过来
       panel.classList.toggle("is-on", state !== "normal");

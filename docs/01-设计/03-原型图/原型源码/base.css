@@ -67,6 +67,17 @@
     --shimmer-base: #f6f6f7;
     --shimmer-sweep: #ececef;
 
+    /* 原型工具条（道具层）：刻意与产品界面反色，一眼可辨 */
+    --proto-bg: #17181c;
+    --proto-fg: rgba(255, 255, 255, 0.66);
+    --proto-fg-strong: #ffffff;
+    --proto-fg-dim: rgba(255, 255, 255, 0.62);
+    --proto-pill-bg: rgba(255, 255, 255, 0.07);
+    --proto-pill-border: rgba(255, 255, 255, 0.12);
+    --proto-pill-hover: rgba(255, 255, 255, 0.10);
+    --proto-active-bg: #f4f4f5;
+    --proto-active-fg: #17181c;
+
     --code-bg: #fbfbfc;
     --code-text: #2f3138;
     --code-line-no: #b4b4ba;
@@ -118,6 +129,7 @@
 
   .app { height: 100dvh; display: flex; flex-direction: column; }
 
+  /* 原型工具条：刻意做成深色，与白色产品界面分开——它是道具，不是产品的一部分 */
   .proto-bar {
     flex: 0 0 auto;
     height: var(--bar-h);
@@ -125,8 +137,9 @@
     align-items: center;
     gap: 20px;
     padding: 0 16px;
-    background: var(--bg);
-    border-bottom: 1px solid var(--divider);
+    background: var(--proto-bg);
+    color: var(--proto-fg);
+    border-bottom: 0;
     position: relative;
     z-index: 50;
   }
@@ -136,7 +149,7 @@
     align-items: center;
     gap: 8px;
     font-size: 0.75rem;
-    color: var(--text-56);
+    color: var(--proto-fg-dim);
     letter-spacing: 0.02em;
     white-space: nowrap;
   }
@@ -185,7 +198,7 @@
     gap: 2px;
     margin-left: auto;
     padding: 4px;
-    background: var(--bg-subtle);
+    background: var(--proto-pill-bg);
     border-radius: 10px;
   }
 
@@ -196,7 +209,7 @@
     font-family: inherit;
     font-size: 0.8125rem;
     line-height: 1.4;
-    color: var(--text-78);
+    color: var(--proto-fg);
     padding: 6px 10px;
     border-radius: 7px;
     cursor: pointer;
@@ -204,7 +217,7 @@
     transition: background 0.18s var(--ease), color 0.18s var(--ease);
   }
 
-  .proto-device button:hover { color: var(--text); background: var(--hover-tint); }
+  .proto-device button:hover { color: var(--proto-fg-strong); background: var(--proto-pill-hover); }
 
   .proto-device button.is-active {
     background: var(--brand);
@@ -250,6 +263,7 @@
   }
 
   .screen { display: none; min-height: 100%; }
+
   .screen.is-active { display: block; }
   [hidden] { display: none !important; }
 
@@ -605,13 +619,16 @@
     border-top: 1px solid var(--divider);
   }
 
+  /* 首页这类「内容不够高」的屏：让主区至少占满可视高，页脚才沉底 */
+  .screen.is-active > main { min-height: calc(100dvh - var(--bar-h) - var(--nav-h) - 96px); }
+
   /* ---------- 目录型页面 ---------- */
 
   .layout {
     display: grid;
     grid-template-columns: var(--side-w) minmax(0, 1fr);
     align-items: start;
-    min-height: calc(100% - var(--nav-h));
+    min-height: calc(100dvh - var(--bar-h) - var(--nav-h));
   }
 
   .sidebar {
@@ -1123,13 +1140,22 @@
   @media (max-width: 720px) {
     .proto-brand { display: none; }
     .proto-bar { gap: 8px; padding: 0 8px; }
-    .proto-tabs { margin: 0; overflow-x: auto; scrollbar-width: none; }
-    .proto-tabs::-webkit-scrollbar { display: none; }
-    .proto-tab { padding: 5px 9px; font-size: 0.75rem; }
     .proto-device { margin-left: auto; }
     .proto-device button { padding: 5px 8px; font-size: 0.75rem; }
     .app[data-device="mobile"] .stage { padding: 8px; }
   }
+
+  /* 手机档：产品导航换行，不许被裁掉——切屏只有这一条路 */
+  .app[data-device="mobile"] .site-topbar { height: auto; }
+  .app[data-device="mobile"] .nav-inner { flex-wrap: wrap; padding: 8px 14px; gap: 6px 10px; }
+  .app[data-device="mobile"] .site-nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0 2px;
+    overflow-x: visible;
+  }
+  .app[data-device="mobile"] .site-nav a { line-height: 26px; padding: 0 6px; font-size: 0.8125rem; }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
@@ -1173,6 +1199,14 @@
     --danger-text: #f2a1a1;
     --danger-border: #5b3333;
     --danger-bg: #2a1c1c;
+
+    /* 深色下产品界面也变深了，道具层改用「更亮一档 + 主色描边」才分得开 */
+    --proto-bg: #2b2d33;
+    --proto-fg: rgba(255, 255, 255, 0.78);
+    --proto-pill-bg: rgba(255, 255, 255, 0.10);
+    --proto-pill-border: rgba(255, 255, 255, 0.16);
+    --proto-active-bg: var(--brand);
+    --proto-active-fg: #0d1a13;
   }
 
   /* ---------- 四态 ---------- */
@@ -1218,15 +1252,15 @@
     display: flex;
     gap: 2px;
     margin-left: 24px;
-    background: var(--bg-subtle);
-    border: 1px solid var(--divider);
+    background: var(--proto-pill-bg);
+    border: 1px solid var(--proto-pill-border);
     border-radius: 10px;
     padding: 4px;
   }
   .proto-states button {
     border: 0;
     background: transparent;
-    color: var(--text-56);
+    color: var(--proto-fg);
     font-size: 0.8125rem;
     line-height: 1.4;
     padding: 5px 12px;
@@ -1236,8 +1270,8 @@
     white-space: nowrap;
     transition: background 0.18s var(--ease), color 0.18s var(--ease);
   }
-  .proto-states button:hover { color: var(--text); background: var(--hover-tint); }
-  .proto-states button.is-active { background: var(--tab-active-bg); color: var(--white); }
+  .proto-states button:hover { color: var(--proto-fg-strong); background: var(--proto-pill-hover); }
+  .proto-states button.is-active { background: var(--proto-active-bg); color: var(--proto-active-fg); font-weight: 600; }
 
   /* ---------- 搜索面板 ---------- */
   .search-layer { position: fixed; inset: 0; background: rgba(20, 20, 24, 0.38); display: none; z-index: 40; }
