@@ -42,7 +42,7 @@ blog/
 │  │  ├─ public/            # avatar.png、favicon.svg、project-assets/（原型 / 架构图 / 部署拓扑）
 │  │  └─ styles/            # palette.scss、index.scss
 │  ├─ index.md              # 首页
-│  ├─ notes/                # 同步产物：10 方向 219 篇
+│  ├─ notes/                # 同步产物：10 方向 254 篇
 │  ├─ workflow/             # 同步产物：00-导读 + 01–06 + 首页
 │  ├─ projects/             # 00-内容导读 + 01-Lantern全栈博客（01-设计 … 07-审查 由 sync:project 生成）
 │  ├─ methods/              # 手写：学习方法目录
