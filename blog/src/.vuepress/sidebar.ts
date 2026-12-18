@@ -124,10 +124,6 @@ export const sidebar: SidebarOptions = {
   "/notes/": readDir(notesDir),
   "/workflow/": [
     {
-      text: "AI SDLC 软件研发流程",
-      link: "/workflow/ai-sdlc.html",
-    },
-    {
       text: "Agent 工作流",
       collapsible: false,
       children: WORKFLOW_ORDER.map(([file, text]) => ({ text, link: file })),

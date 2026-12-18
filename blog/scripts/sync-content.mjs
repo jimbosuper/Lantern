@@ -195,7 +195,7 @@ function protectPlaceholder(text) {
       .map((seg) =>
         seg.startsWith("`") && seg.endsWith("`") && seg.length >= 2
           ? seg
-          : seg.replace(/<([^<>\s]{1,40})>/g, "`<$1>`"),
+          : seg.replace(/<(?!\/)([^<>\s]{1,40})>/g, "`<$1>`"),
       )
       .join("");
   }
@@ -380,6 +380,24 @@ function syncWorkflow() {
         .replace(/\((AI SDLC软件研发流程\.html)\)/g, "(ai-sdlc.html)")
         // 图片写成 ./assets/…，Vite 才按相对资源处理
         .replace(/\]\(assets\//g, "](./assets/")
+        // 交互总图内嵌在 00-内容导读正文里，不单独占侧栏一项；
+        // 页面内链接新窗口打开，避免被 VuePress 的 SPA 路由拦截成 404
+        .replace(
+          "![AI SDLC 软件研发流程总图](./assets/ai-sdlc-overview.png)",
+          [
+            '<div class="project-embed embed-sdlc">',
+            '  <iframe src="/workflow/ai-sdlc.html" title="AI SDLC 软件研发流程" loading="lazy"></iframe>',
+            "</div>",
+          ].join("\n"),
+        )
+        .replace(
+          "总图把整套工作流、本地与生产环境、本地 GitLab、CI/CD、飞书和 `docs/` 目录放进同一个大块，里面再分 7 个小块；可交互版本见 [AI SDLC软件研发流程.html](ai-sdlc.html)。",
+          '总图把整套工作流、本地与生产环境、本地 GitLab、CI/CD、飞书和 `docs/` 目录放进同一个大块，里面再分 7 个小块。下面是可交互版本，可直接操作；也可<a href="/workflow/ai-sdlc.html" target="_blank" rel="noopener">在新窗口打开完整页面</a>。',
+        )
+        .replace(
+          "| 先看全景 | 上面的总图，或 [AI SDLC软件研发流程.html](ai-sdlc.html) 的交互版 |",
+          '| 先看全景 | 上面的交互总图（可直接操作，也可<a href="/workflow/ai-sdlc.html" target="_blank" rel="noopener">新窗口打开</a>） |',
+        )
         // 源仓库里的安装路径换成站点里能点的链接
         .replace(
           /[`]*\[\`?fullstack-workflow\/\`?\]\(\.\/fullstack-workflow\/\)[`]*/g,
@@ -424,16 +442,6 @@ function syncWorkflow() {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.copyFileSync(src, dest);
     workflowPublic++;
-  }
-
-  // README 里的总图走 Markdown 相对路径，跟页面一起放在 src/workflow/assets/
-  const overviewSrc = path.join(WORKFLOW_SRC, "assets/ai-sdlc-overview.png");
-  if (fs.existsSync(overviewSrc)) {
-    const dest = path.join(DEST_WORKFLOW, "assets/ai-sdlc-overview.png");
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.copyFileSync(overviewSrc, dest);
-  } else {
-    console.log("  ! 缺失 assets/ai-sdlc-overview.png，跳过");
   }
 
   // 项目内副本：工作流 v2.0.0 的目录规范 + 提问协议 + 8 份产物模板

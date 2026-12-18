@@ -11,9 +11,11 @@ permalink: "/workflow/00-内容导读.html"
 
 **总图：AI SDLC 软件研发流程**
 
-![AI SDLC 软件研发流程总图](./assets/ai-sdlc-overview.png)
+<div class="project-embed embed-sdlc">
+  <iframe src="/workflow/ai-sdlc.html" title="AI SDLC 软件研发流程" loading="lazy"></iframe>
+</div>
 
-总图把整套工作流、本地与生产环境、本地 GitLab、CI/CD、飞书和 `docs/` 目录放进同一个大块，里面再分 7 个小块；可交互版本见 [AI SDLC软件研发流程.html](ai-sdlc.html)。
+总图把整套工作流、本地与生产环境、本地 GitLab、CI/CD、飞书和 `docs/` 目录放进同一个大块，里面再分 7 个小块。下面是可交互版本，可直接操作；也可<a href="/workflow/ai-sdlc.html" target="_blank" rel="noopener">在新窗口打开完整页面</a>。
 
 **不要把它当默认 agent。** 小任务用内置的 `build`，中任务用 `plan` + `build`；这套东西是给**做项目、改数据结构、需要迁移或上线**的大任务准备的。选错了由人手动切走。
 
@@ -27,7 +29,7 @@ permalink: "/workflow/00-内容导读.html"
 
 | 你现在想 | 从哪读起 |
 |---|---|
-| 先看全景 | 上面的总图，或 [AI SDLC软件研发流程.html](ai-sdlc.html) 的交互版 |
+| 先看全景 | 上面的交互总图（可直接操作，也可<a href="/workflow/ai-sdlc.html" target="_blank" rel="noopener">新窗口打开</a>） |
 | 第一次了解这套 AI SDLC 研发流程 | 一、它解决什么问题 → 二、核心逻辑 → 三、日常怎么用 |
 | 想知道产物怎么命名、放在哪 | 四、产物落在哪：整棵目录树 |
 | 要在产研中心落地、接 GitLab / CI/CD / 飞书 | 五、产研中心真实工作环境与外部系统 |
