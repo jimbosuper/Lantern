@@ -60,7 +60,7 @@ const WORKFLOW_ORDER = [
 ];
 
 /**
- * 全栈项目：四个项目，01 已完成，02–04 只占名字。
+ * 全栈项目：三个项目，01 已完成，02–03 只占名字。
  *
  * - 目录名带序号，侧栏按序号排；目录名紧凑无空格，显示时补成可读的项目名。
  * - 还没做的项目没有页面，渲染成不可点击的标题；等目录建出来，对应占位项按序号自动消失。
@@ -72,7 +72,6 @@ const PROJECT_TITLES: Record<string, string> = {
 const PROJECT_PLACEHOLDERS = [
   "02-Janus 中转站",
   "03-Trove 知识库",
-  "04-Haven 基层医疗",
 ];
 
 const existingProjectOrders = new Set(
@@ -124,6 +123,10 @@ const readProjectDir = (dir: string, root = false): SidebarArrayOptions => {
 export const sidebar: SidebarOptions = {
   "/notes/": readDir(notesDir),
   "/workflow/": [
+    {
+      text: "AI SDLC 软件研发流程",
+      link: "/workflow/ai-sdlc.html",
+    },
     {
       text: "Agent 工作流",
       collapsible: false,

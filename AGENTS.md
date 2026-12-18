@@ -42,7 +42,8 @@ Lantern全栈博客/     # Git 仓库根（本地名；远端仓库仍是 studyn
    ├─ wrangler.jsonc           # 备用：Workers 静态资源部署
    └─ src/
       ├─ .vuepress/   # config.ts / theme.ts / navbar.ts / sidebar.ts / styles
-      │  └─ public/project-assets/  # proto.html / arch.html / topo.html（sync:project 拷入）
+      │  ├─ public/project-assets/  # proto.html / arch.html / topo.html（sync:project 拷入）
+      │  └─ public/workflow/        # ai-sdlc.html 交互总图（sync:workflow 拷入）
       ├─ index.md     # 首页（10 个方向的 feature 卡片）
       ├─ notes/       # 全栈笔记（同步产物，10 方向 254 篇）
       ├─ workflow/    # Agent 工作流（同步产物，00-导读 + 01–06 + 首页）
@@ -86,7 +87,7 @@ NOTES_SRC=/path/to/fullstack-notes WORKFLOW_SRC=/path/to/fullstack-workflow npm 
    - 源库 README → `notes/00-导读.md`；无 H1 的页面补 `title`
 4. **校验**：扫全站 Markdown 的跨篇链接与图片引用，断链或缺图直接报出来，退出码非 0
 
-**两条线同源、同时跟进：** `blog/src/workflow/` 发布 `fullstack-workflow/backup-docs` 的 7 份（当前 v2.2.1）；`docs/99-模板文档/` 复制 `skills/fullstack-workflow/references` 的规范与 8 份产物模板。两者由同一次 `npm run sync` 更新。
+**两条线同源、同时跟进：** `blog/src/workflow/` 发布 `fullstack-workflow/backup-docs` 的 7 份（当前 v2.3.0）；`docs/99-模板文档/` 复制 `skills/fullstack-workflow/references` 的规范与 8 份产物模板。两者由同一次 `npm run sync` 更新。
 
 验证：
 
@@ -125,7 +126,7 @@ blog/.wrangler/
 - 域名出现在 `theme.ts` 的 `hostname`、`author.url`、`sitemap.hostname` 三处，换域名要一起改
 - 首页内容在 `src/index.md`，样式限定在 `.home-aurora` 作用域内，不要写成全局选择器
 - `notes/index.md` 由 `scripts/gen-notes-index.mjs` 生成，**禁止手改**；要改样式就改脚本
-- `notes/`、`workflow/` 与 `projects/01-Lantern全栈博客/0N-*` 七个角色目录是同步产物，**禁止手改**
+- `notes/`、`workflow/`、`public/workflow/`（交互总图 `ai-sdlc.html`）与 `projects/01-Lantern全栈博客/0N-*` 七个角色目录是同步产物，**禁止手改**
 - **原型是功能演示版**：交付物只有 `docs/01-设计/03-原型图/index.html` 一个 html；源码分片在 `原型源码/`（`base.css` / `data.js` / `ui.js` / `pages/*.part` / `build.py`），改源码后跑 `python3 …/build.py` 重新生成，**不许手改 index.html**
 - `projects/00-内容导读`（即 `projects/README.md`，带 `permalink`）、`projects/01-Lantern全栈博客/{index,00-项目介绍}.md` 是手写
 
@@ -134,7 +135,7 @@ blog/.wrangler/
 - 仓库分支：`master`
 - Cloudflare Pages：Root directory `blog`，构建命令 `npm run build`（线上没有源仓库，只构建已提交内容），输出 `src/.vuepress/dist`
 - 推送 `master` 即自动部署，不需要 GitHub Actions
-- 构建产物体积：当前 405 页、1,897 个文件、233 MB，Cloudflare 上限是 20,000 文件 / 单文件 25 MiB，还有余量
+- 构建产物体积：当前 405 页、1,899 个文件、238 MB，Cloudflare 上限是 20,000 文件 / 单文件 25 MiB，还有余量
 - 新增内容后**必须把同步产物一起提交**，否则线上还是旧内容
 - 旧链接重定向写在 `blog/src/.vuepress/public/_redirects`（Cloudflare Pages 读取），随构建产物上线
 

@@ -26,6 +26,7 @@ const WORKFLOW_SRC =
 
 const DEST_NOTES = path.join(blogDir, "src/notes");
 const DEST_WORKFLOW = path.join(blogDir, "src/workflow");
+const DEST_WORKFLOW_PUBLIC = path.join(blogDir, "src/.vuepress/public/workflow");
 const DEST_TEMPLATES = path.join(repoDir, "docs/99-模板文档");
 const TEMPLATE_SRC = path.join(
   WORKFLOW_SRC,
@@ -337,11 +338,15 @@ function syncWorkflow() {
       text = text
         // 站内页面标题用中文名，不用仓库名
         .replace(/^# fullstack-workflow$/m, "# Agent 工作流")
-        // 站点上不需要「合订本备份 / 活版本在哪」这类仓库内说明，换成一句给读者的定位
+        // 站点上不需要「备份 / 活版本在哪」这类仓库内说明，换成一句给读者的定位
         .replace(
-          /^(> \*\*这是合订本备份[\s\S]*?两者内容必须一致：改了活版本，这里要跟着改；改了这里，活版本也要改。\n)/m,
-          "> 这套规范是 v2.2.1 定稿版：7 份文档，装好 OpenChamber 之后整套丢给 AI 就能配好并开工。\n",
+          /^> \*\*这是备份[^\n]*\n(?:>[^\n]*\n)+/m,
+          "> 这套规范是 v2.3.0 定稿版：7 份文档 + 1 份交互总图，装好 OpenChamber 之后整套丢给 AI 就能配好并开工。\n",
         )
+        // 交互总图在站点里落到 /workflow/ai-sdlc.html
+        .replace(/\((AI SDLC软件研发流程\.html)\)/g, "(ai-sdlc.html)")
+        // 图片写成 ./assets/…，Vite 才按相对资源处理
+        .replace(/\]\(assets\//g, "](./assets/")
         // 源仓库里的安装路径换成站点里能点的链接
         .replace(
           /[`]*\[\`?fullstack-workflow\/\`?\]\(\.\/fullstack-workflow\/\)[`]*/g,
@@ -372,6 +377,32 @@ function syncWorkflow() {
 
   write(path.join(DEST_WORKFLOW, "index.md"), buildWorkflowHome());
 
+  // 工作流静态资源：交互总图放到 public（重命名为 ASCII 路径）
+  const workflowPublicFiles = [["AI SDLC软件研发流程.html", "ai-sdlc.html"]];
+  fs.rmSync(DEST_WORKFLOW_PUBLIC, { recursive: true, force: true });
+  let workflowPublic = 0;
+  for (const [from, to] of workflowPublicFiles) {
+    const src = path.join(WORKFLOW_SRC, from);
+    if (!fs.existsSync(src)) {
+      console.log(`  ! 缺失 ${from}，跳过`);
+      continue;
+    }
+    const dest = path.join(DEST_WORKFLOW_PUBLIC, to);
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(src, dest);
+    workflowPublic++;
+  }
+
+  // README 里的总图走 Markdown 相对路径，跟页面一起放在 src/workflow/assets/
+  const overviewSrc = path.join(WORKFLOW_SRC, "assets/ai-sdlc-overview.png");
+  if (fs.existsSync(overviewSrc)) {
+    const dest = path.join(DEST_WORKFLOW, "assets/ai-sdlc-overview.png");
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(overviewSrc, dest);
+  } else {
+    console.log("  ! 缺失 assets/ai-sdlc-overview.png，跳过");
+  }
+
   // 项目内副本：工作流 v2.0.0 的目录规范 + 提问协议 + 8 份产物模板
   let templates = 0;
   if (fs.existsSync(TEMPLATE_SRC)) {
@@ -399,6 +430,9 @@ function syncWorkflow() {
     (workflowOnly ? "（仅工作流）" : "") +
     `workflow ${path.relative(repoDir, WORKFLOW_SRC)}/backup-docs -> ` +
       `blog/src/workflow（${pages} 页 + 目录首页）`,
+  );
+  console.log(
+    `workflow-public -> blog/src/.vuepress/public/workflow（${workflowPublic} 个：交互总图）`,
   );
   console.log(
     `templates ${path.relative(repoDir, TEMPLATE_SRC)} -> ` +
