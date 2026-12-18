@@ -4,7 +4,13 @@ title: Agent 工作流目录
 
 # Agent 工作流目录
 
-一套「AI + 人」的端到端交付规范：三阶段、四道门、六个停点、七个岗位角色，把人和 AI 的分工钉死。
+**一套 AI SDLC（AI 软件开发生命周期）研发流程规范。** 它把产品、设计、架构、开发、测试、审查、运维七个角色写成可执行的岗位规则，用**三个阶段、四道门（六个固定停点，外加阶段 2 每个开发波次一次试看）**把人和 AI 的分工钉死，并把本地环境、阿里云 ECS、本地 GitLab、CI/CD 与飞书机器人纳入同一张交付总图。
+
+**AI SDLC 软件研发流程总图（交互版）**
+
+<div class="project-embed embed-sdlc">
+  <iframe src="/workflow/ai-sdlc.html" title="AI SDLC 软件研发流程" loading="lazy"></iframe>
+</div>
 
 下表是全部 7 份文档，点标题进正文；左侧边栏是同一套顺序。
 

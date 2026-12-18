@@ -333,7 +333,13 @@ const buildWorkflowHome = () =>
     "",
     "# Agent 工作流目录",
     "",
-    "一套「AI + 人」的端到端交付规范：三阶段、四道门、六个停点、七个岗位角色，把人和 AI 的分工钉死。",
+    "**一套 AI SDLC（AI 软件开发生命周期）研发流程规范。** 它把产品、设计、架构、开发、测试、审查、运维七个角色写成可执行的岗位规则，用**三个阶段、四道门（六个固定停点，外加阶段 2 每个开发波次一次试看）**把人和 AI 的分工钉死，并把本地环境、阿里云 ECS、本地 GitLab、CI/CD 与飞书机器人纳入同一张交付总图。",
+    "",
+    "**AI SDLC 软件研发流程总图（交互版）**",
+    "",
+    '<div class="project-embed embed-sdlc">',
+    '  <iframe src="/workflow/ai-sdlc.html" title="AI SDLC 软件研发流程" loading="lazy"></iframe>',
+    "</div>",
     "",
     "下表是全部 7 份文档，点标题进正文；左侧边栏是同一套顺序。",
     "",
@@ -376,27 +382,16 @@ function syncWorkflow() {
           /^> \*\*这是备份[^\n]*\n(?:>[^\n]*\n)+/m,
           "> 这套规范是 v2.3.0 定稿版：7 份文档 + 1 份交互总图，装好 OpenChamber 之后整套丢给 AI 就能配好并开工。\n",
         )
-        // 交互总图在站点里落到 /workflow/ai-sdlc.html
-        .replace(/\((AI SDLC软件研发流程\.html)\)/g, "(ai-sdlc.html)")
         // 图片写成 ./assets/…，Vite 才按相对资源处理
         .replace(/\]\(assets\//g, "](./assets/")
-        // 交互总图内嵌在 00-内容导读正文里，不单独占侧栏一项；
-        // 页面内链接新窗口打开，避免被 VuePress 的 SPA 路由拦截成 404
+        // 交互总图内嵌在目录页 /workflow/；00-内容导读只保留静态总图，引用指到目录页
         .replace(
-          "![AI SDLC 软件研发流程总图](./assets/ai-sdlc-overview.png)",
-          [
-            '<div class="project-embed embed-sdlc">',
-            '  <iframe src="/workflow/ai-sdlc.html" title="AI SDLC 软件研发流程" loading="lazy"></iframe>',
-            "</div>",
-          ].join("\n"),
+          "可交互版本见 [AI SDLC软件研发流程.html](AI SDLC软件研发流程.html)。",
+          "可交互版本见 [Agent 工作流目录](/workflow/)。",
         )
         .replace(
-          "总图把整套工作流、本地与生产环境、本地 GitLab、CI/CD、飞书和 `docs/` 目录放进同一个大块，里面再分 7 个小块；可交互版本见 [AI SDLC软件研发流程.html](ai-sdlc.html)。",
-          '总图把整套工作流、本地与生产环境、本地 GitLab、CI/CD、飞书和 `docs/` 目录放进同一个大块，里面再分 7 个小块。下面是可交互版本，可直接操作；也可<a href="/workflow/ai-sdlc.html" target="_blank" rel="noopener">在新窗口打开完整页面</a>。',
-        )
-        .replace(
-          "| 先看全景 | 上面的总图，或 [AI SDLC软件研发流程.html](ai-sdlc.html) 的交互版 |",
-          '| 先看全景 | 上面的交互总图（可直接操作，也可<a href="/workflow/ai-sdlc.html" target="_blank" rel="noopener">新窗口打开</a>） |',
+          "| 先看全景 | 上面的总图，或 [AI SDLC软件研发流程.html](AI SDLC软件研发流程.html) 的交互版 |",
+          "| 先看全景 | 上面的总图，或 [Agent 工作流目录](/workflow/) 顶部的交互总图 |",
         )
         // 源仓库里的安装路径换成站点里能点的链接
         .replace(
@@ -442,6 +437,16 @@ function syncWorkflow() {
     fs.mkdirSync(path.dirname(dest), { recursive: true });
     fs.copyFileSync(src, dest);
     workflowPublic++;
+  }
+
+  // README 里的静态总图走 Markdown 相对路径，跟页面一起放在 src/workflow/assets/
+  const overviewSrc = path.join(WORKFLOW_SRC, "assets/ai-sdlc-overview.png");
+  if (fs.existsSync(overviewSrc)) {
+    const dest = path.join(DEST_WORKFLOW, "assets/ai-sdlc-overview.png");
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(overviewSrc, dest);
+  } else {
+    console.log("  ! 缺失 assets/ai-sdlc-overview.png，跳过");
   }
 
   // 项目内副本：工作流 v2.0.0 的目录规范 + 提问协议 + 8 份产物模板
