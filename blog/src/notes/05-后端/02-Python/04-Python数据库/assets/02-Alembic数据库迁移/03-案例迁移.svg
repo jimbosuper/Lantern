@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="420" viewBox="0 0 1120 420" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="40" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">订单表新增支付时间迁移案例</text>
+<rect x="50" y="100" width="235" height="80" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="167.5" y="134.95000000000002" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">版本 1</text>
+<text x="167.5" y="158.25" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">新增可空列 paid_at</text>
+<line x1="285" y1="140" x2="311" y2="140" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="315" y="100" width="235" height="80" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="432.5" y="134.95000000000002" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">版本 2</text>
+<text x="432.5" y="158.25" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">分批回填历史已支付数据</text>
+<line x1="550" y1="140" x2="576" y2="140" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="580" y="100" width="235" height="80" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="697.5" y="134.95000000000002" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">版本 3</text>
+<text x="697.5" y="158.25" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">应用改为读写 paid_at</text>
+<line x1="815" y1="140" x2="841" y2="140" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="845" y="100" width="235" height="80" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="962.5" y="134.95000000000002" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">版本 4</text>
+<text x="962.5" y="158.25" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">确认无旧引用后加索引约束</text>
+<text x="560" y="262" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">删除列/改类型先停止代码引用，分多版本完成，避免不可回滚</text>
+  </g>
+</svg>

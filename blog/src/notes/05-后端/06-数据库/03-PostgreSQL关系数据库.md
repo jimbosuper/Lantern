@@ -11,6 +11,8 @@ category: "05-后端"
 
 ## 一、PostgreSQL 的进程模型与存储结构
 
+![PostgreSQL关系数据库技术全景](./assets/03-PostgreSQL关系数据库/01-技术全景.svg)
+
 PostgreSQL（下称 PG）采用"一连接一进程"的模型，每张表是一张无序堆表，所有索引都独立于数据存放；这两条决定了它的连接成本、更新代价和调优方向。
 
 与 MySQL 的对比不是优劣之争，而是排障入口不同：
@@ -23,46 +25,11 @@ PostgreSQL（下称 PG）采用"一连接一进程"的模型，每张表是一�
 | 事务内 DDL | 可回滚 | 隐式提交 |
 | 扩展 | 内核可挂扩展（`CREATE EXTENSION`） | 插件有限 |
 
-```mermaid
-graph TD
-  A[应用 / PgBouncer 连接池] --> B[postmaster 监听 5432]
-  B --> C[backend 进程 每连接一个]
-  C --> D["解析 → 重写 → 计划器 → 执行器"]
-  D --> E[shared_buffers 共享缓冲]
-  D --> F[WAL 缓冲区]
-  E --> G[(堆文件 heap)]
-  E --> H[(TOAST 大字段)]
-  F --> I[(pg_wal 日志)]
-  D --> J[辅助进程 autovacuum / checkpointer / walwriter]
-  I -.流复制.-> K[备库 standby]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,B,C,D blue;
-  class E,G,H,I green;
-  class F,J amber;
-  class K gray;
-```
+![一、PostgreSQL 的进程模型与存储结构](./assets/03-PostgreSQL关系数据库/02-一-PostgreSQL-的进程模型与存.svg)
 
 一条 UPDATE 的实际路径体现了"无 undo"的代价：
 
-```mermaid
-sequenceDiagram
-    participant C as 客户端
-    participant B as backend
-    participant S as shared_buffers
-    participant W as WAL
-    participant D as 堆文件
-    C->>B: BEGIN
-    C->>B: UPDATE accounts SET balance=900 WHERE id=1
-    B->>S: 定位页，未命中则从堆文件读入
-    B->>S: 写入新元组版本，旧元组保留在原位
-    B->>W: 先写 WAL 记录（先日志后数据）
-    B-->>C: COMMIT（WAL 落盘即可返回）
-    Note over S,D: 脏页由 checkpointer 异步写回
-    Note over S: 旧元组变成死元组，等 VACUUM 回收
-```
+![一、PostgreSQL 的进程模型与存储结构](./assets/03-PostgreSQL关系数据库/03-一-PostgreSQL-的进程模型与存.svg)
 
 由此得到三条直接影响运维的推论：
 
@@ -935,6 +902,8 @@ GROUP BY 1, 2, 3 ORDER BY 4 DESC;
 > 边界：`pg_terminate_backend` 与 `pg_cancel_backend` 的区别是前者断连接回滚事务、后者只取消当前语句。`max_connections` 每加一个都占共享内存与进程槽，超过 500 必须上连接池。排障时不要用 `SELECT *` 看 `pg_stat_activity`，宽字段会让查询本身变慢。
 
 ## 九、最佳实践案例
+
+![PostgreSQL关系数据库案例执行流程](./assets/03-PostgreSQL关系数据库/04-案例执行流程.svg)
 
 ### 9.1 案例背景
 

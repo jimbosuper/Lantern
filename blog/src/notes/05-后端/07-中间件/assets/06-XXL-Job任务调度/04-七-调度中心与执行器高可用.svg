@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="586" viewBox="0 0 1160 586" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">七、调度中心与执行器高可用</text>
+<path d="M 580.0 162.0 C 580.0 190.8, 466.0 197.2, 466.0 226.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 580.0 162.0 C 580.0 190.8, 694.0 197.2, 694.0 226.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 466.0 284.0 C 466.0 312.8, 352.0 319.2, 352.0 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 694.0 284.0 C 694.0 312.8, 352.0 319.2, 352.0 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 466.0 284.0 C 466.0 312.8, 580.0 319.2, 580.0 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 694.0 284.0 C 694.0 312.8, 580.0 319.2, 580.0 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 466.0 284.0 C 466.0 312.8, 808.0 319.2, 808.0 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 694.0 284.0 C 694.0 312.8, 808.0 319.2, 808.0 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 808.0 406.0 C 808.0 434.8, 352.0 441.2, 352.0 470.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 808.0 406.0 C 808.0 434.8, 580.0 441.2, 580.0 470.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="808.0" y1="406.0" x2="808.0" y2="470.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="481.0" y="104.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="580.0" y="137.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">Nginx 或 SLB</text>
+<rect x="367.0" y="226.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="466.0" y="259.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">admin-1</text>
+<rect x="595.0" y="226.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="694.0" y="259.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">admin-2</text>
+<rect x="253.0" y="348.0" width="198" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="352.0" y="381.2" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">MySQL 主从</text>
+<rect x="481.0" y="348.0" width="198" height="58" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="580.0" y="381.2" font-size="12" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">xxl_job_lock 行锁</text>
+<rect x="709.0" y="348.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="808.0" y="381.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">执行器集群 同名 appname</text>
+<rect x="253.0" y="470.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="352.0" y="503.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">实例 1 注册</text>
+<rect x="481.0" y="470.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="580.0" y="503.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">实例 2 注册</text>
+<rect x="709.0" y="470.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="808.0" y="503.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">实例 3 注册</text>
+  </g>
+</svg>

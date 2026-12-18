@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="380" viewBox="0 0 1040 380" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">获客链路</text>
+<rect x="30" y="120" width="145" height="64" rx="8" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="102.5" y="156.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">曝光</text>
+<line x1="175" y1="152" x2="196" y2="152" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="200" y="120" width="145" height="64" rx="8" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="272.5" y="156.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">点击</text>
+<line x1="345" y1="152" x2="366" y2="152" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="370" y="120" width="145" height="64" rx="8" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="442.5" y="156.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">落地页</text>
+<line x1="515" y1="152" x2="536" y2="152" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="540" y="120" width="145" height="64" rx="8" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="612.5" y="156.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">注册/咨询</text>
+<line x1="685" y1="152" x2="706" y2="152" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="710" y="120" width="145" height="64" rx="8" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="782.5" y="156.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">激活</text>
+<line x1="855" y1="152" x2="876" y2="152" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="880" y="120" width="145" height="64" rx="8" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.3"/>
+<text x="952.5" y="156.55" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">留存/付费</text>
+<text x="520.0" y="250" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">以有效激活或付费为终点 不只看点击与注册</text>
+  </g>
+</svg>

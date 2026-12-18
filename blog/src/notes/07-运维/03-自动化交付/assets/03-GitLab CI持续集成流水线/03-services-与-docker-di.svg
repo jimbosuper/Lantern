@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="380" viewBox="0 0 1160 380" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">services 与 docker:dind 的 TLS 拓扑</text>
+<path d="M 403.0 176.0 C 438.1 176.0, 445.9 133.0, 481.0 133.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 403.0 176.0 C 438.1 176.0, 445.9 219.0, 481.0 219.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 679.0 133.0 C 714.1 133.0, 721.9 176.0, 757.0 176.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="205.0" y="147.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="304.0" y="180.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">job 容器: docker:29-cli</text>
+<rect x="481.0" y="104.0" width="198" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="580.0" y="128.5" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">service 容器:</text>
+<text x="580.0" y="145.89999999999998" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">docker:29-dind</text>
+<rect x="481.0" y="190.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="580.0" y="214.5" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">GitLab Container Registry</text>
+<text x="580.0" y="231.9" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">/ Harbor</text>
+<rect x="757.0" y="147.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="856.0" y="171.5" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">镜像层与构建缓存（job 结束</text>
+<text x="856.0" y="188.9" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">即销毁）</text>
+<rect x="336.23" y="125.5" width="211.53999999999994" height="34" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="442.0" y="138.375" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">tcp://docker:2376 + mTLS（/certs</text>
+<text x="442.0" y="154.325" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">共享 client 证书）</text>
+<rect x="369.01" y="175.5" width="145.97999999999996" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="442.0" y="189.35" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">docker push HTTPS 443</text>
+  </g>
+</svg>

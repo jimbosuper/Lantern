@@ -11,6 +11,8 @@ category: "04-前端"
 
 ## 一、XSS
 
+![Web安全与可访问性技术全景](./assets/02-Web安全与可访问性/01-技术全景.svg)
+
 XSS 的本质是浏览器把一段不可信字符串当成了代码。字符串来自用户输入、第三方接口、URL，甚至自己的数据库；只要中途有一处把它拼进可执行上下文，攻击就成立。
 
 ### 1.1 三种类型
@@ -205,23 +207,7 @@ CSRF 利用的是浏览器自动携带凭证的行为。攻击者不需要读到
 
 三个条件同时满足才成立：凭证自动携带、参数可预测、服务端不校验请求来源。
 
-```mermaid
-flowchart LR
-  A["用户登录 bank.example"] --> B["浏览器存下会话 Cookie"]
-  B --> C["访问 evil.example"]
-  C --> D["页面里藏表单 action=bank.example/transfer"]
-  D --> E["浏览器自动带上 bank 的 Cookie"]
-  E --> F["服务端按已登录处理"]
-  F --> G["转账成功 用户无感知"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,B blue;
-  class C,D gray;
-  class E,F amber;
-  class G green;
-```
+![成立条件](./assets/02-Web安全与可访问性/02-成立条件.svg)
 
 关键点在攻击者读不到响应。跨域读响应被同源策略挡住，但请求已经发出、已经生效。这解释了 CSRF 的目标通常是有副作用的写操作：改密码、下单、转账、删除。
 
@@ -300,26 +286,7 @@ await csrfFetch('/api/orders/1001/refund', {
 
 前端产物的绝大部分代码不是自己写的。一次安装会拉进几百个包，每个包都能在安装时或运行时执行代码。
 
-```mermaid
-flowchart TD
-  A["package.json 声明范围"] --> B["registry 解析版本"]
-  B --> C["lockfile 固定版本与哈希"]
-  C --> D["下载 tarball"]
-  D --> E["执行 postinstall 脚本"]
-  E --> F["进入构建产物"]
-  F --> G["线上运行"]
-  B -->|"包名抢注"| X["恶意 tarball"]
-  E -->|"脚本投毒"| X
-  X --> F
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,C blue;
-  class B,D,E,F green;
-  class G amber;
-  class X gray;
-```
+![三、依赖与供应链](./assets/02-Web安全与可访问性/03-三-依赖与供应链.svg)
 
 链条上有四个可介入的位置：声明范围、lockfile、安装脚本、产物来源。每一处都有对应的收紧手段。
 
@@ -536,6 +503,8 @@ announce('订单 #1001 已保存')
 
 ## 五、案例实践
 
+![Web安全与可访问性案例执行流程](./assets/02-Web安全与可访问性/05-案例执行流程.svg)
+
 ### 5.1 案例背景
 
 一个 B 端订单管理 SaaS，620 家付费客户，客单价 3.87 万元/年（示例）。订单备注支持富文本，客服、仓库、客户三方都能编辑；退款入口按角色控制，只有财务与主管可见。
@@ -579,25 +548,7 @@ renderNote('<p>加急 <img src=x onerror=alert(1)></p>')
 
 服务端同时做一次过滤，前端过滤只负责展示层。两层用同一份白名单配置，集中维护，避免规则漂移。
 
-```mermaid
-flowchart LR
-  A["客服编辑备注"] --> B["前端白名单过滤"]
-  B --> C["POST /api/orders/:id/notes"]
-  C --> D["服务端同规则过滤"]
-  D --> E["存入 note 表"]
-  E --> F["订单页渲染"]
-  E --> G["客户门户渲染"]
-  F --> H["统一渲染组件"]
-  G --> H
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class C blue;
-  class B,D,E green;
-  class A amber;
-  class F,G,H gray;
-```
+![案例实操](./assets/02-Web安全与可访问性/04-案例实操.svg)
 
 两个渲染入口共用一个组件，是这次改造能一次覆盖三条路径的原因。入口分散时，每加一个页面都要重新审一遍渲染代码。
 

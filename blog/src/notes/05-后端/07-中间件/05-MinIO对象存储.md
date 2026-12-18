@@ -11,6 +11,8 @@ category: "05-后端"
 
 ## 一、对象存储的边界与版本
 
+![MinIO对象存储技术全景](./assets/05-MinIO对象存储/01-技术全景.svg)
+
 MinIO 是兼容 S3 API 的对象存储（object storage），把数据按“桶（bucket）→ 对象键（object key）→ 数据 + 元数据”组织，用纠删码（erasure coding）在普通磁盘上做冗余。判断标准只有一条：**存的是整块二进制、按 key 取用、不需要随机修改中间字节，就用对象存储；需要文件锁、随机读写、目录语义，就用 NAS 或本地盘。**
 
 | 维度 | 本地文件系统 | MinIO 对象存储 |
@@ -23,25 +25,7 @@ MinIO 是兼容 S3 API 的对象存储（object storage），把数据按“桶�
 
 对象存储没有真正的目录，`images/2026/11/a.jpg` 只是一个带斜杠的键，前缀（prefix）查询靠字典序实现。这个模型决定了它适合“一次写入、多次读取”，不适合数据库文件、虚拟机镜像盘这类需要原地更新的数据。
 
-```mermaid
-graph LR
-  C[客户端 浏览器或服务] -->|S3 API 9000| M[MinIO 集群]
-  C -->|控制台 9001| UI[MinIO Console]
-  M --> P1[Server Pool 1]
-  M --> P2[Server Pool 2]
-  P1 --> D1[Drive 组 A]
-  P1 --> D2[Drive 组 B]
-  M --> K[KMS 可选 加密密钥]
-  M --> N[Prometheus 指标]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class C,M blue;
-  class P1,P2 green;
-  class D1,D2 amber;
-  class UI,K,N gray;
-```
+![一、对象存储的边界与版本](./assets/05-MinIO对象存储/02-一-对象存储的边界与版本.svg)
 
 版本策略要单独说清：MinIO 服务端按 `RELEASE.YYYY-MM-DDTHH-MM-SSZ` 发布，没有语义化的“大版本”。社区版不再提供长期支持分支，生产必须锁定一个自己回归过的 RELEASE 并保留二进制，升级靠换二进制回滚。
 
@@ -339,20 +323,7 @@ mc anonymous set none local/media/public
 
 超过 100 MB 的对象必须用分片上传（multipart upload），否则一次 PUT 失败就要从头再来。S3 的约束是硬性的：单文件最大 5 TiB，单片 5 MiB–5 GiB，最多 10000 片，最后一片可以小于 5 MiB。
 
-```mermaid
-sequenceDiagram
-  participant C as 客户端
-  participant M as MinIO
-  C->>M: CreateMultipartUpload(key)
-  M-->>C: UploadId
-  C->>M: UploadPart(partNumber=1, body)
-  M-->>C: ETag-1
-  C->>M: UploadPart(partNumber=2, body)
-  M-->>C: ETag-2
-  C->>M: CompleteMultipartUpload(parts)
-  M-->>C: 200 OK + 最终 ETag
-  Note over C,M: 失败时 AbortMultipartUpload 释放未完成分片
-```
+![五、分片上传与断点续传](./assets/05-MinIO对象存储/03-五-分片上传与断点续传.svg)
 
 `mc cp` 自动分片，日常不用手写协议；只有做浏览器直传或自研客户端时才需要自己拼：
 
@@ -579,25 +550,7 @@ minio server http://node{1...4}/data{1...4} \
   --address ":9000" --console-address ":9001"
 ```
 
-```mermaid
-graph TD
-  LB[负载均衡 9000] --> N1[node-1]
-  LB --> N2[node-2]
-  LB --> N3[node-3]
-  LB --> N4[node-4]
-  N1 --> S1[Erasure Set 16 drives]
-  N2 --> S1
-  N3 --> S1
-  N4 --> S1
-  S1 --> OK[EC:8 容忍 8 盘故障]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class LB,N1,N2,N3,N4 blue;
-  class S1 green;
-  class OK amber;
-```
+![七、分布式部署、扩容与运维](./assets/05-MinIO对象存储/04-七-分布式部署-扩容与运维.svg)
 
 扩容只能加新池，新池必须与旧池同规格；不同盘数的池混用会让数据分布倾斜：
 
@@ -710,6 +663,8 @@ mc: <ERROR> Failed to copy `/tmp/a.jpg`. Object name invalid.
 > 边界：`mc admin trace` 输出包含完整对象键，生产排障时注意脱敏。换盘后不要立刻删旧盘数据，先 heal 到 `Healed` 再下线。容量到 90% 以上时写入会变慢，MinIO 没有自动水位保护，必须靠监控告警提前扩容。
 
 ## 九、最佳实践案例
+
+![MinIO对象存储案例执行流程](./assets/05-MinIO对象存储/05-案例执行流程.svg)
 
 ### 9.1 案例背景
 

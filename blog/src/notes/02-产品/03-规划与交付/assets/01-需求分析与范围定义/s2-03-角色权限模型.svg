@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="390" viewBox="0 0 1040 390" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">角色与权限模型</text>
+<rect x="370" y="66" width="300" height="60" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="520.0" y="93.7" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">角色</text>
+<text x="520.0" y="111.00000000000001" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">申请人 审批人 采购 管理员</text>
+<rect x="60" y="170" width="280" height="74" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="200.0" y="203.02" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">功能权限</text>
+<text x="200.0" y="224.51999999999998" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">能否进入页面或执行动作</text>
+<rect x="380" y="170" width="280" height="74" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="520.0" y="203.02" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">数据权限</text>
+<text x="520.0" y="224.51999999999998" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">本部门 本项目 全公司范围</text>
+<rect x="700" y="170" width="280" height="74" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="840.0" y="203.02" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">字段权限</text>
+<text x="840.0" y="224.51999999999998" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">敏感字段可见或脱敏</text>
+<line x1="200" y1="126" x2="200" y2="166" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="520" y1="126" x2="520" y2="166" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="840" y1="126" x2="840" y2="166" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="370" y="286" width="300" height="60" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="520.0" y="313.7" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">服务端鉴权与审计</text>
+<text x="520.0" y="331.0" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">变更留痕 越权告警</text>
+<line x1="200" y1="244" x2="200" y2="282" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="520" y1="244" x2="520" y2="282" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="840" y1="244" x2="840" y2="282" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  </g>
+</svg>

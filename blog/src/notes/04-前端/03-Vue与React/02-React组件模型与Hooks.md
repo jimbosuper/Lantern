@@ -11,6 +11,8 @@ category: "04-前端"
 
 ## 一、React 的定位
 
+![React组件模型与Hooks技术全景](./assets/02-React组件模型与Hooks/01-技术全景.svg)
+
 React 的核心命题是 UI = f(state)。给定同一份状态，组件函数返回同一棵元素树；状态变化，函数重新执行，React 把新旧两棵树的差异落到 DOM。
 
 这个模型把「怎么改」换成了「是什么」。开发者维护状态，运行时维护状态与界面之间的一致性。组件是函数，输入是 props 与 state，输出是元素树。
@@ -75,23 +77,7 @@ function OrderRow({ order }) {
 
 一次更新的完整路径：
 
-```mermaid
-flowchart LR
-  A["setState 调用"] --> B["调度 按优先级入队"]
-  B --> C["render 阶段 执行组件函数"]
-  C --> D["reconcile 新旧元素树比对"]
-  D --> E["commit 阶段 写 DOM"]
-  E --> F["浏览器绘制"]
-  E --> G["执行 effect"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,B amber;
-  class C,D blue;
-  class E green;
-  class F,G gray;
-```
+![协调](./assets/02-React组件模型与Hooks/02-协调.svg)
 
 渲染次数可以用一行日志观察：
 
@@ -263,21 +249,7 @@ function OrderTable({ orders }) {
 
 key 只在兄弟之间唯一即可，不需要全局唯一。key 不会作为 prop 传给组件，组件内读不到 `props.key`，需要 id 时显式再传一个属性。
 
-```mermaid
-flowchart LR
-  A["旧列表 key 1001 1002 1003"] --> C["协调"]
-  B["新列表 key 1002 1003 1004"] --> C
-  C --> D["复用 1002 1003 的 DOM 与状态"]
-  C --> E["卸载 1001"]
-  C --> F["新建 1004"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,B blue;
-  class C gray;
-  class D green;
-  class E,F gray;
-```
+![列表与 key](./assets/02-React组件模型与Hooks/03-列表与-key.svg)
 
 用下标做 key 的问题在列表重排时暴露：
 
@@ -540,24 +512,7 @@ Rendered more hooks than during the previous render.
 
 渲染、提交、effect 的先后顺序固定：
 
-```mermaid
-flowchart TD
-  R["render 阶段 执行组件函数"] --> C["commit 阶段 写 DOM"]
-  C --> L["useLayoutEffect 同步执行"]
-  L --> P["浏览器绘制"]
-  P --> E["useEffect 异步执行"]
-  E --> N["下一次更新"]
-  N --> R
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class R,C amber;
-  class L blue;
-  class P gray;
-  class E green;
-  class N gray;
-```
+![Hooks 的调用顺序](./assets/02-React组件模型与Hooks/04-Hooks-的调用顺序.svg)
 
 需要读取布局尺寸再同步修改样式时用 `useLayoutEffect`，它在绘制前执行；取数、订阅用 `useEffect`，它不阻塞绘制。
 
@@ -675,6 +630,8 @@ function OrderCard({ order }) {
 组件只负责布局与样式，内容由调用方传入。这样 `Card` 不需要知道订单结构，订单相关逻辑留在 `OrderCard` 里。
 
 ## 五、案例实践
+
+![React组件模型与Hooks案例执行流程](./assets/02-React组件模型与Hooks/05-案例执行流程.svg)
 
 ### 5.1 案例背景
 

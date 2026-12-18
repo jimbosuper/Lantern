@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="676" viewBox="0 0 1160 676" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="40" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">假设验证闭环</text>
+<rect x="240" y="84" width="680" height="70" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="580.0" y="112.2" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle" opacity="1">写出假设</text>
+<text x="580.0" y="137.675" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">用户/场景/行为变化/预期指标，写成可被推翻的句子</text>
+<line x1="580.0" y1="154" x2="580.0" y2="188" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240" y="188" width="680" height="70" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="580.0" y="216.2" font-size="12" font-weight="700" fill="#166534" text-anchor="middle" opacity="1">选最危险假设</text>
+<text x="580.0" y="241.675" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">价值、可用性、可行性、商业可行性四个维度</text>
+<line x1="580.0" y1="258" x2="580.0" y2="292" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240" y="292" width="680" height="70" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="580.0" y="320.2" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle" opacity="1">最小实验</text>
+<text x="580.0" y="345.675" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">原型测试、假门、礼宾服务、灰度实验</text>
+<line x1="580.0" y1="362" x2="580.0" y2="396" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240" y="396" width="680" height="70" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="580.0" y="424.2" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle" opacity="1">读结果</text>
+<text x="580.0" y="449.675" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">对照目标与护栏，记录偏差与样本限制</text>
+<line x1="580.0" y1="466" x2="580.0" y2="500" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240" y="500" width="680" height="70" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="580.0" y="528.2" font-size="12" font-weight="700" fill="#334155" text-anchor="middle" opacity="1">决策</text>
+<text x="580.0" y="553.675" font-size="10.5" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">继续、调整、停止或补充证据</text>
+<rect x="42" y="608" width="1076" height="44" rx="8" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1"/>
+<text x="580.0" y="634.025" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">实验不是证明自己正确；能推翻错误方向的实验，比漂亮的数据更有价值。</text>
+  </g>
+</svg>

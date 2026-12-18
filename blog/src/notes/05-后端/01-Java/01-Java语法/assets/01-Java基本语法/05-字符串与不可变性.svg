@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="500" viewBox="0 0 1140 500" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="40" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">字符串不可变与字符串常量池</text>
+<rect x="40" y="66" width="470" height="280" rx="14" fill="#ffffff" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.4"/>
+<text x="62" y="96" font-size="14" font-weight="700" fill="#334155" text-anchor="start" opacity="1">引用关系</text>
+<rect x="70" y="118" width="150" height="42" rx="6" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="145" y="145" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle" opacity="1">s1 = &quot;order&quot;</text>
+<rect x="70" y="180" width="150" height="42" rx="6" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="145" y="207" font-size="12" font-weight="400" fill="#0f172a" text-anchor="middle" opacity="1">s2 = &quot;order&quot;</text>
+<rect x="70" y="242" width="190" height="42" rx="6" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="165" y="269" font-size="11" font-weight="400" fill="#0f172a" text-anchor="middle" opacity="1">s3 = new String(&quot;order&quot;)</text>
+<rect x="330" y="130" width="150" height="80" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="405" y="158" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">字符串常量池</text>
+<text x="405" y="184" font-size="13" font-weight="700" fill="#166534" text-anchor="middle" opacity="1">&quot;order&quot;</text>
+<line x1="220" y1="139" x2="326" y2="155" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+<line x1="220" y1="201" x2="326" y2="185" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+<rect x="330" y="240" width="150" height="66" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="405" y="266" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">堆上新对象</text>
+<text x="405" y="288" font-size="11" font-weight="400" fill="#1e3a8a" text-anchor="middle" opacity="1">内容 &quot;order&quot;</text>
+<line x1="260" y1="263" x2="326" y2="268" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<text x="62" y="326" font-size="11" font-weight="400" fill="#475569" text-anchor="start" opacity="1">s1 == s2 → true；s1 == s3 → false；s1.equals(s3) → true</text>
+<rect x="550" y="66" width="550" height="280" rx="14" fill="#f7fbff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="572" y="96" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="start" opacity="1">拼接行为</text>
+<rect x="580" y="120" width="220" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="690.0" y="146.59" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">s = s + &quot;A&quot;</text>
+<text x="690.0" y="163.29" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">每次产生新 String 对象</text>
+<line x1="800" y1="149" x2="860" y2="149" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="864" y="120" width="210" height="58" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="969.0" y="146.59" font-size="13" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">旧对象留在内存</text>
+<text x="969.0" y="163.29" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">等待 GC 回收</text>
+<line x1="690" y1="178" x2="690" y2="212" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="580" y="216" width="240" height="66" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="700.0" y="245.63000000000002" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">StringBuilder.append</text>
+<text x="700.0" y="264.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">同一对象上追加，减少中间对象</text>
+<line x1="820" y1="249" x2="864" y2="249" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="864" y="222" width="210" height="54" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="969.0" y="247.07000000000002" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">适合循环内拼接</text>
+<text x="969.0" y="262.57000000000005" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">多线程用 StringBuffer</text>
+<rect x="70" y="378" width="1020" height="72" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="580" y="410" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">比较内容必须用 equals，常量放前面：&quot;PAID&quot;.equals(status)</text>
+<text x="580" y="434" font-size="12" font-weight="400" fill="#92400e" text-anchor="middle" opacity="1">循环拼接使用 StringBuilder；用户输入先 trim；密码等敏感值不写日志</text>
+  </g>
+</svg>

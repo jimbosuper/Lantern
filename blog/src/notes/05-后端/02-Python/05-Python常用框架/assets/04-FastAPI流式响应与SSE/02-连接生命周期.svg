@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="454" viewBox="0 0 1040 454" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">连接生命周期</text>
+<rect x="6.0" y="62" width="168" height="42" rx="9" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="90.0" y="87.2" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">浏览器 EventSource</text>
+<line x1="90.0" y1="112" x2="90.0" y2="430" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="866.0" y="62" width="168" height="42" rx="9" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.4"/>
+<text x="950.0" y="87.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">FastAPI</text>
+<line x1="950.0" y1="112" x2="950.0" y2="430" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="90.0" y1="164.0" x2="950.0" y2="164.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="460.64" y="144.0" width="118.71999999999998" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="520.0" y="157.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">GET /chat/stream</text>
+<line x1="950.0" y1="208.0" x2="90.0" y2="208.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="444.69" y="188.0" width="150.61999999999998" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="520.0" y="201.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">200 text/event-stream</text>
+<rect x="24" y="226" width="160" height="25" rx="6" fill="#f1f5f9" fill-opacity="1" stroke="#cbd5e1" stroke-width="1"/>
+<text x="104.0" y="241.85" font-size="11" font-weight="600" fill="#475569" text-anchor="middle" opacity="1">loop 每个 token</text>
+<line x1="950.0" y1="286.0" x2="90.0" y2="286.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="451.40000000000003" y="266.0" width="137.19999999999996" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="520.0" y="279.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">data: {&quot;delta&quot;: &quot;...&quot;}</text>
+<line x1="950.0" y1="330.0" x2="90.0" y2="330.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="476.15" y="310.0" width="87.7" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="520.0" y="323.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">data: [DONE]</text>
+<line x1="90.0" y1="374.0" x2="950.0" y2="374.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="432.92" y="354.0" width="174.15999999999997" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="520.0" y="367.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">断开后带 Last-Event-ID 重连</text>
+  </g>
+</svg>

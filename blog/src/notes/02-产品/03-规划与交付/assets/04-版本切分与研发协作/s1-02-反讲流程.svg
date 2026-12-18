@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="470" viewBox="0 0 840 470" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="420.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">需求反讲流程</text>
+<rect x="240" y="64" width="360" height="52" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="420.0" y="88.31" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">产品讲目标</text>
+<text x="420.0" y="103.21" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">背景 范围 验收</text>
+<line x1="420" y1="116" x2="420" y2="134" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240" y="134" width="360" height="52" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="420.0" y="158.31" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">研发反讲</text>
+<text x="420.0" y="173.21" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">复述流程 规则 边界</text>
+<line x1="420" y1="186" x2="420" y2="204" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240" y="204" width="360" height="52" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="420.0" y="228.31" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">技术说明</text>
+<text x="420.0" y="243.21" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">方案 成本 依赖 风险</text>
+<line x1="420" y1="256" x2="420" y2="274" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240" y="274" width="360" height="52" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="420.0" y="298.31" font-size="13" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">确认取舍</text>
+<text x="420.0" y="313.21000000000004" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">待定项 负责人 时间</text>
+<line x1="420" y1="326" x2="420" y2="344" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240" y="344" width="360" height="52" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="420.0" y="368.31" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">记录决议</text>
+<text x="420.0" y="383.21000000000004" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">文档与验收更新</text>
+  </g>
+</svg>

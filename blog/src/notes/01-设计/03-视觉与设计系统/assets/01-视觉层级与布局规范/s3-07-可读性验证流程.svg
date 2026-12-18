@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="318" viewBox="0 0 1080 318" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<rect x="415.0" y="24" width="250" height="64" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="540.0" y="60.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">排版方案</text>
+<rect x="36.0" y="124" width="232.5" height="64" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="152.25" y="152.87" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">桌面端检查</text>
+<text x="152.25" y="171.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">行长与行高</text>
+<rect x="294.5" y="124" width="232.5" height="64" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="410.75" y="152.87" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">移动端检查</text>
+<text x="410.75" y="171.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">标题换行与溢出</text>
+<rect x="553.0" y="124" width="232.5" height="64" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="669.25" y="152.87" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">缩放检查</text>
+<text x="669.25" y="171.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">200% 不丢失内容</text>
+<rect x="811.5" y="124" width="232.5" height="64" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="927.75" y="152.87" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">无障碍检查</text>
+<text x="927.75" y="171.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">对比度与读屏顺序</text>
+<rect x="415.0" y="224" width="250" height="64" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="540.0" y="252.87" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">问题修复与复测</text>
+<text x="540.0" y="271.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">记录截图与改动</text>
+<line x1="540.0" y1="88" x2="152.25" y2="124" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="540.0" y1="88" x2="410.75" y2="124" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="540.0" y1="88" x2="669.25" y2="124" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="540.0" y1="88" x2="927.75" y2="124" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="152.25" y1="188" x2="540.0" y2="224" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="410.75" y1="188" x2="540.0" y2="224" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="669.25" y1="188" x2="540.0" y2="224" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="927.75" y1="188" x2="540.0" y2="224" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  </g>
+</svg>

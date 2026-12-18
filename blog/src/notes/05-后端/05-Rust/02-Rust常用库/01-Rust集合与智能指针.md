@@ -11,6 +11,8 @@ category: "05-后端"
 
 ## 一、集合选型
 
+![Rust集合与智能指针技术全景](./assets/01-Rust集合与智能指针/01-技术全景.svg)
+
 Rust 标准库的集合各有固定的访问复杂度，选错容器比写错算法更常见。默认先用 `Vec`，只有在访问模式明确不匹配时才换。
 
 | 容器 | 底层结构 | 查找 | 适用 |
@@ -24,25 +26,7 @@ Rust 标准库的集合各有固定的访问复杂度，选错容器比写错算
 
 选型只看三个问题：访问是按下标、按键还是按顺序；是否需要有序输出；数据量级和修改频率。三问有答案，容器就定了。
 
-```mermaid
-graph TD
-  Q["数据怎么访问"] --> IDX["按下标 / 顺序遍历"]
-  Q --> KEY["按键查找"]
-  Q --> BOTH["两端进出"]
-  IDX --> VEC["Vec / 切片"]
-  KEY --> SORT{"要按 key 排序吗"}
-  SORT -->|否| HM["HashMap"]
-  SORT -->|是| BM["BTreeMap"]
-  BOTH --> DQ["VecDeque"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class Q blue;
-  class IDX,KEY,BOTH amber;
-  class VEC,HM,BM,DQ green;
-  class SORT gray;
-```
+![一、集合选型](./assets/01-Rust集合与智能指针/02-一-集合选型.svg)
 
 > 版本基线（2026-11）：Rust 1.99，`edition = "2024"`。标准库集合接口稳定；`HashMap` 默认使用 `RandomState`（SipHash 变体），有抗哈希碰撞攻击的考虑。
 
@@ -707,6 +691,8 @@ RUST_BACKTRACE=1 cargo run 2>&1 | head -30
 调试集合代码时，先确认三点：容器是否选对、下标是否越界、迭代器是否被消费。三者能覆盖大部分「结果不对」的问题。
 
 ## 八、最佳实践案例
+
+![Rust集合与智能指针案例执行流程](./assets/01-Rust集合与智能指针/03-案例执行流程.svg)
 
 ### 8.1 案例背景
 

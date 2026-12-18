@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="380" viewBox="0 0 1040 380" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">数据角色与归属</text>
+<rect x="30" y="106" width="180" height="96" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="120.0" y="147.38000000000002" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">主数据</text>
+<text x="120.0" y="175.13" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">客户 商品 组织 唯一写入</text>
+<rect x="230" y="106" width="180" height="96" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="320.0" y="147.38000000000002" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">业务单据</text>
+<text x="320.0" y="175.13" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">订单 支付 工单 所属服务</text>
+<rect x="430" y="106" width="180" height="96" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="520.0" y="147.38000000000002" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">本地副本</text>
+<text x="520.0" y="175.13" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">只读快照 事件同步</text>
+<rect x="630" y="106" width="180" height="96" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="720.0" y="147.38000000000002" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">查询模型</text>
+<text x="720.0" y="175.13" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">报表 搜索 聚合</text>
+<rect x="830" y="106" width="180" height="96" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="920.0" y="147.38000000000002" font-size="14" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">日志与审计</text>
+<text x="920.0" y="175.13" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">只读收集 不可级联删除</text>
+  </g>
+</svg>

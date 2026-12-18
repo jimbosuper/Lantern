@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="380" viewBox="0 0 1040 380" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">问题记录表：每条问题都可复现</text>
+<rect x="60" y="70" width="920" height="30" rx="4" fill="#f8fafc" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="80" y="90" font-size="12" font-weight="600" fill="#475569" text-anchor="start" opacity="1">ID</text>
+<text x="240" y="90" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">H-03</text>
+<rect x="60" y="106" width="920" height="30" rx="4" fill="#ffffff" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="80" y="126" font-size="12" font-weight="600" fill="#475569" text-anchor="start" opacity="1">位置</text>
+<text x="240" y="126" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">订单详情页 顶部操作区</text>
+<rect x="60" y="142" width="920" height="30" rx="4" fill="#f8fafc" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="80" y="162" font-size="12" font-weight="600" fill="#475569" text-anchor="start" opacity="1">现象</text>
+<text x="240" y="162" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">点击关闭工单无二次确认 立刻关闭</text>
+<rect x="60" y="178" width="920" height="30" rx="4" fill="#ffffff" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="80" y="198" font-size="12" font-weight="600" fill="#475569" text-anchor="start" opacity="1">影响</text>
+<text x="240" y="198" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">误触后无法恢复 需重新创建</text>
+<rect x="60" y="214" width="920" height="30" rx="4" fill="#f8fafc" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="80" y="234" font-size="12" font-weight="600" fill="#475569" text-anchor="start" opacity="1">违反原则</text>
+<text x="240" y="234" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">防错 用户控制与自由</text>
+<rect x="60" y="250" width="920" height="30" rx="4" fill="#ffffff" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="80" y="270" font-size="12" font-weight="600" fill="#475569" text-anchor="start" opacity="1">严重度</text>
+<text x="240" y="270" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">高</text>
+<rect x="60" y="286" width="920" height="30" rx="4" fill="#f8fafc" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="80" y="306" font-size="12" font-weight="600" fill="#475569" text-anchor="start" opacity="1">建议</text>
+<text x="240" y="306" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">移入更多菜单 增加确认弹窗写明后果</text>
+<rect x="60" y="322" width="920" height="30" rx="4" fill="#ffffff" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="80" y="342" font-size="12" font-weight="600" fill="#475569" text-anchor="start" opacity="1">证据</text>
+<text x="240" y="342" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">截图 03-close-ticket.png</text>
+  </g>
+</svg>

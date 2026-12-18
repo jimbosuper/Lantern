@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1488" height="464" viewBox="0 0 1488 464" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">保护手段</text>
+<path d="M 744.0 162.0 C 744.0 190.8, 174.0 197.2, 174.0 226.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 744.0 162.0 C 744.0 190.8, 402.0 197.2, 402.0 226.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 744.0 162.0 C 744.0 190.8, 630.0 197.2, 630.0 226.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 744.0 162.0 C 744.0 190.8, 858.0 197.2, 858.0 226.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 744.0 162.0 C 744.0 190.8, 1086.0 197.2, 1086.0 226.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 744.0 162.0 C 744.0 190.8, 1314.0 197.2, 1314.0 226.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 174.0 284.0 C 174.0 312.8, 288.0 319.2, 288.0 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 402.0 284.0 C 402.0 312.8, 516.0 319.2, 516.0 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 630.0 284.0 C 630.0 312.8, 744.0 319.2, 744.0 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1086.0 284.0 C 1086.0 312.8, 972.0 319.2, 972.0 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1314.0 284.0 C 1314.0 312.8, 1200.0 319.2, 1200.0 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="645.0" y="104.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="744.0" y="137.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">过载保护</text>
+<rect x="75.0" y="226.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="174.0" y="259.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">限流</text>
+<rect x="303.0" y="226.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="402.0" y="259.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">熔断</text>
+<rect x="531.0" y="226.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="630.0" y="259.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">降级</text>
+<rect x="759.0" y="226.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="858.0" y="259.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">超时</text>
+<rect x="987.0" y="226.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="1086.0" y="259.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">隔离舱壁</text>
+<rect x="1215.0" y="226.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="1314.0" y="259.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">队列与背压</text>
+<rect x="189.0" y="348.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="288.0" y="381.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">入口限流 接口限流 用户限流</text>
+<rect x="417.0" y="348.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="516.0" y="381.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">失败率阈值 打开 半开</text>
+<rect x="645.0" y="348.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="744.0" y="381.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">关闭非核心 返回缓存</text>
+<rect x="873.0" y="348.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="972.0" y="381.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">线程池 连接池隔离</text>
+<rect x="1101.0" y="348.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="1200.0" y="381.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">队列上限 拒绝策略</text>
+  </g>
+</svg>

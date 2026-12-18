@@ -11,6 +11,8 @@ category: "05-后端"
 
 ## 一、搜索能力边界与版本
 
+![Elasticsearch搜索引擎技术全景](./assets/04-Elasticsearch搜索引擎/01-技术全景.svg)
+
 Elasticsearch 是近实时（near real-time）的分布式搜索与分析引擎，核心是倒排索引（inverted index），不是事务型数据库。判断标准只有一条：**需要“按相关性排序 + 多条件筛选 + 聚合统计”的读场景放 Elasticsearch，需要事务、强一致和唯一约束的写场景留在 MySQL。**
 
 | 能力 | MySQL 8.4 | Elasticsearch 8.18 |
@@ -23,22 +25,7 @@ Elasticsearch 是近实时（near real-time）的分布式搜索与分析引擎�
 
 倒排索引把“文档 → 词”反过来存成“词 → 文档列表”，查询时按词直接定位，不需要扫描全部文档。代价是写入要分词、建索引，并且刷新（refresh）前不可见，默认 1 秒，所以叫“近实时”。
 
-```mermaid
-graph TD
-  APP[业务服务] -->|写| DB[(MySQL 主库)]
-  APP -->|同步| MQ[Kafka 或 Canal]
-  MQ -->|批量写入| ES[Elasticsearch 索引]
-  APP -->|查询| ES
-  ES -->|返回文档 ID 与分数| APP
-  APP -->|按 ID 回表| DB
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class APP,ES blue;
-  class DB green;
-  class MQ amber;
-```
+![一、搜索能力边界与版本](./assets/04-Elasticsearch搜索引擎/02-一-搜索能力边界与版本.svg)
 
 版本主线只有两条：8.18 是 8.x 的收尾维护线，9.x 是当前新项目主线。两者都默认开启安全认证，API 结构基本兼容，差异集中在向量检索的 retriever 框架（8.14 起引入，9.x 全面主推）和部分废弃参数。
 
@@ -868,6 +855,8 @@ curl -k -u elastic:PASS -X PUT 'https://localhost:9200/_snapshot/backup/snap-202
 > 边界：快照仓库路径必须在 `path.repo` 里预先声明并重启，临时加会报 `repository_exception`。恢复要用 `_restore` 且索引名不能与在线索引冲突，通常恢复到 `-restored` 后缀再切换别名。线程池队列满时不要盲目加线程数，先看是不是批量写入过大或查询用了脚本。
 
 ## 十、最佳实践案例
+
+![Elasticsearch搜索引擎案例执行流程](./assets/04-Elasticsearch搜索引擎/03-案例执行流程.svg)
 
 ### 10.1 案例背景
 

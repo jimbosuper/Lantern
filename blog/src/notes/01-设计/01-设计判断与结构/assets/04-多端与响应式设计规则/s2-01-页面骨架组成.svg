@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="314" viewBox="0 0 1120 314" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<rect x="435.0" y="24" width="250" height="64" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="560.0" y="60.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">页面骨架</text>
+<rect x="36.0" y="122" width="188.8" height="64" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="130.4" y="150.87" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">页面头部</text>
+<text x="130.4" y="169.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">标题 面包屑 页签 全局操作</text>
+<rect x="250.8" y="122" width="188.8" height="64" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="345.20000000000005" y="150.87" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">主内容区</text>
+<text x="345.20000000000005" y="169.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">列表 表单 详情 图表</text>
+<rect x="465.6" y="122" width="188.8" height="64" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="560.0" y="150.87" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">操作区</text>
+<text x="560.0" y="169.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">主操作 次操作 危险操作</text>
+<rect x="680.4000000000001" y="122" width="188.8" height="64" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="774.8000000000001" y="150.87" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">辅助区</text>
+<text x="774.8000000000001" y="169.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">筛选 说明 帮助</text>
+<rect x="895.2" y="122" width="188.8" height="64" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="989.6" y="150.87" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">状态区</text>
+<text x="989.6" y="169.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">空 加载 错误 无权限</text>
+<rect x="435.0" y="220" width="250" height="64" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="560.0" y="248.87" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">按任务顺序排布</text>
+<text x="560.0" y="267.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">先位置与状态 再内容 再操作</text>
+<line x1="560.0" y1="88" x2="130.4" y2="122" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="560.0" y1="88" x2="345.20000000000005" y2="122" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="560.0" y1="88" x2="560.0" y2="122" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="560.0" y1="88" x2="774.8000000000001" y2="122" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="560.0" y1="88" x2="989.6" y2="122" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="130.4" y1="186" x2="560.0" y2="220" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="345.20000000000005" y1="186" x2="560.0" y2="220" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="560.0" y1="186" x2="560.0" y2="220" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="774.8000000000001" y1="186" x2="560.0" y2="220" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="989.6" y1="186" x2="560.0" y2="220" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  </g>
+</svg>

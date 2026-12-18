@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<rect x="30" y="20" width="940" height="310" rx="14" fill="#ffffff" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="58" y="56" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">间距关系示意：用距离表达分组</text>
+<rect x="70" y="88" width="860" height="200" rx="12" fill="#f8fafc" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<rect x="100" y="108" width="800" height="72" rx="8" fill="#ffffff" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="120" y="138" font-size="16" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">卡片标题</text>
+<text x="120" y="162" font-size="13" font-weight="400" fill="#475569" text-anchor="start" opacity="1">卡片说明文字</text>
+<text x="820" y="152" font-size="11" font-weight="400" fill="#64748b" text-anchor="end" opacity="1">卡片内边距 24px</text>
+<rect x="100" y="204" width="800" height="64" rx="8" fill="#ffffff" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="120" y="240" font-size="14" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">卡片二：与上方卡片间距 24px</text>
+<text x="820" y="240" font-size="11" font-weight="400" fill="#64748b" text-anchor="end" opacity="1">卡片间距</text>
+<text x="100" y="300" font-size="12" font-weight="400" fill="#475569" text-anchor="start" opacity="1">同组元素 8–12px  ｜  卡片内边距 16–24px  ｜  卡片之间 16–24px  ｜  区块之间 32–48px</text>
+  </g>
+</svg>

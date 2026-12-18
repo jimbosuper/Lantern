@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="708" viewBox="0 0 1160 708" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">策略四要素与求值逻辑</text>
+<line x1="580.0" y1="162.0" x2="580.0" y2="226.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 580.0 284.0 C 620.0 330.0, 506.0 546.0, 466.0 592.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="580.0" y1="284.0" x2="580.0" y2="348.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 580.0 406.0 C 620.0 452.0, 506.0 546.0, 466.0 592.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="580.0" y1="406.0" x2="580.0" y2="470.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 580.0 528.0 C 580.0 556.8, 466.0 563.2, 466.0 592.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 580.0 528.0 C 580.0 556.8, 694.0 563.2, 694.0 592.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="481.0" y="104.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="580.0" y="137.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">云 API 请求</text>
+<rect x="481.0" y="226.0" width="198" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="580.0" y="259.2" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">命中任何显式 Deny?</text>
+<rect x="367.0" y="592.0" width="198" height="58" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="466.0" y="625.2" font-size="12" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">拒绝 AccessDenied</text>
+<rect x="481.0" y="348.0" width="198" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="580.0" y="372.5" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">身份策略或资源策略存在 Allow</text>
+<text x="580.0" y="389.9" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">?</text>
+<rect x="481.0" y="470.0" width="198" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="580.0" y="494.5" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">Allow 语句的 Condition 全部</text>
+<text x="580.0" y="511.9" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">满足?</text>
+<rect x="595.0" y="592.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="694.0" y="625.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">允许并记录到 ActionTrail</text>
+<rect x="533.39" y="426.0" width="23.22" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="545.0" y="439.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">是</text>
+<rect x="568.39" y="304.0" width="23.22" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="580.0" y="317.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">否</text>
+<rect x="533.39" y="487.0" width="23.22" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="545.0" y="500.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">否</text>
+<rect x="568.39" y="426.0" width="23.22" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="580.0" y="439.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">是</text>
+<rect x="511.39" y="548.0" width="23.22" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="523.0" y="561.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">否</text>
+<rect x="625.39" y="548.0" width="23.22" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="637.0" y="561.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">是</text>
+  </g>
+</svg>

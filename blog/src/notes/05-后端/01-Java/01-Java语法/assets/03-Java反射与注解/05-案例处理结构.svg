@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="40" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">案例类与注解处理关系</text>
+<rect x="60" y="90" width="400" height="160" rx="14" fill="#ffffff" fill-opacity="1" stroke="#86efac" stroke-width="1.4"/>
+<text x="84" y="122" font-size="15" font-weight="700" fill="#166534" text-anchor="start" opacity="1">OrderRequest</text>
+<text x="84" y="154" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">- orderId: String</text>
+<text x="84" y="178" font-size="11" font-weight="400" fill="#92400e" text-anchor="start" opacity="1">  @NotBlank  @MaxLength(20)</text>
+<text x="84" y="208" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">- customer: String  @NotBlank</text>
+<rect x="620" y="90" width="400" height="140" rx="14" fill="#ffffff" fill-opacity="1" stroke="#86efac" stroke-width="1.4"/>
+<text x="644" y="122" font-size="15" font-weight="700" fill="#166534" text-anchor="start" opacity="1">OrderService</text>
+<text x="644" y="158" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">+ createOrder(OrderRequest): String</text>
+<text x="644" y="188" font-size="11" font-weight="400" fill="#92400e" text-anchor="start" opacity="1">  @Audited(action = &quot;创建订单&quot;)</text>
+<rect x="60" y="306" width="400" height="90" rx="14" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="84" y="338" font-size="15" font-weight="700" fill="#1e3a8a" text-anchor="start" opacity="1">Validator</text>
+<text x="84" y="366" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">读取字段注解并返回 List&lt;String&gt;</text>
+<rect x="620" y="266" width="400" height="110" rx="14" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="644" y="298" font-size="15" font-weight="700" fill="#92400e" text-anchor="start" opacity="1">AuditProxy</text>
+<text x="644" y="326" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">getMethod → 读取 @Audited → invoke</text>
+<text x="644" y="350" font-size="11" font-weight="400" fill="#475569" text-anchor="start" opacity="1">InvocationTargetException 解包业务异常</text>
+<line x1="260" y1="302" x2="260" y2="254" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<text x="270.0" y="282.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">反射读取字段</text>
+<line x1="820" y1="262" x2="820" y2="234" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+<text x="836" y="252" font-size="12" font-weight="400" fill="#475569" text-anchor="start" opacity="1">反射读取方法</text>
+<text x="560" y="448" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">注解只是元数据，真正行为由 Validator 和 AuditProxy 读取后执行</text>
+  </g>
+</svg>

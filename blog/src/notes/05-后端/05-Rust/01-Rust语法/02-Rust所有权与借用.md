@@ -11,25 +11,13 @@ category: "05-后端"
 
 ## 一、所有权模型
 
+![Rust所有权与借用技术全景](./assets/02-Rust所有权与借用/01-技术全景.svg)
+
 Rust 不用垃圾回收，也不要求手动 `free`，靠三条编译期规则管理堆内存：每个值有且只有一个所有者；所有权可以转移，但转移后旧变量立即失效；所有者离开作用域时值被释放（drop）。
 
 这三条规则由编译器静态检查，不产生运行时开销。理解所有权，先要分清值存在哪里。
 
-```mermaid
-graph LR
-  SRC["let s = String::from(hi)"] --> STACK["栈: s<br/>ptr / len / cap"]
-  STACK -->|ptr 指向| HEAP["堆: h i"]
-  STACK -->|离开作用域| DROP["drop: 释放堆内存"]
-  COPY["let n = 42"] --> NUM["栈: n = 42<br/>直接复制"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class SRC,STACK blue;
-  class HEAP amber;
-  class DROP gray;
-  class COPY,NUM green;
-```
+![一、所有权模型](./assets/02-Rust所有权与借用/02-一-所有权模型.svg)
 
 - 栈（stack）：大小在编译期已知，分配和释放是移动栈指针，极快；
 - 堆（heap）：大小运行期决定，分配要找到足够空间，释放要归还；
@@ -720,6 +708,8 @@ rustc --explain E0502 # 查看错误码的官方解释和例子
 > 边界：不要用 `unsafe`、`Rc<RefCell<T>>` 或无条件 `clone()` 绕过借用错误。前两者把编译期检查换成运行期风险，后者把问题变成性能开销。先确认数据结构是否真的需要共享可变状态。
 
 ## 八、最佳实践案例
+
+![Rust所有权与借用案例执行流程](./assets/02-Rust所有权与借用/03-案例执行流程.svg)
 
 ### 8.1 案例背景
 

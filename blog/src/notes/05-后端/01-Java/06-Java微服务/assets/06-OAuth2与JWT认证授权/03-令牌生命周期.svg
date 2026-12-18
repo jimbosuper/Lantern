@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="684" viewBox="0 0 1040 684" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">三、授权码 + PKCE</text>
+<rect x="6.0" y="62" width="168" height="42" rx="9" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="90.0" y="87.2" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">浏览器</text>
+<line x1="90.0" y1="112" x2="90.0" y2="660" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="292.6666666666667" y="62" width="168" height="42" rx="9" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.4"/>
+<text x="376.6666666666667" y="87.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">客户端 SPA</text>
+<line x1="376.7" y1="112" x2="376.7" y2="660" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="579.3333333333334" y="62" width="168" height="42" rx="9" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="663.3333333333334" y="87.2" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">授权服务器</text>
+<line x1="663.3" y1="112" x2="663.3" y2="660" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="866.0" y="62" width="168" height="42" rx="9" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="950.0" y="87.2" font-size="12" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">资源服务器</text>
+<line x1="950.0" y1="112" x2="950.0" y2="660" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="90.0" y1="164.0" x2="376.7" y2="164.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="203.89333333333335" y="144.0" width="58.88" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="233.33333333333334" y="157.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">打开应用</text>
+<path d="M 376.7 196.0 C 426.7 196.0, 426.7 216.0, 376.7 216.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="442.6666666666667" y="195.0" width="241.67999999999995" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="563.5066666666667" y="208.85" font-size="11" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">生成 code_verifier，计算 S256 challenge</text>
+<line x1="376.7" y1="252.0" x2="90.0" y2="252.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="105.66333333333337" y="232.0" width="255.33999999999995" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="233.33333333333334" y="245.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">跳转 /oauth2/authorize?code_challenge=...</text>
+<line x1="90.0" y1="296.0" x2="663.3" y2="296.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="341.6166666666667" y="276.0" width="70.1" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="376.6666666666667" y="289.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">登录并授权</text>
+<line x1="663.3" y1="340.0" x2="90.0" y2="340.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="318.0766666666667" y="320.0" width="117.17999999999998" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="376.6666666666667" y="333.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">302 回调 ?code=...</text>
+<line x1="90.0" y1="384.0" x2="376.7" y2="384.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="173.53333333333333" y="364.0" width="119.60000000000001" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="233.33333333333334" y="377.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">把 code 交给客户端</text>
+<line x1="376.7" y1="428.0" x2="663.3" y2="428.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="385.07000000000005" y="408.0" width="269.8599999999999" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="520.0" y="421.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">POST /oauth2/token + code + code_verifier</text>
+<line x1="663.3" y1="472.0" x2="376.7" y2="472.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="390.02000000000004" y="452.0" width="259.9599999999999" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="520.0" y="465.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">access_token + refresh_token + id_token</text>
+<line x1="376.7" y1="516.0" x2="950.0" y2="516.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="552.1633333333334" y="496.0" width="222.33999999999992" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="663.3333333333334" y="509.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">Authorization: Bearer access_token</text>
+<line x1="950.0" y1="560.0" x2="663.3" y2="560.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="745.5466666666667" y="540.0" width="122.24000000000001" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="806.6666666666667" y="553.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">拉取 JWKS 校验签名</text>
+<line x1="950.0" y1="604.0" x2="376.7" y2="604.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="633.8933333333333" y="584.0" width="58.88" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="663.3333333333334" y="597.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">返回资源</text>
+  </g>
+</svg>

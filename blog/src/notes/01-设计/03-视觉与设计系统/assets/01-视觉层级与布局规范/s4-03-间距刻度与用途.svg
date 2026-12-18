@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="300" viewBox="0 0 1000 300" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<rect x="30" y="20" width="940" height="250" rx="14" fill="#ffffff" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="58" y="58" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">4px 基础单位与 8px 步进刻度</text>
+<rect x="58" y="96" width="28" height="34" rx="6" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="72.0" y="118" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">4</text>
+<text x="72.0" y="160" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">标签与图标</text>
+<rect x="100" y="96" width="28" height="34" rx="6" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="114.0" y="118" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">8</text>
+<text x="114.0" y="160" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">紧密相关</text>
+<rect x="142" y="96" width="28" height="34" rx="6" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="156.0" y="118" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">12</text>
+<text x="156.0" y="160" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">同组控件</text>
+<rect x="184" y="96" width="28" height="34" rx="6" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="198.0" y="118" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">16</text>
+<text x="198.0" y="160" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">卡片内边距</text>
+<rect x="226" y="96" width="30" height="34" rx="6" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="241.0" y="118" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">24</text>
+<text x="241.0" y="160" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">组间距离</text>
+<rect x="270" y="96" width="40" height="34" rx="6" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="290.0" y="118" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">32</text>
+<text x="290.0" y="160" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">桌面边距</text>
+<rect x="324" y="96" width="60" height="34" rx="6" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="354.0" y="118" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">48</text>
+<text x="354.0" y="160" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">区块间距</text>
+<rect x="398" y="96" width="80" height="34" rx="6" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="438.0" y="118" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">64</text>
+<text x="438.0" y="160" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">大留白</text>
+<rect x="492" y="96" width="120" height="34" rx="6" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="552.0" y="118" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">96</text>
+<text x="552.0" y="160" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">页面级</text>
+<line x1="58" y1="190" x2="938" y2="190" stroke="#e2e8f0" stroke-width="1.4"/>
+<text x="58" y="226" font-size="12" font-weight="400" fill="#475569" text-anchor="start" opacity="1">优先使用刻度值：4 8 12 16 24 32 48 64 96；禁止随手写 13px 17px 25px</text>
+  </g>
+</svg>

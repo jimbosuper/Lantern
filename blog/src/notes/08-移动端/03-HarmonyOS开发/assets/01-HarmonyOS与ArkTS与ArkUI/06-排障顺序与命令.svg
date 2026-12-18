@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="830" viewBox="0 0 1160 830" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">排障顺序与命令</text>
+<line x1="580.0" y1="162.0" x2="580.0" y2="226.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 580.0 284.0 C 580.0 312.8, 466.0 319.2, 466.0 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 580.0 284.0 C 580.0 312.8, 694.0 319.2, 694.0 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 694.0 406.0 C 694.0 434.8, 466.0 441.2, 466.0 470.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="694.0" y1="406.0" x2="694.0" y2="470.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 694.0 528.0 C 694.0 556.8, 466.0 563.2, 466.0 592.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="694.0" y1="528.0" x2="694.0" y2="592.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 694.0 650.0 C 694.0 678.8, 466.0 685.2, 466.0 714.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="694.0" y1="650.0" x2="694.0" y2="714.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="481.0" y="104.0" width="198" height="58" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="580.0" y="137.2" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">应用异常</text>
+<rect x="481.0" y="226.0" width="198" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="580.0" y="259.2" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">hdc list targets 有设备?</text>
+<rect x="367.0" y="348.0" width="198" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="466.0" y="372.5" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">查数据线 / 调试开关 / hdc</text>
+<text x="466.0" y="389.9" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">kill -r</text>
+<rect x="595.0" y="348.0" width="198" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="694.0" y="381.2" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">hdc install 成功?</text>
+<rect x="367.0" y="470.0" width="198" height="58" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="466.0" y="503.2" font-size="12" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">查签名、Profile、权限与包名</text>
+<rect x="595.0" y="470.0" width="198" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="694.0" y="503.2" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">aa start 返回成功?</text>
+<rect x="367.0" y="592.0" width="198" height="58" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="466.0" y="616.5" font-size="12" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">查 bundleName、Ability 名与</text>
+<text x="466.0" y="633.9" font-size="12" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">module.json5</text>
+<rect x="595.0" y="592.0" width="198" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="694.0" y="616.5" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">hilog 有 loadContent /</text>
+<text x="694.0" y="633.9" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">JSERROR?</text>
+<rect x="367.0" y="714.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="466.0" y="747.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">按错误栈定位初始化与页面代码</text>
+<rect x="595.0" y="714.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="694.0" y="738.5" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">ArkUI Inspector 查布局与状</text>
+<text x="694.0" y="755.9" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">态绑定</text>
+<rect x="511.39" y="304.0" width="23.22" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="523.0" y="317.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">否</text>
+<rect x="625.39" y="304.0" width="23.22" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="637.0" y="317.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">是</text>
+<rect x="568.39" y="426.0" width="23.22" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="580.0" y="439.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">否</text>
+<rect x="682.39" y="426.0" width="23.22" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="694.0" y="439.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">是</text>
+<rect x="568.39" y="548.0" width="23.22" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="580.0" y="561.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">否</text>
+<rect x="682.39" y="548.0" width="23.22" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="694.0" y="561.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">是</text>
+<rect x="557.17" y="670.0" width="45.660000000000004" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="580.0" y="683.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">有异常</text>
+<rect x="671.17" y="670.0" width="45.660000000000004" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="694.0" y="683.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">无异常</text>
+  </g>
+</svg>

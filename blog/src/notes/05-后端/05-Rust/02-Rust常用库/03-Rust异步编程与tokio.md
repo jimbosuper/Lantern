@@ -11,6 +11,8 @@ category: "05-后端"
 
 ## 一、异步模型
 
+![Rust异步编程与tokio技术全景](./assets/03-Rust异步编程与tokio/01-技术全景.svg)
+
 线程模型的问题是每个连接占一个 OS 线程：1 万并发连接就要 1 万个线程，栈内存和上下文切换成本都不可接受。异步模型用少量线程跑大量任务，等待 IO 时主动让出执行权。
 
 | 维度 | OS 线程 | 异步任务 |
@@ -41,21 +43,7 @@ Rust 的异步是「零成本状态机」：`async fn` 编译成一个实现了 
 2. `Future` 不自带执行器，标准库不提供运行时，`async fn` 单独写在 `main` 里编译不过；
 3. `Future` 可能被移动，因此自引用状态机需要 `Pin`，这部分由 `async` 语法自动处理。
 
-```mermaid
-graph LR
-  F["async fn 调用"] --> FUT["Future 状态机"]
-  FUT -->|"poll"| EXEC["执行器 tokio"]
-  EXEC -->|"Ready(T)"| DONE["任务完成"]
-  EXEC -->|"Pending"| WAIT["注册 waker<br/>让出线程"]
-  WAIT -->|"IO 就绪 / 定时到期"| EXEC
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class F,FUT blue;
-  class EXEC,WAIT amber;
-  class DONE green;
-```
+![Future 是什么](./assets/03-Rust异步编程与tokio/02-Future-是什么.svg)
 
 > 版本基线（2026-11）：Rust 1.99，`edition = "2024"`；tokio 1.54（1.4x 系列），`features = ["full"]` 仅用于示例，生产按需开启 `rt-multi-thread`、`macros`、`net`、`time`、`sync`。异步生态的 HTTP 框架见 Axum 0.8。
 
@@ -586,6 +574,8 @@ RUST_LOG=info cargo run --release 2>&1 | grep -i 'pending\|slow'
 
 ## 八、最佳实践案例
 
+![Rust异步编程与tokio案例执行流程](./assets/03-Rust异步编程与tokio/03-案例执行流程.svg)
+
 ### 8.1 案例背景
 
 一个数据同步服务要从上游拉取 60 个分片，每个分片处理耗时 10–60ms（示例中模拟）。串行执行总耗时约 2.3 秒，超过 1 秒的调度预算。直接 `for` 循环里 `tokio::spawn` 60 个任务能压到 60ms 左右，但会把上游连接和下游写入同时打满。
@@ -736,4 +726,4 @@ worker 7: 7 个任务，259ms
 - 缓冲容量 16 是权衡：太小派发端频繁等待，太大失去背压意义；按「单任务耗时 × worker 数 / 目标排队时长」估算后取值；
 - 长尾来自任务时长随机分布，固定分片数无法完全均衡；真实系统可按耗时动态派发或让 worker 主动拉取。
 
-至此 Rust 常用库的主线走完：集合与智能指针负责数据，线程与 rayon 负责 CPU 并行，tokio 负责高并发 IO。工程化配置与 Web 框架见 [Rust工程化](../03-Rust工程化/01-Cargo依赖与工程化.md) 与 [Rust Web 服务与 Axum](../04-Rust常用框架/01-RustWeb服务与Axum.md)。
+至此 Rust 常用库的主线走完：集合与智能指针负责数据，线程与 rayon 负责 CPU 并行，tokio 负责高并发 IO。工程化配置与 Web 框架见 [Rust工程化](../03-Rust工程化/01-Cargo依赖与工程化.md) 与 [Rust Web 服务与 Axum](../04-Rust常用框架/01-Rust%20Web服务与Axum.md)。

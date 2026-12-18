@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="348" viewBox="0 0 1160 348" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="42" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">Pact消费者驱动契约测试</text>
+<rect x="42.0" y="82" width="197.6" height="132" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="140.8" y="114.2" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle" opacity="1">契约测试的定位</text>
+<text x="140.8" y="155.25" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">它解决的是“双方理解是否一致” /</text>
+<text x="140.8" y="169.75" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">与接口测试、集成测试的区别</text>
+<text x="140.8" y="202" font-size="10" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="0.65">01</text>
+<line x1="239.6" y1="148.0" x2="261.6" y2="148.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="261.6" y="82" width="197.6" height="132" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="360.40000000000003" y="114.2" font-size="12" font-weight="700" fill="#166534" text-anchor="middle" opacity="1">消费者测试 DSL</text>
+<text x="360.40000000000003" y="148.0" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">请求、响应与匹配器 / Provider</text>
+<text x="360.40000000000003" y="162.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">State：给前置条件起一个可验证的名</text>
+<text x="360.40000000000003" y="177.0" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">字</text>
+<text x="360.40000000000003" y="202" font-size="10" font-weight="600" fill="#166534" text-anchor="middle" opacity="0.65">02</text>
+<line x1="459.20000000000005" y1="148.0" x2="481.20000000000005" y2="148.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="481.2" y="82" width="197.6" height="132" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="580.0" y="105.5" font-size="12" font-weight="700" fill="#166534" text-anchor="middle" opacity="1">Pact Broker、契约发布与兼容</text>
+<text x="580.0" y="122.89999999999999" font-size="12" font-weight="700" fill="#166534" text-anchor="middle" opacity="1">性检查</text>
+<text x="580.0" y="162.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">为什么需要 Broker / 发布契约</text>
+<text x="580.0" y="202" font-size="10" font-weight="600" fill="#166534" text-anchor="middle" opacity="0.65">03</text>
+<line x1="678.8" y1="148.0" x2="700.8" y2="148.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="700.8" y="82" width="197.6" height="132" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="799.5999999999999" y="114.2" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle" opacity="1">CI 门禁</text>
+<text x="799.5999999999999" y="155.25" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">两条流水线与门禁顺序 / GitHub</text>
+<text x="799.5999999999999" y="169.75" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">Actions 示例</text>
+<text x="799.5999999999999" y="202" font-size="10" font-weight="600" fill="#92400e" text-anchor="middle" opacity="0.65">04</text>
+<line x1="898.4" y1="148.0" x2="920.4" y2="148.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="920.4" y="82" width="197.6" height="132" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="1019.1999999999999" y="114.2" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle" opacity="1">最佳实践案例</text>
+<text x="1019.1999999999999" y="155.25" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">order-service 创建订单时同步调用</text>
+<text x="1019.1999999999999" y="169.75" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">两个下游：inventory-serv</text>
+<text x="1019.1999999999999" y="202" font-size="10" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="0.65">05</text>
+<rect x="42" y="246" width="1076" height="74" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="62" y="268" font-size="11" font-weight="700" fill="#2563eb" text-anchor="start" opacity="1">核心判断</text>
+<text x="130" y="284.5" font-size="12" font-weight="500" fill="#334155" text-anchor="start" opacity="1">契约测试验证服务间“请求/响应的形状、状态码与状态约定”，不验证业务算法或端到端结果；它由消费者生成契约、由提供者持续验证，双边的部署门禁检查彼此兼容后才放行。契约保护的是</text>
+<text x="130" y="301.9" font-size="12" font-weight="500" fill="#334155" text-anchor="start" opacity="1">“消费者真正用到的字段”，不是提供者的完整 API 文档。</text>
+  </g>
+</svg>

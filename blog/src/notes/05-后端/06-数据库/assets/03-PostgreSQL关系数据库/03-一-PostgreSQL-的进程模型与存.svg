@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="578" viewBox="0 0 1060 578" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">一、PostgreSQL 的进程模型与存储结构</text>
+<rect x="6.0" y="62" width="168" height="42" rx="9" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="90.0" y="87.2" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">客户端</text>
+<line x1="90.0" y1="112" x2="90.0" y2="554" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="226.0" y="62" width="168" height="42" rx="9" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.4"/>
+<text x="310.0" y="87.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">backend</text>
+<line x1="310.0" y1="112" x2="310.0" y2="554" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="446.0" y="62" width="168" height="42" rx="9" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="530.0" y="87.2" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">shared_buffers</text>
+<line x1="530.0" y1="112" x2="530.0" y2="554" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="666.0" y="62" width="168" height="42" rx="9" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="750.0" y="87.2" font-size="12" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">WAL</text>
+<line x1="750.0" y1="112" x2="750.0" y2="554" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="886.0" y="62" width="168" height="42" rx="9" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="970.0" y="87.2" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">堆文件</text>
+<line x1="970.0" y1="112" x2="970.0" y2="554" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="90.0" y1="164.0" x2="310.0" y2="164.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="178.48" y="144.0" width="43.04" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="200.0" y="157.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">BEGIN</text>
+<line x1="90.0" y1="208.0" x2="310.0" y2="208.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="60.56000000000003" y="188.0" width="278.87999999999994" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="200.0" y="201.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">UPDATE accounts SET balance=900 WHERE id=1</text>
+<line x1="310.0" y1="252.0" x2="530.0" y2="252.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="334.46" y="232.0" width="171.08" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="420.0" y="245.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">定位页，未命中则从堆文件读入</text>
+<line x1="310.0" y1="296.0" x2="530.0" y2="296.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="323.24" y="276.0" width="193.52" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="420.0" y="289.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">写入新元组版本，旧元组保留在原位</text>
+<line x1="310.0" y1="340.0" x2="750.0" y2="340.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="438.40999999999997" y="320.0" width="183.18" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="530.0" y="333.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">先写 WAL 记录（先日志后数据）</text>
+<line x1="310.0" y1="384.0" x2="90.0" y2="384.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="113.69000000000001" y="364.0" width="172.61999999999998" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="200.0" y="377.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">COMMIT（WAL 落盘即可返回）</text>
+<rect x="450.0" y="402" width="590.0" height="43" rx="8" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.2"/>
+<text x="745.0" y="427.35" font-size="11" font-weight="500" fill="#92400e" text-anchor="middle" opacity="1">脏页由 checkpointer 异步写回</text>
+<rect x="450.0" y="459" width="160.0" height="43" rx="8" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.2"/>
+<text x="530.0" y="484.35" font-size="11" font-weight="500" fill="#92400e" text-anchor="middle" opacity="1">旧元组变成死元组，等 VACUUM 回收</text>
+  </g>
+</svg>

@@ -11,6 +11,8 @@ category: "05-后端"
 
 ## 一、并发模型：两条路线
 
+![Rust并发模型技术全景](./assets/02-Rust并发模型/01-技术全景.svg)
+
 Rust 的线程是操作系统线程（1:1 模型），创建、切换由内核调度；数据竞争在编译期被所有权规则排除——两个线程同时写一个值，必然有一个持有 `&mut`，借用检查器直接拒绝。
 
 并发状态共享有两条路线，选用哪种取决于数据形态：
@@ -18,24 +20,7 @@ Rust 的线程是操作系统线程（1:1 模型），创建、切换由内核�
 - 共享内存：多线程读写同一份数据，用 `Arc<Mutex<T>>`；
 - 消息传递：把数据的所有权通过通道发给另一个线程，用 `mpsc`。
 
-```mermaid
-graph LR
-  TASK["要并发处理数据"] --> SHAPE{"数据要不要被多个线程同时改"}
-  SHAPE -->|要| LOCK["Arc + Mutex / RwLock"]
-  SHAPE -->|不要, 可切分| RAYON["rayon 数据并行"]
-  SHAPE -->|要流转所有权| CH["mpsc 通道"]
-  LOCK --> SAFE["编译期保证无数据竞争"]
-  RAYON --> SAFE
-  CH --> SAFE
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class TASK blue;
-  class SHAPE gray;
-  class LOCK,RAYON,CH amber;
-  class SAFE green;
-```
+![一、并发模型：两条路线](./assets/02-Rust并发模型/02-一-并发模型-两条路线.svg)
 
 > 版本基线（2026-11）：Rust 1.99，`edition = "2024"`；`std::thread`、`std::sync`、`std::sync::mpsc` 为标准库；数据并行用 rayon 1.12；跨线程多生产多消费通道用 crossbeam（本篇给接口对照）。CPU 密集任务优先用线程或 rayon，IO 密集任务见 [Rust异步编程与tokio](../02-Rust常用库/03-Rust异步编程与tokio.md)。
 
@@ -585,6 +570,8 @@ ps -T -p <pid> | head -20 # Linux
 > 边界：并发 bug 间歇性出现，复现优先于猜测。缩小数据量到必现、加日志确认执行顺序、再对照上表定位，比反复改代码快得多。
 
 ## 八、最佳实践案例
+
+![Rust并发模型案例执行流程](./assets/02-Rust并发模型/03-案例执行流程.svg)
 
 ### 8.1 案例背景
 

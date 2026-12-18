@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="390" viewBox="0 0 1040 390" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">体验质量层次</text>
+<rect x="140.0" y="66" width="760" height="52" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="158.0" y="97" font-size="14" font-weight="600" fill="#166534" text-anchor="start" opacity="1">可用</text>
+<text x="882.0" y="97" font-size="11" font-weight="400" fill="#166534" text-anchor="end" opacity="1">核心任务能完成</text>
+<rect x="200.0" y="128" width="640" height="52" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="218.0" y="159" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="start" opacity="1">可信</text>
+<text x="822.0" y="159" font-size="11" font-weight="400" fill="#1e3a8a" text-anchor="end" opacity="1">失败可恢复 数据安全</text>
+<rect x="260.0" y="190" width="520" height="52" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="278.0" y="221" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="start" opacity="1">高效</text>
+<text x="762.0" y="221" font-size="11" font-weight="400" fill="#1e3a8a" text-anchor="end" opacity="1">步骤少 等待短</text>
+<rect x="320.0" y="252" width="400" height="52" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="338.0" y="283" font-size="14" font-weight="600" fill="#92400e" text-anchor="start" opacity="1">一致清晰</text>
+<text x="702.0" y="283" font-size="11" font-weight="400" fill="#92400e" text-anchor="end" opacity="1">术语与状态统一</text>
+<rect x="380.0" y="314" width="280" height="52" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="398.0" y="345" font-size="14" font-weight="600" fill="#5b21b6" text-anchor="start" opacity="1">愉悦</text>
+<text x="642.0" y="345" font-size="11" font-weight="400" fill="#5b21b6" text-anchor="end" opacity="1">轻量 有掌控感</text>
+  </g>
+</svg>

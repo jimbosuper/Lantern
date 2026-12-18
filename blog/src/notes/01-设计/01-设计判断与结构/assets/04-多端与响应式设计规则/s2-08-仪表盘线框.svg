@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="470" viewBox="0 0 1040 470" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<rect x="30" y="20" width="980" height="420" rx="14" fill="#ffffff" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="58" y="58" font-size="21" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">工作台</text>
+<rect x="760" y="38" width="64" height="28" rx="8" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="792.0" y="55.85" font-size="11" font-weight="400" fill="#1e40af" text-anchor="middle" opacity="1">今日</text>
+<rect x="832" y="38" width="64" height="28" rx="8" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="864.0" y="55.85" font-size="11" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">本周</text>
+<rect x="904" y="38" width="64" height="28" rx="8" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.3"/>
+<text x="936.0" y="55.85" font-size="11" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">本月</text>
+<rect x="58" y="82" width="216" height="86" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="74" y="108" font-size="12" font-weight="400" fill="#475569" text-anchor="start" opacity="1">今日订单</text>
+<text x="74" y="146" font-size="26" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">128</text>
+<text x="224" y="108" font-size="11" font-weight="400" fill="#166534" text-anchor="end" opacity="1">↑12%</text>
+<rect x="294" y="82" width="216" height="86" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="310" y="108" font-size="12" font-weight="400" fill="#475569" text-anchor="start" opacity="1">成交额</text>
+<text x="310" y="146" font-size="26" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">¥26,800</text>
+<text x="460" y="108" font-size="11" font-weight="400" fill="#166534" text-anchor="end" opacity="1">↑8%</text>
+<rect x="530" y="82" width="216" height="86" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="546" y="108" font-size="12" font-weight="400" fill="#475569" text-anchor="start" opacity="1">待处理</text>
+<text x="546" y="146" font-size="26" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">12</text>
+<text x="696" y="108" font-size="11" font-weight="400" fill="#92400e" text-anchor="end" opacity="1">需关注</text>
+<rect x="766" y="82" width="216" height="86" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="782" y="108" font-size="12" font-weight="400" fill="#475569" text-anchor="start" opacity="1">异常</text>
+<text x="782" y="146" font-size="26" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">3</text>
+<text x="932" y="108" font-size="11" font-weight="400" fill="#92400e" text-anchor="end" opacity="1">下降</text>
+<rect x="58" y="190" width="940" height="106" rx="10" fill="#ffffff" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="78" y="222" font-size="14" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">趋势图</text>
+<text x="978" y="222" font-size="11" font-weight="400" fill="#64748b" text-anchor="end" opacity="1">按主题分组</text>
+<rect x="90" y="246" width="38" height="26" rx="3" fill="#93c5fd" fill-opacity="1" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="160" y="254" width="38" height="18" rx="3" fill="#93c5fd" fill-opacity="1" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="230" y="262" width="38" height="10" rx="3" fill="#93c5fd" fill-opacity="1" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="300" y="246" width="38" height="26" rx="3" fill="#93c5fd" fill-opacity="1" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="370" y="254" width="38" height="18" rx="3" fill="#93c5fd" fill-opacity="1" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="440" y="262" width="38" height="10" rx="3" fill="#93c5fd" fill-opacity="1" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="510" y="246" width="38" height="26" rx="3" fill="#93c5fd" fill-opacity="1" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="580" y="254" width="38" height="18" rx="3" fill="#93c5fd" fill-opacity="1" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="650" y="262" width="38" height="10" rx="3" fill="#93c5fd" fill-opacity="1" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="720" y="246" width="38" height="26" rx="3" fill="#93c5fd" fill-opacity="1" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="790" y="254" width="38" height="18" rx="3" fill="#93c5fd" fill-opacity="1" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="860" y="262" width="38" height="10" rx="3" fill="#93c5fd" fill-opacity="1" stroke="#60a5fa" stroke-width="1.5"/>
+<rect x="58" y="314" width="940" height="104" rx="10" fill="#ffffff" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.5"/>
+<text x="78" y="346" font-size="14" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">待办事项</text>
+<text x="78" y="378" font-size="12" font-weight="400" fill="#475569" text-anchor="start" opacity="1">· 订单 2026-001 待支付                   · 退款申请需审批</text>
+  </g>
+</svg>

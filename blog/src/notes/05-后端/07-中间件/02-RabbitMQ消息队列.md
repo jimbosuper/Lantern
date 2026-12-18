@@ -11,6 +11,8 @@ category: "05-后端"
 
 ## 一、RabbitMQ 的消息模型与版本边界
 
+![RabbitMQ消息队列技术全景](./assets/02-RabbitMQ消息队列/01-技术全景.svg)
+
 RabbitMQ 是一个以 AMQP 0-9-1 为主协议的通用消息代理（message broker），核心模型是「生产者把消息发给交换机，交换机按绑定规则路由到队列，消费者从队列拉取消息」，属于智能代理、简单消费者的推模式。它擅长的是**按路由规则分发、单条消息确认、低延迟任务队列和复杂重试**，不是海量日志重放。
 
 | 维度 | RabbitMQ | Kafka |
@@ -21,24 +23,7 @@ RabbitMQ 是一个以 AMQP 0-9-1 为主协议的通用消息代理（message bro
 | 吞吐量级 | 万级到十万级每秒 | 十万到百万级每秒 |
 | 典型场景 | 任务分发、延迟任务、业务事件 | 日志、流处理、事件溯源 |
 
-```mermaid
-graph LR
-  P[生产者 Publisher] -->|"publish"| X[交换机 Exchange]
-  X -->|"binding: order.created"| Q1[订单队列]
-  X -->|"binding: order.#"| Q2[审计队列]
-  Q1 --> C1[消费者 A]
-  Q2 --> C2[消费者 B]
-  Q1 -.->|"失败 / 过期"| DLX[死信交换机]
-  DLX --> DLQ[死信队列]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class P,X blue;
-  class Q1,Q2,C1,C2 green;
-  class DLX amber;
-  class DLQ gray;
-```
+![一、RabbitMQ 的消息模型与版本边界](./assets/02-RabbitMQ消息队列/02-一-RabbitMQ-的消息模型与版本边.svg)
 
 4.x 的边界必须提前确认，否则设计会落在已删除的能力上：
 
@@ -161,19 +146,7 @@ curl -s -u ops:'ChangeMe_2026' -X POST \
 
 一条 TCP 连接可以承载多个信道（channel），信道是 AMQP 的操作单位；**信道不是线程安全的**，多线程共用一个信道会出现帧交错和确认错乱。生产端的正确做法是每条线程使用独立信道，或使用客户端的连接/信道池。
 
-```mermaid
-sequenceDiagram
-  participant APP as 应用线程
-  participant CONN as TCP 连接
-  participant CH as 信道 Channel
-  participant BR as Broker
-  APP->>CONN: 建立连接（TLS/心跳）
-  APP->>CH: connection.createChannel()
-  CH->>BR: basic.publish(exchange, routingKey)
-  BR-->>CH: basic.ack（发布确认）
-  BR->>CH: basic.deliver（推送消息）
-  CH-->>BR: basic.ack(deliveryTag)
-```
+![三、连接、信道与虚拟主机](./assets/02-RabbitMQ消息队列/03-三-连接-信道与虚拟主机.svg)
 
 | 对象 | 作用 | 生命周期 |
 |---|---|---|
@@ -210,19 +183,7 @@ amqp://ops:password@rabbitmq.internal:5672/%2F
 | topic | `*` 匹配一个词，`#` 匹配零到多个词 | 领域事件多级订阅 |
 | headers | 按消息头键值匹配，`x-match=all/any` | 复杂条件路由 |
 
-```mermaid
-graph TD
-  E1[order.exchange topic] -->|"order.created"| QA[order.created.queue]
-  E1 -->|"order.*"| QB[order.audit.queue]
-  E1 -->|"order.#"| QC[order.all.queue]
-  E2[notify.exchange fanout] --> QD[sms.queue]
-  E2 --> QE[email.queue]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  class E1,E2 blue;
-  class QA,QB,QC,QD,QE green;
-```
+![四、交换机、队列与绑定](./assets/02-RabbitMQ消息队列/04-四-交换机-队列与绑定.svg)
 
 队列声明参数决定可靠性与清理行为：
 
@@ -271,20 +232,7 @@ curl -s -u ops:'ChangeMe_2026' -X PUT \
 
 一条消息从发布到删除要经过四个确认点：到交换机、进队列、被消费者接收、被消费者 ack。任意一个环节没有确认，可靠性就依赖另一个机制补齐。
 
-```mermaid
-sequenceDiagram
-  participant P as 生产者
-  participant X as 交换机
-  participant Q as quorum 队列
-  participant C as 消费者
-  P->>X: basic.publish(persistent)
-  X->>Q: route + 持久化 + 复制
-  Q-->>P: basic.ack（publisher confirm）
-  Q->>C: basic.deliver(deliveryTag)
-  C->>C: 执行业务并提交事务
-  C-->>Q: basic.ack(deliveryTag)
-  Note over C,Q: 业务失败时 nack(requeue=false) 进死信
-```
+![六、消息生命周期与确认机制](./assets/02-RabbitMQ消息队列/05-六-消息生命周期与确认机制.svg)
 
 发布确认（publisher confirm）解决“消息有没有到 broker”。开启后 broker 对每条消息异步回 `ack/nack`，`mandatory=true` 时不可路由的消息会通过 `basic.return` 退回：
 
@@ -405,23 +353,7 @@ order.retry.30s.queue   x-message-ttl=30000   DLX -> order.exchange / order.retr
 order.retry.5m.queue    x-message-ttl=300000  DLX -> order.exchange / order.retry
 ```
 
-```mermaid
-graph LR
-  BIZ[order.created.queue] -->|"处理失败 nack"| RE[order.retry.exchange]
-  RE -->|"5s"| R5[retry.5s.queue]
-  RE -->|"30s"| R30[retry.30s.queue]
-  R5 -.->|"TTL 到期死信"| BIZ
-  R30 -.->|"TTL 到期死信"| BIZ
-  R5 -->|"超过重试次数"| DLQ[order.dlq]
-  R30 -->|"超过重试次数"| DLQ
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class BIZ green;
-  class RE,R5,R30 amber;
-  class DLQ gray;
-```
+![八、死信、重试与延迟消息](./assets/02-RabbitMQ消息队列/06-八-死信-重试与延迟消息.svg)
 
 延迟消息插件 `rabbitmq_delayed_message_exchange` 用 `x-delayed-message` 交换机按消息头 `x-delay` 延迟投递，适合不规则延迟；代价是多一个插件依赖，且延迟消息在交换机内暂存，容量和精度要评估：
 
@@ -658,6 +590,8 @@ curl -s http://localhost:15692/metrics | grep -E 'rabbitmq_queue_messages|rabbit
 > 边界：`messages_ready` 高且 `consumers=0` 是“没人消费”，不是“消息丢了”；`messages_unacknowledged` 高且消费者在线，通常是 prefetch 过大或业务卡住。不要用删除队列的方式清理积压，先确认消息能否重放；DLQ 也要有人值守，否则死信只是换了个地方堆积。
 
 ## 十一、最佳实践案例
+
+![RabbitMQ消息队列案例执行流程](./assets/02-RabbitMQ消息队列/07-案例执行流程.svg)
 
 ### 11.1 案例背景
 

@@ -11,6 +11,8 @@ category: "04-前端"
 
 ## 一、Vue 的定位与运行时
 
+![Vue组件化与响应式技术全景](./assets/01-Vue组件化与响应式/01-技术全景.svg)
+
 Vue 的核心只有两件事：把模板编译成渲染函数，把数据变化传导到视图。前者在构建时完成，后者在运行时靠响应式系统完成。框架的「渐进」体现在接入方式上：一个 `createApp` 挂到一个 DOM 节点即可，不需要路由、状态管理、构建工具也能跑。
 
 ### 1.1 包的分工
@@ -98,25 +100,7 @@ Vue 3 的 diff 不是逐层全量比较。编译期把「哪里会变」写进 v
 
 整条链路的形状：
 
-```mermaid
-flowchart LR
-  A["SFC 模板"] --> B["parse 生成 AST"]
-  B --> C["transform 静态提升 标记 patchFlag"]
-  C --> D["codegen 渲染函数"]
-  D --> E["运行时创建 vnode"]
-  E --> F["patch 按标记比对"]
-  F --> G["真实 DOM"]
-  H["响应式数据变更"] --> I["触发渲染 effect"]
-  I --> E
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,D amber;
-  class B,C gray;
-  class E,F green;
-  class G,H,I blue;
-```
+![虚拟 DOM 与 patchFlag](./assets/01-Vue组件化与响应式/02-虚拟-DOM-与-patchFlag.svg)
 
 ### 1.4 Vapor 模式
 
@@ -509,26 +493,7 @@ const total = computed(() => orders.value.length)
 
 `computed` 第一次求值时执行 getter，getter 里读了 `orders.value`，`ref` 的 getter 把当前 effect 记进自己的依赖集合。之后 `orders.value = [...]` 触发 setter，通知集合里的 effect 重跑，`total` 标记为脏，下次读取时重新计算。
 
-```mermaid
-flowchart TD
-  A["渲染 effect 执行"] --> B["读取 ref.value"]
-  B --> C["track 当前 effect 入 dep"]
-  D["写入 ref.value"] --> E["trigger 遍历 dep"]
-  E --> F{"effect 是否在调度队列"}
-  F -->|"否"| G["加入微任务队列"]
-  F -->|"是"| H["跳过重复入队"]
-  G --> I["computed 标记 dirty"]
-  I --> J["下次读取重算 getter"]
-  J --> K["渲染函数重新执行"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,K amber;
-  class C,I gray;
-  class E,G green;
-  class B,D blue;
-```
+![依赖追踪](./assets/01-Vue组件化与响应式/03-依赖追踪.svg)
 
 `reactive` 走同一套逻辑，区别只在拦截点是 `Proxy` 的 `get` / `set`，key 是属性名。数组的 `push`、`splice` 会被拦截成多次 `set`，这也是修改大数组时渲染次数多的原因。
 
@@ -668,6 +633,8 @@ onUnmounted(() => console.log('unmounted'))
 
 ## 五、案例实践
 
+![Vue组件化与响应式案例执行流程](./assets/01-Vue组件化与响应式/05-案例执行流程.svg)
+
 ### 5.1 案例背景
 
 一个 B 端订单管理 SaaS，620 家付费客户，客单价 3.87 万元/年（示例）。订单列表页是使用频率最高的页面，日活 480 人，单租户平均 12 万条订单（示例），页面有 8 个筛选条件、每页 50 条、支持导出。
@@ -756,25 +723,7 @@ orders.value = data.items
 
 状态流动的形状：
 
-```mermaid
-flowchart LR
-  A["OrderFilter 输入"] --> B["filters 响应式对象"]
-  B --> C["watch 防抖 300ms"]
-  C --> D["abort 上一次请求"]
-  D --> E["GET /api/orders"]
-  E --> F["orders 与 total"]
-  F --> G["OrderTable 渲染 50 行"]
-  B --> H["OrderPagination 页码"]
-  H --> E
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,B amber;
-  class C,D gray;
-  class E green;
-  class F,G,H blue;
-```
+![案例实操](./assets/01-Vue组件化与响应式/04-案例实操.svg)
 
 | 改动 | 之前 | 之后 |
 |---|---|---|

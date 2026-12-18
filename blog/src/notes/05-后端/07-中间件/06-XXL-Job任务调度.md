@@ -11,6 +11,8 @@ category: "05-后端"
 
 ## 一、调度能力的边界与版本
 
+![XXL-Job任务调度技术全景](./assets/06-XXL-Job任务调度/01-技术全景.svg)
+
 XXL-Job 是“调度中心 + 执行器”的分布式任务调度平台：调度中心负责按 cron 触发、路由到某台执行器、记录日志和告警；执行器是业务应用里的一个线程池，负责真正跑任务。判断标准只有一条：**需要多实例部署、需要可视化管理、失败要能重试和告警的定时任务，用 XXL-Job；单机一次性的定时逻辑，用 `@Scheduled` 就够。**
 
 | 维度 | `@Scheduled` | XXL-Job 3.x |
@@ -24,26 +26,7 @@ XXL-Job 是“调度中心 + 执行器”的分布式任务调度平台：调度
 
 调度中心与执行器的关系是“控制面与数据面”：业务代码只依赖 `xxl-job-core`，不依赖调度中心的库；执行器启动后主动向调度中心注册，调度中心从不反向连执行器发起注册，只按注册地址回调。
 
-```mermaid
-graph LR
-  ADMIN[调度中心 xxl-job-admin] -->|读取任务与 cron| DB[(MySQL)]
-  ADMIN -->|HTTP 触发 9999| E1[执行器实例 1]
-  ADMIN -->|HTTP 触发| E2[执行器实例 2]
-  ADMIN -->|HTTP 触发| E3[执行器实例 3]
-  E1 -->|注册与心跳 30s| ADMIN
-  E2 -->|注册与心跳| ADMIN
-  E3 -->|注册与心跳| ADMIN
-  E1 --> LOG[任务日志文件]
-  ADMIN --> ALARM[邮件告警]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class ADMIN blue;
-  class E1,E2,E3 green;
-  class DB amber;
-  class LOG,ALARM gray;
-```
+![一、调度能力的边界与版本](./assets/06-XXL-Job任务调度/02-一-调度能力的边界与版本.svg)
 
 版本上，3.x 基于 Spring Boot 3 与 JDK 17+，执行器的编程模型与 2.4 基本一致，差异集中在控制台、依赖坐标和部分默认配置。存量 2.x 升级要先在预发验证 GLUE 脚本和自定义告警。
 
@@ -359,22 +342,7 @@ public void exportReport() {
 
 分片广播把一次调度拆给所有执行器实例，每台拿到 `shardIndex` 和 `shardTotal`，各自处理一部分数据。它解决的是“单机跑不完”，不是“任务要并发”——分片数等于在线实例数，不能超过实例数。
 
-```mermaid
-sequenceDiagram
-  participant A as 调度中心
-  participant E1 as 执行器 0/3
-  participant E2 as 执行器 1/3
-  participant E3 as 执行器 2/3
-  A->>E1: 触发 shardIndex=0 shardTotal=3
-  A->>E2: 触发 shardIndex=1 shardTotal=3
-  A->>E3: 触发 shardIndex=2 shardTotal=3
-  E1->>E1: 处理 id % 3 == 0 的数据
-  E2->>E2: 处理 id % 3 == 1 的数据
-  E3->>E3: 处理 id % 3 == 2 的数据
-  E1-->>A: 成功 + 处理条数
-  E2-->>A: 成功 + 处理条数
-  E3-->>A: 成功 + 处理条数
-```
+![五、分片广播与大数据量任务](./assets/06-XXL-Job任务调度/03-五-分片广播与大数据量任务.svg)
 
 ```java
 @XxlJob("reconcileHandler")
@@ -488,28 +456,7 @@ print("removed", removed)
 
 调度中心可以多实例，靠数据库里的 `xxl_job_lock` 表做分布式锁，同一时刻只有一个实例在调度；执行器多实例靠同名注册，由路由策略选一台。两端的可用性要分开设计。
 
-```mermaid
-graph TD
-  NG[Nginx 或 SLB] --> A1[admin-1]
-  NG --> A2[admin-2]
-  A1 --> DB[(MySQL 主从)]
-  A2 --> DB
-  A1 --> LOCK[xxl_job_lock 行锁]
-  A2 --> LOCK
-  A1 --> EX[执行器集群 同名 appname]
-  A2 --> EX
-  EX --> R1[实例 1 注册]
-  EX --> R2[实例 2 注册]
-  EX --> R3[实例 3 注册]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class NG,A1,A2 blue;
-  class DB amber;
-  class EX,R1,R2,R3 green;
-  class LOCK gray;
-```
+![七、调度中心与执行器高可用](./assets/06-XXL-Job任务调度/04-七-调度中心与执行器高可用.svg)
 
 调度中心多实例的要点：
 
@@ -613,6 +560,8 @@ id      job_id  executor_address        trigger_time          trigger_code  hand
 > 边界：执行器日志里的时间是 JVM 时区，容器默认 UTC 时会比控制台少 8 小时，排查前先统一 `-Duser.timezone=Asia/Shanghai`。`trigger_code=500` 表示调度中心连不上执行器，`handle_code=500` 才是业务失败，两者别混。
 
 ## 九、最佳实践案例
+
+![XXL-Job任务调度案例执行流程](./assets/06-XXL-Job任务调度/05-案例执行流程.svg)
 
 ### 9.1 案例背景
 

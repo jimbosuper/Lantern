@@ -39,10 +39,10 @@ blog/
 │  │  ├─ theme.ts           # 主题、插件、域名
 │  │  ├─ navbar.ts          # 顶部导航（首页 / 全栈笔记 / 全栈项目 / Agent工作流 / 优质资源 / 学习方法）
 │  │  ├─ sidebar.ts         # 按磁盘目录生成，支持三层
-│  │  ├─ public/            # avatar.png、favicon.svg、project-assets/（原型 / 架构图 / 部署拓扑）
+│  │  ├─ public/            # avatar.png、favicon.svg、project-assets/（原型 / 架构图 / 部署拓扑）、workflow/ai-sdlc.html
 │  │  └─ styles/            # palette.scss、index.scss
 │  ├─ index.md              # 首页
-│  ├─ notes/                # 同步产物：10 方向 254 篇
+│  ├─ notes/                # 同步产物：10 方向 240 篇
 │  ├─ workflow/             # 同步产物：00-导读 + 01–06 + 首页
 │  ├─ projects/             # 00-内容导读 + 01-Lantern全栈博客（01-设计 … 07-审查 由 sync:project 生成）
 │  ├─ methods/              # 手写：学习方法目录
@@ -59,7 +59,9 @@ blog/
 | --- | --- | --- |
 | `# 01-软件工程图典` | 页面标题带编号 | 去掉 `01-` |
 | `` `${{ github.sha }}` `` | Vue 当插值，整页内容残缺 | 包 `<span v-pre>` |
-| 路径含 `C++` | 构建后变 `04-C__`，目录页 404 | 改名 `Cpp` |
+| 路径含 `C++` | 构建后变 `04-C__`，目录页 404 | 目录与正文链接目标都改名 `Cpp` |
+| 链接/图片路径带空格 | Markdown 在空格处截断，渲染成纯文本 | 空格编码成 `%20` |
+| `学习笔记撰写逻辑.md` | 源库写作规范，不是对外篇目 | 不同步发布 |
 
 同步结束会校验跨篇链接与图片引用，应为「校验：无断链、无缺图」。
 

@@ -11,6 +11,8 @@ category: "04-前端"
 
 ## 一、请求与响应
 
+![HTTP协议与浏览器网络技术全景](./assets/01-HTTP协议与浏览器网络/01-技术全景.svg)
+
 HTTP 是请求与响应配对的协议。客户端发一份报文，服务端回一份报文，连接上可以连续跑多个来回。报文本身是纯文本（HTTP/1.1 与 HTTP/2 的头部在传输层有编码差异，语义一致），结构固定，读懂结构就抓住了排查的入口。
 
 ### 1.1 报文的结构
@@ -189,21 +191,7 @@ HTTP/1.1 的管道化（pipelining）理论上能在一条连接上连发请求�
 
 2 把报文切成二进制帧，帧上带流 ID。同一个连接上的多个流交替传输，互不阻塞，这就是多路复用。一条连接承担原来 6 条连接的工作。
 
-```mermaid
-flowchart LR
-  C["浏览器 一条 TCP 连接"] --> S["服务端"]
-  C -->|"流 1 HEADERS 加 DATA"| S
-  C -->|"流 3 HEADERS 加 DATA"| S
-  C -->|"流 5 HEADERS 加 DATA"| S
-  S -->|"流 3 先完成"| C
-  S -->|"流 1 后完成"| C
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class C blue;
-  class S amber;
-```
+![HTTP/2 的帧与流](./assets/01-HTTP协议与浏览器网络/02-HTTP-2-的帧与流.svg)
 
 头部压缩用 HPACK，维护一张静态表与一张动态表，重复的头部只发索引。订单接口每次都带 `Authorization`、`Content-Type`、`User-Agent` 这类长头部，压缩后每请求能省几百字节。
 
@@ -315,23 +303,7 @@ Size: 0 B（未走网络）
 
 协商缓存每次都要发请求，但可以用 304 省掉正文。两个校验器：`ETag` 对内容做指纹，`Last-Modified` 记录修改时间。
 
-```mermaid
-flowchart TD
-  A["浏览器有本地副本"] --> B["发请求带 If-None-Match"]
-  B --> C["服务端比对 ETag"]
-  C -->|"一致"| D["304 无正文 用本地副本"]
-  C -->|"不一致"| E["200 返回新正文与新 ETag"]
-  D --> F["更新缓存时间戳"]
-  E --> F
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A gray;
-  class B,C blue;
-  class D,E green;
-  class F amber;
-```
+![协商缓存](./assets/01-HTTP协议与浏览器网络/03-协商缓存.svg)
 
 | 校验器 | 依据 | 精度 | 强弱 |
 |---|---|---|---|
@@ -465,25 +437,7 @@ Vary: Origin
 
 自定义响应头默认对脚本不可见。`X-Request-Id` 由服务端回写时，需要在 `Access-Control-Expose-Headers` 里列出，否则 `response.headers.get('x-request-id')` 返回 `null`。这条规则只对跨域生效，同源请求不受限制，所以本地联调正常、线上一接入 CDN 就取不到值。
 
-```mermaid
-flowchart LR
-  A["fetch POST 加 JSON 正文"] --> B{"是否简单请求"}
-  B -->|"否"| C["OPTIONS 预检"]
-  C -->|"2xx 且头部放行"| D["发送真实 POST"]
-  C -->|"失败"| E["控制台报 CORS 错误 请求未发出"]
-  B -->|"是"| D
-  D --> F["检查响应头是否放行"]
-  F -->|"放行"| G["脚本读到响应"]
-  F -->|"缺失"| H["响应被拦截 控制台报错"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A gray;
-  class B,C,F blue;
-  class D,G green;
-  class E,H amber;
-```
+![预检](./assets/01-HTTP协议与浏览器网络/04-预检.svg)
 
 ### 4.3 凭证与 Cookie
 
@@ -582,6 +536,8 @@ Forbidden
 边界在它的定位。同源策略是浏览器侧的读取限制，不是服务端鉴权。绕过浏览器的脚本与工具不受它约束，接口能否被调用由令牌与权限决定。把 CORS 配置当成访问控制，会留下一个没有鉴权的入口。
 
 ## 五、案例实践
+
+![HTTP协议与浏览器网络案例执行流程](./assets/01-HTTP协议与浏览器网络/05-案例执行流程.svg)
 
 ### 5.1 案例背景
 

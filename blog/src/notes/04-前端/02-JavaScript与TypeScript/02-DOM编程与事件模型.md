@@ -11,6 +11,8 @@ category: "04-前端"
 
 ## 一、DOM 树与节点
 
+![DOM编程与事件模型技术全景](./assets/02-DOM编程与事件模型/01-技术全景.svg)
+
 浏览器把 HTML 字节流解码、分词、建树，得到一棵由节点组成的文档树。脚本对页面的每一处修改，都是对这棵树做增删改；树变化之后，样式计算、布局、绘制依次重跑。节点的类型与关系，是后面所有操作的前提。
 
 ### 1.1 节点类型
@@ -138,29 +140,7 @@ console.log(document.querySelectorAll('#orders tbody tr').length)
 
 这棵树的形状决定了操作范围：
 
-```mermaid
-flowchart TD
-  D["document"] --> H["html"]
-  H --> HEAD["head"]
-  H --> B["body"]
-  B --> T["table#orders"]
-  T --> TH["thead"]
-  T --> TB["tbody#orders-body"]
-  TB --> R1["tr data-id=1001"]
-  TB --> R2["tr data-id=1002"]
-  R1 --> C1["td 复选框"]
-  R1 --> C2["td 订单号"]
-  R1 --> C3["td 操作按钮"]
-  C3 --> BTN["button data-action=refund"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class D,T amber;
-  class TB,R1,R2 green;
-  class C1,C2,C3,BTN blue;
-  class TH,H,B,HEAD gray;
-```
+![删除、移动与克隆](./assets/02-DOM编程与事件模型/02-删除-移动与克隆.svg)
 
 边界：`cloneNode(true)` 复制属性与子节点，不复制用 `addEventListener` 挂上的监听器，也不复制输入框里当前的输入值。用 `innerHTML` 重写容器，容器内原有的节点引用全部失效，挂在旧节点上的监听器一并消失。表单控件的当前值要用 `value` 属性单独同步。
 
@@ -304,22 +284,7 @@ rows.forEach((r, i) => { r.style.height = heights[i] + 4 + 'px' })
 
 事件从 `window` 出发向下传递，到达目标元素，再向上回到 `window`。三个阶段依次是捕获、目标、冒泡。
 
-```mermaid
-flowchart LR
-  W["window"] --> DOC["document"]
-  DOC --> TB["tbody 捕获"]
-  TB --> TD["td 目标"]
-  TD --> TB2["tbody 冒泡"]
-  TB2 --> DOC2["document 冒泡"]
-  DOC2 --> W2["window 冒泡"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class W,DOC,W2,DOC2 gray;
-  class TB,TB2 blue;
-  class TD amber;
-```
+![三个阶段](./assets/02-DOM编程与事件模型/03-三个阶段.svg)
 
 ```html
 <div id="outer"><button id="inner">提交退款</button></div>
@@ -429,24 +394,7 @@ window.addEventListener('wheel', onWheel, { passive: true })
 
 点击发生在最内层的元素上，事件沿祖先链向上冒泡。祖先上的一个监听器能收到所有后代的事件，再用 `closest` 判断来源，分发到对应的处理逻辑。
 
-```mermaid
-flowchart TD
-  C["click 落在 button"] --> B["button 冒泡"]
-  B --> TR["tr 冒泡"]
-  TR --> TB["tbody 监听器 命中"]
-  TB --> A{"closest data-action"}
-  A -->|"refund"| R["打开退款弹窗"]
-  A -->|"detail"| D["跳转订单详情"]
-  A -->|"无匹配"| X["忽略"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class C,B,TR gray;
-  class TB green;
-  class A,R,D amber;
-  class X gray;
-```
+![原理](./assets/02-DOM编程与事件模型/04-原理.svg)
 
 ### 4.2 表格行的委托
 
@@ -539,6 +487,8 @@ body.dispatchEvent(new CustomEvent('orders:change', {
 边界：后代元素调用 `stopPropagation` 会截断冒泡，委托收不到事件；这类组件改用捕获阶段监听，或在组件内部主动派发自定义事件。`<a>`、`<button>` 的原生行为与委托无冲突，`preventDefault` 可以在委托里统一处理。
 
 ## 五、案例实践
+
+![DOM编程与事件模型案例执行流程](./assets/02-DOM编程与事件模型/05-案例执行流程.svg)
 
 ### 5.1 案例背景
 

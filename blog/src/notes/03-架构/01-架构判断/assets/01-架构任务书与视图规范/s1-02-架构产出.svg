@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="380" viewBox="0 0 1040 380" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">架构产出与验证</text>
+<rect x="40" y="78" width="290" height="90" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="185.0" y="117.8" font-size="16" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">架构图</text>
+<text x="185.0" y="143.39999999999998" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">上下文 组件 部署 链路</text>
+<rect x="380" y="78" width="290" height="90" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="525.0" y="117.8" font-size="16" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">模块职责</text>
+<text x="525.0" y="143.39999999999998" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">边界与依赖方向</text>
+<rect x="720" y="78" width="290" height="90" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="865.0" y="117.8" font-size="16" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">ADR</text>
+<text x="865.0" y="143.39999999999998" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">选项 理由 后果</text>
+<rect x="40" y="206" width="290" height="90" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="185.0" y="245.79999999999998" font-size="16" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">接口与数据</text>
+<text x="185.0" y="271.4" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">契约 模型 归属</text>
+<rect x="380" y="206" width="290" height="90" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="525.0" y="245.79999999999998" font-size="16" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">质量场景</text>
+<text x="525.0" y="271.4" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">指标与验证方式</text>
+<rect x="720" y="206" width="290" height="90" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="865.0" y="245.79999999999998" font-size="16" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">演进计划</text>
+<text x="865.0" y="271.4" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">兼容 迁移 风险</text>
+  </g>
+</svg>

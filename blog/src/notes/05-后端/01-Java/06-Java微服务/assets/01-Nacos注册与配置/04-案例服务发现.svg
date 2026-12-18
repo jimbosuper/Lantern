@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="430" viewBox="0 0 1120 430" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="40" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">订单与库存服务注册发现案例</text>
+<rect x="60" y="100" width="260" height="76" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="190.0" y="133.43" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">order-api 实例 A/B</text>
+<text x="190.0" y="155.53" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">注册到 namespace=prod</text>
+<line x1="320" y1="138" x2="376" y2="138" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="348.0" y="130.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">发现</text>
+<rect x="380" y="96" width="360" height="84" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="560.0" y="132.47" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">Nacos 服务列表</text>
+<text x="560.0" y="156.97" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">inventory-api 健康实例 2 个</text>
+<line x1="740" y1="138" x2="796" y2="138" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="768.0" y="130.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">负载均衡</text>
+<rect x="800" y="96" width="260" height="84" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="930.0" y="132.47" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">inventory-api</text>
+<text x="930.0" y="156.97" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">实例 1 / 实例 2</text>
+<rect x="110" y="260" width="900" height="70" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="560" y="292" font-size="12" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">配置：order-api-prod.yaml → inventory.timeout-ms=1500（@RefreshScope 动态刷新）</text>
+<text x="560" y="318" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">调用方假设实例列表可能短暂过期：超时、重试、熔断与监控必须存在</text>
+  </g>
+</svg>

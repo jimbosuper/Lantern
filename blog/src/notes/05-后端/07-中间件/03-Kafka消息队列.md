@@ -5,39 +5,17 @@ category: "05-后端"
 
 # Kafka消息队列
 
-> 这篇从 Kafka 的日志模型与 4.x 版本边界讲起，经过 KRaft 单机安装与最小收发、主题分区与日志存储、生产者调优、消费者与消费组、复制与投递语义，最后落到 Spring Kafka 集成、运维排障和一个订单事件管道案例。
+> 这篇从 Kafka 的日志模型与 4.x 版本边界讲起，经过 KRaft 单机安装与最小收发、主题分区与日志存储、生产者调优、消费者与消费组、复制与投递语义、Spring Kafka 集成和安全认证，最后落到运维排障和一个订单事件管道案例。
 >
-> 学完能独立部署 Kafka 4.x KRaft 集群，按吞吐和顺序要求规划主题与分区，写出不丢不乱的生产者和可重放、可幂等的消费者，并在积压、消费组失衡和消息丢失时定位到具体环节。
+> 学完能独立部署 Kafka 4.x KRaft 集群，按吞吐和顺序要求规划主题与分区，写出不丢不乱的生产者和可重放、可幂等的消费者，配置 SASL/TLS/ACL，并在积压、消费组失衡和消息丢失时定位到具体环节。
 
 ## 一、Kafka 的日志模型与版本边界
 
+![Kafka消息队列技术全景](./assets/03-Kafka消息队列/01-技术全景.svg)
+
 Kafka 不是"队列"，是分布式提交日志（distributed commit log）：生产者把消息追加到分区（partition）的末尾，消费者各自维护读取位置（offset），消息不因被消费而删除，而是按保留策略过期。这个模型决定了它的强项是**高吞吐、可重放、多消费者独立读**，弱项是服务端不做复杂路由。
 
-```mermaid
-graph LR
-  P1[订单服务] --> TP[主题 orders]
-  P2[支付服务] --> TP
-  TP --> PA[分区0]
-  TP --> PB[分区1]
-  TP --> PC[分区2]
-  PA --> B0[Broker0 leader]
-  PB --> B1[Broker1 leader]
-  PC --> B2[Broker2 leader]
-  B0 --> F0[副本 Broker1]
-  B1 --> F1[副本 Broker2]
-  PA --> G1[消费组A 实例1]
-  PA --> G2[消费组A 实例2]
-  PB --> G3[消费组A 实例3]
-  PA --> G4[消费组B 数仓]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class P1,P2,TP blue;
-  class PA,PB,PC green;
-  class B0,B1,B2,F0,F1 amber;
-  class G1,G2,G3,G4 gray;
-```
+![一、Kafka 的日志模型与版本边界](./assets/03-Kafka消息队列/02-一-Kafka-的日志模型与版本边界.svg)
 
 | 维度 | Kafka | RabbitMQ |
 |---|---|---|
@@ -225,18 +203,7 @@ $KAFKA_HOME/bin/kafka-topics.sh --bootstrap-server localhost:9092 \
 
 分区选择规则：有 key 时按 key 哈希到固定分区（同 key 同分区），无 key 时用粘性批（sticky batch）尽量整批复用同一分区。要保证“同一订单的事件有序”，把订单号做 key 是最直接的手段；单分区主题也能保证全局顺序，但会牺牲并行度。
 
-```mermaid
-sequenceDiagram
-  participant P as Producer
-  participant L as 分区 Leader
-  participant F as Follower
-  P->>P: 按 key 哈希选分区
-  P->>L: produce(batch, acks=all, pid, seq)
-  L->>F: 复制到 ISR
-  F-->>L: fetch 确认
-  L-->>P: ack(offset, logEndOffset)
-  Note over P,F: enable.idempotence 时 pid+seq 去重，重试不重不乱
-```
+![四、生产者：分区、批量与确认](./assets/03-Kafka消息队列/03-四-生产者-分区-批量与确认.svg)
 
 Java 客户端最小配置：
 
@@ -279,19 +246,7 @@ partition=1 offset=523
 
 消费者组（consumer group）是横向扩展的单位：**一个分区在同一时刻只分配给组内一个消费者**，消费者数量超过分区数时多余的空转。不同组之间互不影响，各自维护 offset，这是"发布订阅 + 竞争消费"能同时成立的原因。
 
-```mermaid
-graph TD
-  A[分区0] --> C1[消费者1]
-  B[分区1] --> C2[消费者2]
-  C[分区2] --> C3[消费者3]
-  D[分区3] --> C4[消费者4]
-  E[分区4] --> C2
-  F[分区5] --> C3
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  class A,B,C,D,E,F blue;
-  class C1,C2,C3,C4 green;
-```
+![五、消费者与消费组](./assets/03-Kafka消息队列/04-五-消费者与消费组.svg)
 
 消费是一个主动 poll 循环：拉批、处理、提交 offset。两个超时决定组的生死：`session.timeout.ms`（心跳超时，判死消费者）和 `max.poll.interval.ms`（两次 poll 间隔超时，判处理卡死）。
 
@@ -506,7 +461,110 @@ public class OrderCreatedListener {
 
 > 边界：`ack-mode: manual_immediate` 下忘记 `acknowledge()` 会让消息在下次重启后重读，且位点不前进；异常抛出后由 `DefaultErrorHandler` 决定重试或进 DLT，不要在监听器里自己 catch 后吞掉。`concurrency` 超过分区数没有收益；JSON 反序列化要限制 `trusted.packages`，避免任意类反序列化漏洞。
 
-## 八、运维、监控与故障排查
+## 八、认证、授权与传输加密
+
+默认 `PLAINTEXT` 只适合本地开发。生产集群通常同时开启传输加密（TLS）和身份认证（SASL），再用 ACL 控制“谁能读写哪个 topic、用哪个消费组”。三者是独立能力：TLS 防窃听，SASL 证明身份，ACL 决定权限。
+
+![八、认证、授权与传输加密](./assets/03-Kafka消息队列/05-八-认证-授权与传输加密.svg)
+
+### 8.1 Listener 与安全协议
+
+Kafka 一个进程可以监听多个 listener，用 `listener.security.protocol.map` 为每个 listener 指定协议：
+
+```properties
+# server.properties（KRaft 模式片段）
+listeners=SASL_SSL://0.0.0.0:9093,CONTROLLER://0.0.0.0:9094
+advertised.listeners=SASL_SSL://kafka1.example.com:9093
+listener.security.protocol.map=CONTROLLER:PLAINTEXT,SASL_SSL:SASL_SSL
+inter.broker.listener.name=SASL_SSL
+sasl.enabled.mechanisms=SCRAM-SHA-256
+```
+
+- `advertised.listeners` 必须是客户端能解析和连通的地址，容器/云主机不要写容器内网 IP；
+- 集群内部通信也建议加密，至少 controller/broker 端口只对集群安全组开放；
+- 迁移到 TLS 时先增加新 listener，客户端切换后再下线明文 listener，避免一次性全断。
+
+### 8.2 SASL/SCRAM 用户与客户端
+
+KRaft 模式下用 `--add-scram` 在格式化存储或更新配置时创建 SCRAM 用户：
+
+```bash
+kafka-storage.sh format -t <cluster-id> -c server.properties \
+  --add-scram 'SCRAM-SHA-256=[name=admin,password=change-me]' \
+  --add-scram 'SCRAM-SHA-256=[name=inventory,password=change-me-too]'
+```
+
+客户端 `client.properties`：
+
+```properties
+security.protocol=SASL_SSL
+sasl.mechanism=SCRAM-SHA-256
+sasl.jaas.config=org.apache.kafka.common.security.scram.ScramLoginModule required \
+  username="inventory" password="${KAFKA_PASSWORD}";
+ssl.truststore.location=/etc/kafka/client.truststore.jks
+ssl.truststore.password=${KAFKA_TRUSTSTORE_PASSWORD}
+ssl.endpoint.identification.algorithm=https
+```
+
+密码和 truststore 口令放 Secret 管理/环境变量，不提交进仓库；生产 TLS 证书使用独立 CA，开启主机名校验，不要用 `ssl.endpoint.identification.algorithm=` 空值跳过校验。Spring Kafka 配置对应属性：
+
+```yaml
+spring:
+  kafka:
+    bootstrap-servers: kafka1.example.com:9093,kafka2.example.com:9093
+    properties:
+      security.protocol: SASL_SSL
+      sasl.mechanism: SCRAM-SHA-256
+      sasl.jaas.config: org.apache.kafka.common.security.scram.ScramLoginModule required username="inventory" password="${KAFKA_PASSWORD}";
+      ssl.truststore.location: /etc/kafka/client.truststore.jks
+      ssl.truststore.password: ${KAFKA_TRUSTSTORE_PASSWORD}
+      ssl.endpoint.identification.algorithm: https
+```
+
+### 8.3 ACL 授权与最小权限
+
+```properties
+# server.properties：开启标准授权器，默认拒绝
+authorizer.class.name=org.apache.kafka.metadata.authorizer.StandardAuthorizer
+allow.everyone.if.no.acl.found=false
+super.users=User:admin
+```
+
+用管理客户端（带 `client.properties`）授权：
+
+```bash
+# 生产者：只写 orders
+kafka-acls.sh --bootstrap-server kafka1.example.com:9093 \
+  --command-config admin.properties \
+  --add --allow-principal User:order-service \
+  --producer --topic orders
+
+# 消费者：读 orders，并提交消费组 inventory-service 的位移
+kafka-acls.sh --bootstrap-server kafka1.example.com:9093 \
+  --command-config admin.properties \
+  --add --allow-principal User:inventory-service \
+  --consumer --topic orders --group inventory-service
+
+# 查看已有 ACL
+kafka-acls.sh --bootstrap-server kafka1.example.com:9093 \
+  --command-config admin.properties --list
+```
+
+权限最小化：每个服务单独 SCRAM 用户；生产账号只写自己的 topic，消费账号只读需要的 topic 和 group；禁止给业务账号 `Admin`/`Cluster` 权限；测试环境与生产账号隔离。
+
+### 8.4 安全排障
+
+| 现象 | 常见原因 | 第一条检查 |
+|---|---|---|
+| `SaslAuthenticationException` | 用户名/密码错、机制不匹配 | 客户端 `sasl.mechanism` 与 broker `sasl.enabled.mechanisms` |
+| `SSLHandshakeException` | 证书链/主机名/过期 | `openssl s_client -connect host:9093 -showcerts` |
+| `TopicAuthorizationException` | 缺少 Topic 读写 ACL | `kafka-acls.sh --list` 与 principal 名称 |
+| `GroupAuthorizationException` | 缺少 Read Group ACL | 是否加了 `--group` 授权 |
+| 能连本机不能连容器 | `advertised.listeners` 写错 | 客户端拿到的 metadata 地址 |
+
+> 边界：ACL 只控制 Kafka 资源访问，不替代业务数据权限；审计日志记录谁在什么时候改了 ACL 和 topic 配置。开启安全后先在测试环境验证生产者、消费者、运维工具、监控和 Connect 等所有客户端，再滚动重启 broker；`super.users` 只保留极少数运维账号。
+
+## 九、运维、监控与故障排查
 
 Kafka 排障的第一手证据是 topic describe 和 consumer group describe：分区有没有 Leader、ISR 是否收缩、lag 是否增长，比看应用日志更快定位。
 
@@ -562,15 +620,17 @@ $KAFKA_HOME/bin/kafka-configs.sh --bootstrap-server localhost:9092 \
 
 > 边界：KRaft 仲裁多数派失联时集群不可写，宁可停止写入也不要调低 `min.insync.replicas` 换可用性；单 controller 的学习环境宕机即全停。删主题是异步的（`delete.topic.enable` 默认 true），删除中的分区仍占磁盘；`kafka-dump-log` 读的是磁盘真实内容，是"消息到底在不在"的最终证据。
 
-## 九、最佳实践案例
+## 十、最佳实践案例
 
-### 9.1 案例背景
+![Kafka消息队列案例执行流程](./assets/03-Kafka消息队列/06-案例执行流程.svg)
+
+### 10.1 案例背景
 
 一个零售平台要把订单事件同时供给库存服务（扣减、要求强顺序）和数据团队（数仓入湖、要求可重放）。现状是订单服务在事务里同步调库存和数仓接口：库存接口抖动让下单失败率升到 1.8%，数仓批量任务每天凌晨扫全表，数据延迟 4 小时以上。
 
 目标是：订单落库后发一条事件，库存服务秒级消费并保证同一订单有序，数仓重放最近 7 天数据补数；消息不丢、消费幂等、失败有死信可查。约束是 Kafka 4.1（KRaft 三节点）、Spring Boot 3.5、MySQL 8.4，不引入 Flink 和额外 CDC 工具。
 
-### 9.2 案例实操
+### 10.2 案例实操
 
 集群与主题（三节点 KRaft，`orders` 6 分区 RF=3）：
 
@@ -812,7 +872,7 @@ $KAFKA_HOME/bin/kafka-console-consumer.sh --bootstrap-server kafka1:9092 \
 50172
 ```
 
-### 9.3 案例结果
+### 10.3 案例结果
 
 库存消费 P95 延迟从同步调用的 1.2s 降到 380ms（示例），下单接口失败率从 1.8% 回落到 0.03%；停止库存服务 1 分钟的演练中 lag 升至 150 后在重启 40 秒内清零，无消息丢失；同一订单的事件因 key 路由到固定分区，扣减顺序与产生顺序一致；数仓重放用新消费组 3 分钟拉完 7 天约 5 万条事件，数据延迟从 4 小时降到分钟级。
 

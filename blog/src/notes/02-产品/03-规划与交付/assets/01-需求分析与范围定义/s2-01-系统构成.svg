@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="390" viewBox="0 0 1040 390" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">业务系统构成</text>
+<rect x="40" y="78" width="290" height="92" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="185.0" y="118.56" font-size="16" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">角色</text>
+<text x="185.0" y="144.76" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">发起人 审批人 执行人 管理员</text>
+<rect x="380" y="78" width="290" height="92" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="525.0" y="118.56" font-size="16" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">流程</text>
+<text x="525.0" y="144.76" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">触发 步骤 分支 时限</text>
+<rect x="720" y="78" width="290" height="92" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="865.0" y="118.56" font-size="16" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">规则</text>
+<text x="865.0" y="144.76" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">校验 计算 路由 约束</text>
+<rect x="40" y="208" width="290" height="92" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="185.0" y="248.56" font-size="16" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">数据对象</text>
+<text x="185.0" y="274.76" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">单据 明细 主数据 记录</text>
+<rect x="380" y="208" width="290" height="92" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="525.0" y="248.56" font-size="16" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">权限</text>
+<text x="525.0" y="274.76" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">功能 数据 字段 操作</text>
+<rect x="720" y="208" width="290" height="92" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="865.0" y="248.56" font-size="16" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">状态</text>
+<text x="865.0" y="274.76" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">草稿 审批中 完成 作废</text>
+  </g>
+</svg>

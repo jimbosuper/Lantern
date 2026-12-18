@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="430" viewBox="0 0 1180 430" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="40" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">Spring Boot 技术全景</text>
+<rect x="40" y="100" width="200" height="80" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="140.0" y="134.95000000000002" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">Starter 起步依赖</text>
+<text x="140.0" y="157.9" font-size="10" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">统一依赖与版本</text>
+<rect x="265" y="100" width="200" height="80" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="365.0" y="134.95000000000002" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">自动配置</text>
+<text x="365.0" y="157.9" font-size="10" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">条件装配 Bean</text>
+<rect x="490" y="100" width="200" height="80" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="590.0" y="134.95000000000002" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">配置体系</text>
+<text x="590.0" y="157.9" font-size="10" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">yml / Profile / 环境变量</text>
+<rect x="715" y="100" width="200" height="80" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="815.0" y="134.95000000000002" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">Web 与异常</text>
+<text x="815.0" y="157.9" font-size="10" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">MVC 校验 统一响应</text>
+<rect x="940" y="100" width="200" height="80" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="1040.0" y="134.95000000000002" font-size="13" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">Actuator 监控</text>
+<text x="1040.0" y="157.9" font-size="10" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">健康 指标 日志</text>
+<text x="590" y="250" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">约定优于配置，但必须理解条件装配与配置优先级，才能排查问题</text>
+  </g>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">任务路径构成：触发、理解、输入、提交、结果与恢复</text>
+<rect x="40" y="150" width="170" height="66" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="125.0" y="179.98000000000002" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">触发入口</text>
+<text x="125.0" y="198.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">从哪里开始</text>
+<line x1="210" y1="183" x2="238" y2="183" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240" y="150" width="170" height="66" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="325.0" y="179.98000000000002" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">理解状态</text>
+<text x="325.0" y="198.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">现在什么情况</text>
+<line x1="410" y1="183" x2="438" y2="183" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="440" y="150" width="170" height="66" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="525.0" y="179.98000000000002" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">输入选择</text>
+<text x="525.0" y="198.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">要做什么</text>
+<line x1="610" y1="183" x2="638" y2="183" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="640" y="150" width="170" height="66" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="725.0" y="179.98000000000002" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">提交处理</text>
+<text x="725.0" y="198.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">收到没有</text>
+<line x1="810" y1="183" x2="838" y2="183" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="840" y="150" width="170" height="66" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="925.0" y="179.98000000000002" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">结果确认</text>
+<text x="925.0" y="198.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">成功了吗 下一步</text>
+<rect x="240" y="300" width="240" height="56" rx="10" fill="#fef2f2" fill-opacity="1" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="360.0" y="326.17999999999995" font-size="14" font-weight="600" fill="#991b1b" text-anchor="middle" opacity="1">失败恢复</text>
+<text x="360.0" y="342.28" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">保留输入 说明原因 可重试</text>
+<line x1="585" y1="216" x2="480" y2="298" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="532.5" y="249.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">失败</text>
+<text x="520" y="352" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">结果不明确时提供查询入口，不直接判失败</text>
+  </g>
+</svg>

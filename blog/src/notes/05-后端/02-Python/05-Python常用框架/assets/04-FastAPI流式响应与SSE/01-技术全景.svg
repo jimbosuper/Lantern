@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="330" viewBox="0 0 1160 330" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="42" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">FastAPI流式响应与SSE</text>
+<rect x="42.0" y="82" width="197.6" height="132" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="140.8" y="114.2" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle" opacity="1">接入真实大模型</text>
+<text x="140.8" y="155.25" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">OpenAI 兼容流式接口 / 为什么每条消</text>
+<text x="140.8" y="169.75" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">息包一层 JSON</text>
+<text x="140.8" y="202" font-size="10" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="0.65">01</text>
+<line x1="239.6" y1="148.0" x2="261.6" y2="148.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="261.6" y="82" width="197.6" height="132" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="360.40000000000003" y="114.2" font-size="12" font-weight="700" fill="#166534" text-anchor="middle" opacity="1">流式返回与 SSE 的适用边界</text>
+<text x="360.40000000000003" y="155.25" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">一次性返回与流式返回 / SSE、轮询与</text>
+<text x="360.40000000000003" y="169.75" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">WebSocket</text>
+<text x="360.40000000000003" y="202" font-size="10" font-weight="600" fill="#166534" text-anchor="middle" opacity="0.65">02</text>
+<line x1="459.20000000000005" y1="148.0" x2="481.20000000000005" y2="148.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="481.2" y="82" width="197.6" height="132" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="580.0" y="114.2" font-size="12" font-weight="700" fill="#166534" text-anchor="middle" opacity="1">浏览器接收与断连处理</text>
+<text x="580.0" y="162.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">EventSource / fetch 读流</text>
+<text x="580.0" y="202" font-size="10" font-weight="600" fill="#166534" text-anchor="middle" opacity="0.65">03</text>
+<line x1="678.8" y1="148.0" x2="700.8" y2="148.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="700.8" y="82" width="197.6" height="132" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="799.5999999999999" y="114.2" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle" opacity="1">项目结构与测试</text>
+<text x="799.5999999999999" y="162.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">目录结构 / TestClient 测试</text>
+<text x="799.5999999999999" y="202" font-size="10" font-weight="600" fill="#92400e" text-anchor="middle" opacity="0.65">04</text>
+<line x1="898.4" y1="148.0" x2="920.4" y2="148.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="920.4" y="82" width="197.6" height="132" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="1019.1999999999999" y="114.2" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle" opacity="1">最佳实践案例</text>
+<text x="1019.1999999999999" y="148.0" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">一个内部聊天工具需要把 LLM 输出逐</text>
+<text x="1019.1999999999999" y="162.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">字推给浏览器：首字响应要快；网络断</text>
+<text x="1019.1999999999999" y="177.0" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">开时服务端停</text>
+<text x="1019.1999999999999" y="202" font-size="10" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="0.65">05</text>
+<rect x="42" y="246" width="1076" height="56" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="62" y="268" font-size="11" font-weight="700" fill="#2563eb" text-anchor="start" opacity="1">核心判断</text>
+<text x="130" y="284.2" font-size="12" font-weight="500" fill="#334155" text-anchor="start" opacity="1">大模型输出通常持续数秒，流式返回把首字延迟从十几秒降到几百毫秒，是聊天类接口的默认交互方式。</text>
+  </g>
+</svg>

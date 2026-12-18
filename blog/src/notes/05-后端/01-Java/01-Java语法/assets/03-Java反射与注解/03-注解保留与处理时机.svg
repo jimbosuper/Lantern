@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="500" viewBox="0 0 1140 500" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="40" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">注解保留策略与处理时机</text>
+<rect x="60" y="96" width="240" height="110" rx="12" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="180" y="130" font-size="16" font-weight="700" fill="#475569" text-anchor="middle" opacity="1">SOURCE</text>
+<text x="180" y="158" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">仅源码阶段</text>
+<text x="180" y="184" font-size="11" font-weight="400" fill="#64748b" text-anchor="middle" opacity="1">注解处理器可使用</text>
+<line x1="306" y1="151" x2="356" y2="151" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="330" y="140" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">编译</text>
+<rect x="362" y="96" width="260" height="110" rx="12" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="492" y="130" font-size="16" font-weight="700" fill="#1e3a8a" text-anchor="middle" opacity="1">CLASS</text>
+<text x="492" y="158" font-size="12" font-weight="400" fill="#1e3a8a" text-anchor="middle" opacity="1">保留在 .class 文件</text>
+<text x="492" y="184" font-size="11" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">运行时反射默认不可见</text>
+<line x1="628" y1="151" x2="678" y2="151" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="652" y="140" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">加载</text>
+<rect x="684" y="96" width="380" height="110" rx="12" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="874" y="130" font-size="16" font-weight="700" fill="#166534" text-anchor="middle" opacity="1">RUNTIME</text>
+<text x="874" y="158" font-size="12" font-weight="400" fill="#166534" text-anchor="middle" opacity="1">保留到运行时</text>
+<text x="874" y="184" font-size="11" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">反射 getAnnotation() 可读取</text>
+<rect x="70" y="264" width="270" height="64" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="205.0" y="292.87" font-size="13" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">@Override / @SuppressWarnings</text>
+<text x="205.0" y="311.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">SOURCE 给编译器检查</text>
+<rect x="390" y="264" width="270" height="64" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="525.0" y="292.87" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">框架自定义注解</text>
+<text x="525.0" y="311.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">通常选择 RUNTIME</text>
+<rect x="710" y="264" width="350" height="64" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="885.0" y="292.87" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">Spring / JUnit / 校验注解</text>
+<text x="885.0" y="311.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">运行时由框架反射读取</text>
+<line x1="200" y1="262" x2="180" y2="210" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="525" y1="262" x2="525" y2="210" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+<line x1="880" y1="262" x2="874" y2="210" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+<text x="570" y="390" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">自定义注解如果运行时读不到，先检查 @Retention 是否为 RUNTIME；只被编译器或工具使用的注解不要设为此值</text>
+  </g>
+</svg>

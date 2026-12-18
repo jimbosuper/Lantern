@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="360" viewBox="0 0 1040 360" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">证据分级与关键假设管理</text>
+<rect x="70" y="72" width="900" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="94" y="107" font-size="14" font-weight="600" fill="#166534" text-anchor="start" opacity="1">强证据</text>
+<text x="220" y="107" font-size="12" font-weight="400" fill="#166534" text-anchor="start" opacity="1">合同 付费记录 财报 试点</text>
+<text x="920" y="107" font-size="12" font-weight="600" fill="#166534" text-anchor="end" opacity="1">支撑投入决策</text>
+<rect x="70" y="146" width="900" height="58" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="94" y="181" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="start" opacity="1">中证据</text>
+<text x="220" y="181" font-size="12" font-weight="400" fill="#1e3a8a" text-anchor="start" opacity="1">多方访谈一致 报告与渠道交叉</text>
+<text x="920" y="181" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="end" opacity="1">支撑方案假设</text>
+<rect x="70" y="220" width="900" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="94" y="255" font-size="14" font-weight="600" fill="#92400e" text-anchor="start" opacity="1">弱证据</text>
+<text x="220" y="255" font-size="12" font-weight="400" fill="#92400e" text-anchor="start" opacity="1">单篇报告 媒体 个人经验</text>
+<text x="920" y="255" font-size="12" font-weight="600" fill="#92400e" text-anchor="end" opacity="1">只作待验证假设</text>
+<text x="520.0" y="340" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">每个关键假设写清验证方式 负责人 截止时间</text>
+  </g>
+</svg>

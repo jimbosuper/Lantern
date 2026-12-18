@@ -11,6 +11,8 @@ category: "04-前端"
 
 ## 一、Vite 的定位
 
+![Vite构建与打包技术全景](./assets/02-Vite构建与打包/01-技术全景.svg)
+
 Vite 把开发与生产拆成两条链路。开发期不打包：浏览器原生请求模块，Vite 在中间按需转换并返回。生产期交给打包器：Rollup 负责模块图、摇树与 chunk 切分，`rolldown-vite` 提供 Rust 实现的可选替换。
 
 ### 1.1 开发期：按需编译
@@ -64,25 +66,7 @@ VITE v7.1.3  ready in 412 ms
 ➜  press h + enter to show help
 ```
 
-```mermaid
-flowchart LR
-  H["index.html"] --> M["浏览器请求入口模块"]
-  M --> T["Vite 按需转换"]
-  T --> B["浏览器执行 ESM"]
-  B --> W["文件变更 WebSocket 通知"]
-  W --> T
-  H2["index.html 构建入口"] --> R["Rollup 模块图"]
-  R --> S["摇树与 chunk 切分"]
-  S --> O["dist 静态资源"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class H,H2 amber;
-  class M,T,B green;
-  class R,S,O blue;
-  class W gray;
-```
+![生产期：打包器](./assets/02-Vite构建与打包/02-生产期-打包器.svg)
 
 两条链路共用同一份源码与同一套插件配置，但模块解析、CSS 处理、静态资源规则在两端要保持一致，否则会出现开发正常、构建报错的情况。
 
@@ -170,21 +154,7 @@ if (import.meta.hot) {
 | `hot.data` | 在同一次热更新链路中传递数据 |
 | `hot.on(event, cb)` | 监听自定义事件 |
 
-```mermaid
-flowchart TD
-  F["文件变更"] --> M["模块图定位变更模块"]
-  M -->|"自身 accept"| U["替换模块 保留页面状态"]
-  M -->|"无 accept"| P["向父模块冒泡"]
-  P -->|"父模块 accept"| U
-  P -->|"到达入口仍无边界"| R["整页刷新"]
-  U --> C["执行 dispose 清理旧副作用"]
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class F amber;
-  class M,P,C gray;
-  class U,R green;
-```
+![HMR](./assets/02-Vite构建与打包/03-HMR.svg)
 
 Vue 与 React 插件在组件层自动注册边界，组件更新不丢状态。手写模块没有边界时，更新会一路冒泡到入口，退化为整页刷新。
 
@@ -388,22 +358,7 @@ assets/vue-C3x9kQ2a.js         Cache-Control: public, max-age=31536000, immutabl
 
 内容哈希存在连锁反应：入口 chunk 引用了 vendor 的文件名，vendor 变化会导致入口 chunk 内容变化，入口哈希跟着变。把稳定的库拆出去，可以把这个连锁限制在较小的范围。
 
-```mermaid
-flowchart TD
-  E["index.html"] --> A["入口 chunk index-hash.js"]
-  A --> V["vendor chunk vue-hash.js"]
-  A --> R["路由 chunk OrderList-hash.js"]
-  A --> C["样式 index-hash.css"]
-  V --> L["第三方库代码"]
-  R --> P["页面组件代码"]
-  C --> S["CSS 与字体引用"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  class E amber;
-  class A blue;
-  class V,R,C,L,P,S green;
-```
+![哈希与缓存](./assets/02-Vite构建与打包/04-哈希与缓存.svg)
 
 HTML 不缓存，所以每次部署都能拿到新的入口文件名；入口文件名变了，旧的 chunk 自然不再被引用，CDN 上可以长期保留。回滚时把 HTML 换回旧版本即可，旧 chunk 仍在缓存里。
 
@@ -548,6 +503,8 @@ dist/assets/index-B7nQ1vTd.js   86.35 kB │ gzip: 31.02 kB
 `--profile` 启动 Node.js 内置的性能分析，构建结束后生成 CPU profile，用 Chrome DevTools 打开可定位耗时热点；常规构建日志里的 `built in` 给出总耗时。构建时间超过一分钟时，先看插件列表里是否有全量扫描文件系统的钩子。
 
 ## 五、案例实践
+
+![Vite构建与打包案例执行流程](./assets/02-Vite构建与打包/05-案例执行流程.svg)
 
 ### 5.1 案例背景
 

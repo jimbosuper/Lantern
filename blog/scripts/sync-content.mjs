@@ -106,6 +106,37 @@ function protectMustache(text) {
 
 /* ---------------- frontmatter ---------------- */
 
+/**
+ * 源库正文里有两类链接/图片路径会让 Markdown 解析不到：
+ *   1. 路径里带空格（`./assets/01-Golang Web框架与路由/xxx.svg`），CommonMark 会在空格处截断，
+ *      页面直接把 `![...](...)` 原样显示；空格要编码成 %20。
+ *   2. 路径里写 `C++`，但 copyTree 已把目录改成 `Cpp`，目标不存在；目标里的 C++ 跟着改名。
+ * 只改围栏外的本地目标，围栏内的示例不动。
+ */
+function fixLocalLinks(text) {
+  const lines = text.split("\n");
+  let inFence = false;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (/^\s*(`{3,})/.test(line)) {
+      inFence = !inFence;
+      continue;
+    }
+    if (inFence || !/\]\(/.test(line)) continue;
+
+    lines[i] = line.replace(
+      /(!?\[[^\]]*\]\()([^)\n]+)(\))/g,
+      (m, pre, target, post) => {
+        if (/^(?:[a-z]+:|#|<)/i.test(target)) return m;
+        const fixed = renameName(target.trim()).replace(/ /g, "%20");
+        return `${pre}${fixed}${post}`;
+      },
+    );
+  }
+  return lines.join("\n");
+}
+
 function withFrontmatter(text, extra) {
   const lines = Object.entries(extra).map(
     ([key, value]) => `${key}: ${JSON.stringify(value)}`,
@@ -175,9 +206,10 @@ function protectPlaceholder(text) {
 
 function syncNotes() {
   fs.rmSync(DEST_NOTES, { recursive: true, force: true });
-  // 源库 README 单独处理（写成 README.md 保持与源库一致），这里跳过原文件
+  // 源库 README 单独处理（写成 README.md 保持与源库一致），这里跳过原文件；
+  // 学习笔记撰写逻辑.md 是源库写作规范（README「维护说明」里引用），不是对外篇目，不发布。
   copyTree(NOTES_SRC, DEST_NOTES, {
-    skipFiles: new Set([...SKIP_FILES, "README.md"]),
+    skipFiles: new Set([...SKIP_FILES, "README.md", "学习笔记撰写逻辑.md"]),
   });
 
   // README.md 用 permalink 落到 00-内容导读.html：
@@ -220,6 +252,7 @@ function syncNotes() {
       const before = text;
       text = stripHeadingNumber(text);
       text = protectMustache(text);
+      text = fixLocalLinks(text);
       text = withFrontmatter(text, {
         title: h1Of(text) || entry.name.replace(/\.md$/, ""),
         category: section || top,
@@ -483,15 +516,16 @@ function check() {
           span.replace(/[^\s]+\.[a-z]+/gi, ""),
         );
 
+        const exists = (p) => fs.existsSync(path.resolve(path.dirname(file), p));
         for (const m of text.matchAll(/\]\(([^)\s]+\.md)(#[^)]*)?\)/g)) {
           if (/^https?:/.test(m[1])) continue;
-          if (!fs.existsSync(path.resolve(path.dirname(file), m[1]))) {
+          if (!exists(decodeURIComponent(m[1]))) {
             problems.push(`断链 ${rel} -> ${m[1]}`);
           }
         }
         for (const m of text.matchAll(/!\[[^\]]*\]\(([^)\s]+)/g)) {
           if (/^https?:|^data:/.test(m[1])) continue;
-          if (!fs.existsSync(path.resolve(path.dirname(file), m[1]))) {
+          if (!exists(decodeURIComponent(m[1]))) {
             problems.push(`缺图 ${rel} -> ${m[1]}`);
           }
         }

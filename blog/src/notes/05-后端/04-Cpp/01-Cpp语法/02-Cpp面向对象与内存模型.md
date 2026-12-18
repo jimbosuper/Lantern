@@ -11,27 +11,13 @@ category: "05-后端"
 
 ## 一、对象模型与类的边界
 
+![C++面向对象与内存模型技术全景](./assets/02-Cpp面向对象与内存模型/01-技术全景.svg)
+
 C++ 的类既是数据布局，也是行为契约。对象在内存里就是字段按声明顺序排列的一段字节，成员函数不占对象空间，虚函数通过虚表指针间接调用。
 
 `class` 与 `struct` 的唯一语法差别是默认访问权限：`class` 默认 `private`，`struct` 默认 `public`。工程上通常用 `struct` 表示“公开的数据聚合”，用 `class` 表示“有不变式、需要封装的对象”。
 
-```mermaid
-graph TD
-  O[对象 circle] --> F[字段 radius]
-  O --> V[vptr 指向虚表]
-  V --> T[Circle 虚表]
-  T --> D[析构函数]
-  T --> A[area]
-  T --> N[name]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class O blue;
-  class F,V amber;
-  class T gray;
-  class D,A,N green;
-```
+![一、对象模型与类的边界](./assets/02-Cpp面向对象与内存模型/02-一-对象模型与类的边界.svg)
 
 类的四个边界：
 
@@ -564,23 +550,7 @@ total 24.5664
 
 每个含虚函数的类有一张虚表（vtable），每个对象有一个虚表指针（vptr），通常放在对象起始位置。调用 `shape->area()` 时，编译器生成“取 vptr → 查虚表对应槽位 → 间接调用”。
 
-```mermaid
-graph LR
-  O[Circle 对象] --> V[vptr 8 字节]
-  O --> R[radius 8 字节]
-  V --> T[Circle 虚表]
-  T --> D[析构函数]
-  T --> A[area]
-  T --> N[name]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class O blue;
-  class V,R amber;
-  class T gray;
-  class D,A,N green;
-```
+![虚表与对象布局](./assets/02-Cpp面向对象与内存模型/03-虚表与对象布局.svg)
 
 ```cpp
 #include <iostream>
@@ -930,6 +900,8 @@ lldb ./app
 > 边界：sanitizer 会改变内存布局和时序，某些竞态在 sanitizer 下不复现。并发问题用 ThreadSanitizer（`-fsanitize=thread`），但 TSan 与 ASan 不能同时开；按问题类型分开跑。
 
 ## 九、最佳实践案例
+
+![C++面向对象与内存模型案例执行流程](./assets/02-Cpp面向对象与内存模型/04-案例执行流程.svg)
 
 ### 9.1 案例背景
 

@@ -11,27 +11,13 @@ category: "05-后端"
 
 ## 一、CMake 的模型：以 target 为中心
 
+![CMake构建系统技术全景](./assets/01-CMake构建系统/01-技术全景.svg)
+
 CMake 不是「更高级的 Makefile」，它是一套元构建系统：先根据 `CMakeLists.txt` 生成平台相关的构建文件（Ninja、Makefile、Visual Studio 工程），再由构建工具执行编译链接。
 
 ### 1.1 配置阶段与构建阶段
 
-```mermaid
-graph LR
-  A[CMakeLists.txt] -->|cmake -S . -B build| B[配置阶段]
-  B -->|生成| C[build.ninja / Makefile]
-  C -->|cmake --build build| D[编译 + 链接]
-  D --> E[可执行文件 / 库]
-  B -->|探测| F[编译器 / 依赖 / 平台]
-  F --> B
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,B blue;
-  class C amber;
-  class D,E green;
-  class F gray;
-```
+![配置阶段与构建阶段](./assets/01-CMake构建系统/02-配置阶段与构建阶段.svg)
 
 两个阶段分开带来三个直接结果：
 
@@ -692,6 +678,8 @@ objdump -T ./app | grep GLIBCXX   # 看需要的符号版本
 > 边界：`-static-libstdc++` 只解决标准库，libc 仍然动态链接。完全静态的 glibc 程序在 NSS、dlopen 场景下会出问题，发布前必须在目标系统实测。
 
 ## 十、最佳实践案例
+
+![CMake构建系统案例执行流程](./assets/01-CMake构建系统/03-案例执行流程.svg)
 
 ### 10.1 案例背景
 

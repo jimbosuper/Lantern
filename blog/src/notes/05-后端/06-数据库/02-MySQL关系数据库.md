@@ -11,53 +11,17 @@ category: "05-后端"
 
 ## 一、MySQL 8.4 的体系结构
 
+![MySQL关系数据库技术全景](./assets/02-MySQL关系数据库/01-技术全景.svg)
+
 MySQL 分成 server 层和存储引擎层：连接、解析、优化、内置函数在 server 层；数据的存取、索引、事务和锁在引擎层，InnoDB 是 8.x 唯一的默认事务引擎。分层的意义在于排障：连接数、慢 SQL、执行计划的问题在 server 层查，锁等待、崩溃恢复、页损坏的问题在引擎层查。
 
-```mermaid
-graph TD
-  A[应用 / 连接池] --> B[连接器]
-  B --> C[解析器 Parser]
-  C --> D[优化器 Optimizer]
-  D --> E[执行器 Executor]
-  E --> F[InnoDB 引擎]
-  F --> G[Buffer Pool 数据页]
-  F --> H[Redo Log]
-  F --> I[Undo Log]
-  G --> J[(表空间 .ibd)]
-  E --> K[Binlog server 层]
-  K -.复制/恢复.-> L[从库与备份]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,B,C,D,E blue;
-  class F,G,J green;
-  class H,I amber;
-  class K,L gray;
-```
+![一、MySQL 8.4 的体系结构](./assets/02-MySQL关系数据库/02-一-MySQL-8-4-的体系结构.svg)
 
 图中的"查询缓存"不在图里：它在 8.0 已被移除，写多读少的场景下它是纯负资产。2026-11 的基线上，内存查询加速全部交给应用层缓存（Redis）或 InnoDB 缓冲池。
 
 一条 UPDATE 的完整路径：
 
-```mermaid
-sequenceDiagram
-    participant C as 客户端
-    participant S as server 层
-    participant I as InnoDB
-    participant R as Redo/Undo
-    participant B as Binlog
-    C->>S: UPDATE ...（事务开始）
-    S->>I: 定位行（buffer pool 或磁盘）
-    I->>R: 写 undo（旧值入版本链）
-    I->>I: 内存中改数据页（脏页）
-    I->>R: 写 redo（WAL，先于数据页落盘）
-    S->>B: 写 binlog（事务提交时）
-    I->>B: redo 置为 prepare
-    B-->>I: binlog 落盘成功，commit
-    I-->>C: 提交完成
-    Note over I: 脏页由后台线程异步刷盘
-```
+![一、MySQL 8.4 的体系结构](./assets/02-MySQL关系数据库/03-一-MySQL-8-4-的体系结构.svg)
 
 8.4 LTS 相对 8.0 的关键变化直接影响运维决策，升级前必须逐项核对：
 
@@ -112,7 +76,7 @@ mysql -uroot -p
 ```ini
 [mysqld]
 # ---- 身份与网络 ----
-bind-address            = 0.0.0.0     # 只对内网开放，外网用防火墙收口
+bind-address            = 0.0.0.0     # 监听所有网卡，必须用安全组/防火墙限制来源
 port                    = 3306
 mysql_native_password   = OFF          # 8.4 默认禁用，旧应用迁移完再开
 
@@ -189,7 +153,7 @@ CREATE TABLE orders (
 
 - 主键要短且单调递增：随机主键（如 UUID v4）会让页分裂、缓存命中下降；需要无序全局 ID 时用 UUID v7 或雪花算法存 `BINARY(16)`；
 - 二级索引越多，写入越慢：每个索引一棵树都要维护；
-- 覆盖索引（查询列都在索引里）消掉回表，是索引优化的主要手段，见《SQL基础与查询优化》。
+- 覆盖索引（查询列都在索引里）消掉回表，是索引优化的主要手段，见《数据库设计与建模》的索引与查询优化章节。
 
 ### 3.2 Buffer Pool 与脏页
 
@@ -587,7 +551,7 @@ binlog_expire_logs_seconds    = 604800  # 7 天
 | 现象 | 第一条命令 | 定位方向 |
 |---|---|---|
 | 连接数打满 | `SHOW PROCESSLIST;` | 看Sleep数量与应用连接池 |
-| CPU 突增 | `SHOW GLOBAL STATUS LIKE 'Questions';` | 慢 SQL 扫描，见 SQL 篇 |
+| CPU 突增 | `SHOW GLOBAL STATUS LIKE 'Questions';` | 慢 SQL 扫描，见《数据库设计与建模》查询与索引章节 |
 | 毛刺抖动 | `SHOW ENGINE INNODB STATUS\G` | 刷脏、redo 强制刷盘 |
 | 锁等待堆积 | `SELECT * FROM performance_schema.data_locks;` | 长事务或索引缺失 |
 | 主从延迟 | `SHOW REPLICA STATUS\G` | 大事务、从库单线程重放 |
@@ -619,6 +583,8 @@ mysqlsh -- util checkForServerUpgrade root@localhost:3306 --output-format=JSON
 > 边界：`kill` 只在明确影响面后使用；`KILL QUERY` 断当前语句不断连接，`KILL` 断连接并回滚事务。误 kill 会让大事务回滚数小时，先看 `trx_rows_modified` 再动手。
 
 ## 十、最佳实践案例
+
+![MySQL关系数据库案例执行流程](./assets/02-MySQL关系数据库/04-案例执行流程.svg)
 
 ### 10.1 案例背景
 

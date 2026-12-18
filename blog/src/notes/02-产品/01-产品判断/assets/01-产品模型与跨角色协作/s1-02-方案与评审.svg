@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="380" viewBox="0 0 1040 380" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">方案评审与确认</text>
+<rect x="60" y="92" width="270" height="88" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="195.0" y="130.34" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">流程与信息架构</text>
+<text x="195.0" y="156.04" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">先结构 后视觉</text>
+<rect x="385" y="92" width="270" height="88" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="520.0" y="130.34" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">低保真原型</text>
+<text x="520.0" y="156.04" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">验证路径与异常</text>
+<rect x="710" y="92" width="270" height="88" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="845.0" y="130.34" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">范围与依赖</text>
+<text x="845.0" y="156.04" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">不做事项 依赖方</text>
+<rect x="60" y="230" width="420" height="70" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="270.0" y="261.5" font-size="14" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">确认交付</text>
+<text x="270.0" y="281.8" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">范围 排期 风险 验收标准 待定项</text>
+<rect x="540" y="230" width="440" height="70" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="760.0" y="261.5" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">评审角色</text>
+<text x="760.0" y="281.8" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">产品 设计 研发 测试 无障碍</text>
+  </g>
+</svg>

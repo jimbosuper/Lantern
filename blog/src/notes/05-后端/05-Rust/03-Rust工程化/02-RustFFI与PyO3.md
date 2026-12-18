@@ -11,6 +11,8 @@ category: "05-后端"
 
 ## 一、FFI 的边界与 ABI 契约
 
+![RustFFI与PyO3技术全景](./assets/02-RustFFI与PyO3/01-技术全景.svg)
+
 跨语言函数调用（FFI，Foreign Function Interface）的可靠性完全取决于两边的内存布局约定是否一致；Rust 默认的内存布局不保证跨版本稳定，`#[repr(C)]` 才是 FFI 边界上的唯一合法布局。
 
 三条契约必须同时成立，缺一条就是未定义行为（UB，undefined behavior）：
@@ -25,21 +27,7 @@ Rust 编译器对 FFI 函数有三条强制规则：函数标 `extern "C"`；参
 
 > 版本基线（2026-11）：Rust 1.99 / edition 2024；PyO3 0.30（0.26 起把 `Python::with_gil` 改名 `Python::attach`、`allow_threads` 改名 `detach`，本文按新名写）；maturin 1.16。
 
-```mermaid
-graph LR
-  A[Rust 侧] -->|repr C 结构体 + extern C 函数| B[FFI 边界]
-  C[C 或 Python 侧] -->|指针与生命周期约定| B
-  B -->|panic 被拦截| D[catch_unwind]
-  D -->|返回错误码| E[调用方检查返回值]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A blue;
-  class C blue;
-  class B amber;
-  class D,E green;
-```
+![一、FFI 的边界与 ABI 契约](./assets/02-RustFFI与PyO3/02-一-FFI-的边界与-ABI-契约.svg)
 
 > 边界：FFI 只在两种场景值得写——复用已有 C 库、把 Rust 内核暴露给 Python 等宿主语言。同一语言内部、内部模块之间传结构体不要 `repr(C)`，会丢失 Rust 布局优化。
 
@@ -500,19 +488,7 @@ fn summarize(path: String, top_n: usize) -> PyResult<Vec<ServiceStats>> {
 
 调用序列：
 
-```mermaid
-sequenceDiagram
-    participant P as Python 线程 A
-    participant E as Rust summarize
-    participant B as Python 线程 B
-    P->>E: logscan.summarize(path)
-    E-->>P: attach 取得 GIL
-    E-->>P: detach 释放 GIL
-    E->>E: 纯 Rust 计算（文件解析/聚合）
-    B->>P: 线程 B 正常运行
-    E-->>P: 计算完成，重新持有 GIL
-    E-->>P: 返回 Vec<ServiceStats>
-```
+![六、GIL 释放与并行](./assets/02-RustFFI与PyO3/03-六-GIL-释放与并行.svg)
 
 实测收益（4 个线程同时调用，M2 Pro，100 万行日志）：
 
@@ -671,6 +647,8 @@ cbindgen --lang c -o include/ffiprobe.h
 > 边界：`cbindgen` 读 `pub` 项生成声明，注释要写在 `///` 文档注释里才会出现在头文件中；私有结构体不会导出。
 
 ## 十、最佳实践案例
+
+![RustFFI与PyO3案例执行流程](./assets/02-RustFFI与PyO3/04-案例执行流程.svg)
 
 ### 10.1 案例背景
 

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="494" viewBox="0 0 900 494" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<rect x="325.0" y="24" width="250" height="64" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="450.0" y="52.87" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">客户如何衡量价值</text>
+<text x="450.0" y="71.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">省钱 赚钱 省时 合规 → 决定定价锚点</text>
+<rect x="325.0" y="118" width="250" height="64" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="450.0" y="146.87" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">客户付费周期与习惯</text>
+<text x="450.0" y="165.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">一次性 月付 年付 按量</text>
+<rect x="325.0" y="212" width="250" height="64" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="450.0" y="240.87" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">是否需要实施与定制</text>
+<text x="450.0" y="259.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">是 → 服务费或私有化；否 → 自助 SaaS</text>
+<rect x="325.0" y="306" width="250" height="64" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="450.0" y="334.87" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">服务成本随规模如何变化</text>
+<text x="450.0" y="353.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">边际成本低优先订阅 高则控制范围</text>
+<rect x="325.0" y="400" width="250" height="64" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="450.0" y="436.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">选择收费模式与交付形态</text>
+<line x1="450.0" y1="88" x2="450.0" y2="118" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="450.0" y1="182" x2="450.0" y2="212" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="450.0" y1="276" x2="450.0" y2="306" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="450.0" y1="370" x2="450.0" y2="400" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  </g>
+</svg>

@@ -5,11 +5,13 @@ category: "05-后端"
 
 # C++依赖管理与测试
 
-> 这篇从 C++ 依赖管理的三种路线讲起，经过 vcpkg 清单模式、Conan 2 对照、GoogleTest 与 Catch2 接入、CTest 组织，最后落到 CI 流水线和给一个库补齐依赖、测试、自动化的完整案例。
+> 这篇从 C++ 依赖管理的三种路线讲起，经过 vcpkg 清单模式、Conan 2 对照、GoogleTest 与 Catch2 接入、CTest 组织、clang-format/clang-tidy/GMock/Google Benchmark 工具链，最后落到 CI 流水线和给一个库补齐依赖、测试、自动化的完整案例。
 >
-> 学完能让一个 C++ 工程在新机器上一条命令装齐依赖，让单元测试进入 CTest 与 CI，并在三平台上稳定复现构建结果。
+> 学完能让一个 C++ 工程在新机器上一条命令装齐依赖，让格式检查、静态分析、Mock、单元测试与基准测试进入 CTest 与 CI，并在三平台上稳定复现构建结果。
 
 ## 一、依赖管理要解决什么
+
+![C++依赖管理与测试技术全景](./assets/02-Cpp依赖管理与测试/01-技术全景.svg)
 
 C++ 没有官方包管理器，依赖问题被拆成三件事：头文件在哪、库文件在哪、编译时用的 ABI 和运行时的库是否一致。包管理器负责前两件，第三件仍要靠构建配置保证。
 
@@ -29,25 +31,7 @@ C++ 没有官方包管理器，依赖问题被拆成三件事：头文件在哪�
 
 ### 1.2 依赖问题的三个层面
 
-```mermaid
-graph LR
-  A[源码] -->|需要| B[头文件]
-  A -->|链接| C[库文件]
-  C -->|运行期加载| D[动态库 / DLL]
-  B --> E[编译期]
-  C --> E
-  D --> F[运行期]
-  E --> G[构建成功]
-  F --> H[启动成功]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A blue;
-  class B,C amber;
-  class D gray;
-  class G,H green;
-```
+![依赖问题的三个层面](./assets/02-Cpp依赖管理与测试/02-依赖问题的三个层面.svg)
 
 三类失败要分开看：编译失败是头文件问题，链接失败是库文件问题，启动失败是动态库问题。混在一起排查，往往会在错误的方向上浪费时间。
 
@@ -517,11 +501,134 @@ Sanitizer 版本必须单独一个构建目录：它改变 ABI 和内存布局�
 
 > 边界：ASan 与 TSan 不能同时开启。线程问题用 `-fsanitize=thread` 单独构建，且 TSan 要求所有代码（包括依赖）都插桩，否则误报率很高。
 
-## 八、CI 流水线
+## 八、代码质量工具链
+
+测试能发现行为错误，但格式、常见 bug 和性能退化要靠工具在提交前拦住：clang-format 统一格式，clang-tidy 做静态检查，GMock 做交互契约测试，Google Benchmark 记录热点函数耗时。
+
+### 8.1 clang-format
+
+仓库根目录放 `.clang-format`，不要每个人用自己的 IDE 风格：
+
+```yaml
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 100
+AllowShortFunctionsOnASingleLine: Empty
+SortIncludes: CaseSensitive
+```
+
+```bash
+# 格式化改动文件
+clang-format -i src/main.cpp src/order.cpp
+
+# CI 检查：有未格式化文件直接失败，不自动改工作区
+clang-format --dry-run --Werror src/*.cpp include/*.hpp
+
+# 只检查 git diff 涉及的行（团队存量代码多时）
+git diff -U0 -- '*.cpp' '*.hpp' | clang-format-diff -p1
+```
+
+格式检查放进 CI 的“快速失败”阶段，和编译并行；不要在同一提交里混大量格式化改动和业务逻辑，review 会看不清。
+
+### 8.2 clang-tidy
+
+先让 CMake 生成 `compile_commands.json`：
+
+```cmake
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+```
+
+```yaml
+# .clang-tidy
+Checks: >
+  bugprone-*,
+  performance-*,
+  modernize-use-override,
+  modernize-use-nullptr,
+  readability-braces-around-statements,
+  -bugprone-easily-swappable-parameters
+WarningsAsErrors: ''
+HeaderFilterRegex: 'src/.*|include/.*'
+```
+
+```bash
+run-clang-tidy -p build -j 4
+clang-tidy -p build src/order.cpp -- -std=c++20
+```
+
+- 不要一次打开 `*` 全部规则，存量代码会报几千条；按目录逐步加规则，新代码先做到 0 警告；
+- `performance-*` 能查不必要的拷贝、循环中构造对象、按值传参等 C++ 高频性能问题；
+- CI 里可用 `run-clang-tidy -p build -warnings-as-errors` 只管新增文件，存量文件先只报告；
+- 配合 `clangd` 和 `compile_commands.json`，IDE 能直接看到同款诊断。
+
+### 8.3 GMock：验证交互而不是状态
+
+GoogleTest 的 `EXPECT_CALL`（GMock）用于验证“Service 是否正确调用了 Repository”，适合有外部依赖、有副作用的对象；纯函数仍然直接测返回值。
+
+```cpp
+#include <gmock/gmock.h>
+#include <gtest/gtest.h>
+
+struct StockRepo {
+    virtual ~StockRepo() = default;
+    virtual bool reserve(long skuId, int qty) = 0;
+};
+
+class MockStockRepo : public StockRepo {
+public:
+    MOCK_METHOD(bool, reserve, (long skuId, int qty), (override));
+};
+
+TEST(OrderServiceTest, ReserveFailureStopsOrder) {
+    MockStockRepo repo;
+    OrderService service(repo);
+
+    EXPECT_CALL(repo, reserve(1001, 2)).WillOnce(testing::Return(false));
+
+    EXPECT_FALSE(service.place(1001, 2));
+}
+```
+
+CMake 链接 `GTest::gmock_main` 或 `GTest::gmock` + `GTest::gtest_main`；不要过度断言调用顺序（`InSequence`）和内部调用次数，否则重构实现会频繁改测试。跨进程/网络测试用真实容器或测试替身，不要只靠 Mock 证明 SQL 正确。
+
+### 8.4 Google Benchmark
+
+```cpp
+#include <benchmark/benchmark.h>
+
+static void BM_JsonUnmarshal(benchmark::State& state) {
+    const auto input = R"({"sku":"SKU-1","qty":2,"price":3990})"sv;
+    for (auto _ : state) {
+        auto order = parseOrder(input);
+        benchmark::DoNotOptimize(order);
+    }
+    state.SetBytesProcessed(state.iterations() * input.size());
+}
+BENCHMARK(BM_JsonUnmarshal)->Range(1, 8);
+
+BENCHMARK_MAIN();
+```
+
+```cmake
+find_package(benchmark CONFIG REQUIRED)
+add_executable(order_bench bench/order_bench.cpp)
+target_link_libraries(order_bench PRIVATE benchmark::benchmark)
+```
+
+```bash
+cmake --build build --target order_bench
+./build/order_bench --benchmark_min_time=0.2s --benchmark_repetitions=5
+```
+
+基准测试只在 Release + 优化开启下有意义；记录同一台机器、同一编译器、同一输入规模下的前后对比，不要拿 Debug 数字或单次运行做结论。
+
+> 边界：clang-tidy/clang-format 的版本不同可能产生不同格式和诊断，工具版本要和 CI 统一（写在 devcontainer/toolchain 文件里）；GMock 验证的是调用契约不是业务正确性；Benchmark 微优化前先用 profiler 确认热点，不要为了 benchmark 数字牺牲可读性。
+
+## 九、CI 流水线
 
 CI 的价值是把「新机器上能不能构建」变成每次提交都验证的事实。
 
-### 8.1 GitHub Actions 矩阵
+### 9.1 GitHub Actions 矩阵
 
 ```yaml
 # .github/workflows/ci.yml
@@ -557,7 +664,7 @@ jobs:
 
 Windows 是多配置生成器，`--config Release` 和 `ctest -C Release` 不能漏，否则会去 Debug 目录找可执行文件。
 
-### 8.2 缓存
+### 9.2 缓存
 
 vcpkg 的编译产物在 `vcpkg_installed/` 与全局 `buildtrees/`，矩阵三个平台各自缓存：
 
@@ -573,7 +680,7 @@ vcpkg 的编译产物在 `vcpkg_installed/` 与全局 `buildtrees/`，矩阵三�
 
 缓存的 key 用 `vcpkg.json` 的哈希：依赖清单变了缓存自动失效，清单没变就复用。
 
-### 8.3 Sanitizer 任务
+### 9.3 Sanitizer 任务
 
 ```yaml
   sanitize:
@@ -595,11 +702,11 @@ vcpkg 的编译产物在 `vcpkg_installed/` 与全局 `buildtrees/`，矩阵三�
 
 > 边界：`lukka/run-vcpkg` 需要固定 `vcpkgGitCommitId`，用 `main` 会导致同一次提交在不同时间构建出不同结果。把 commit 写进仓库变量，和 `builtin-baseline` 一起维护。
 
-## 九、排障
+## 十、排障
 
 依赖与测试的问题有明确的现象和固定的第一条命令，按表排查比读日志全文快。
 
-### 9.1 vcpkg 安装失败
+### 10.1 vcpkg 安装失败
 
 | 现象 | 原因 | 第一条命令 |
 |---|---|---|
@@ -614,7 +721,7 @@ Linux 上最常见的缺失是 `pkg-config`、`autoconf`、`libtool`：
 sudo apt install pkg-config autoconf libtool
 ```
 
-### 9.2 找不到 GTest
+### 10.2 找不到 GTest
 
 ```text
 CMake Error at CMakeLists.txt:12 (find_package):
@@ -633,7 +740,7 @@ rm -rf build && cmake -S . -B build \
   -DCMAKE_TOOLCHAIN_FILE="$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake"
 ```
 
-### 9.3 Windows 缺 DLL
+### 10.3 Windows 缺 DLL
 
 编译链接都成功，双击运行报「找不到 fmt.dll」。vcpkg 把 DLL 放在 `vcpkg_installed/x64-windows/bin/`，不会自动复制到可执行文件旁边。
 
@@ -648,7 +755,7 @@ endif()
 
 `$<TARGET_RUNTIME_DLLS:...>` 需要 CMake 3.21+，且 target 必须是 `SHARED` 依赖才会列出 DLL。
 
-### 9.4 测试被优化掉
+### 10.4 测试被优化掉
 
 `Release` 下 `assert` 被 `-DNDEBUG` 禁用，测试文件里的断言全部失效，CTest 显示通过但什么都没验证。
 
@@ -662,9 +769,11 @@ endif()
 
 更彻底的做法是用 GTest/Catch2 的断言，它们不受 `NDEBUG` 影响。
 
-## 十、最佳实践案例
+## 十一、最佳实践案例
 
-### 10.1 案例背景
+![C++依赖管理与测试案例执行流程](./assets/02-Cpp依赖管理与测试/03-案例执行流程.svg)
+
+### 11.1 案例背景
 
 上一节的 `units` 库已经能构建和安装，但依赖靠开发机手工装 `fmt`，测试是手写 `assert` 的单个可执行文件，CI 只有一个 Ubuntu 任务。三个问题在换人接手时集中爆发：新机器配环境要半天；`assert` 在 Release 下失效导致一次除零 bug 漏到线上；macOS 上 `fmt` 版本与 Linux 不同，格式化输出不一致。
 
@@ -672,7 +781,7 @@ endif()
 
 约束：不改业务逻辑，只改工程配置；构建时间控制在 5 分钟以内。
 
-### 10.2 案例实操
+### 11.2 案例实操
 
 第一步，声明依赖。`fmt` 用于命令行输出，`gtest` 只在测试中使用：
 
@@ -791,9 +900,9 @@ ctest --test-dir build --output-on-failure
 100C = 212F
 ```
 
-第五步，CI 覆盖三平台并加 Sanitizer 任务（配置见第八章的 `ci.yml` 与 `sanitize` 任务）。把 `VCPKG_COMMIT` 写进仓库变量，与 `builtin-baseline` 一起评审。
+第五步，CI 覆盖三平台并加 Sanitizer 任务（配置见第九章的 `ci.yml` 与 `sanitize` 任务）。把 `VCPKG_COMMIT` 写进仓库变量，与 `builtin-baseline` 一起评审。
 
-### 10.3 案例结果
+### 11.3 案例结果
 
 改造后的量化结果（示例，GitHub Actions 免费额度内）：
 

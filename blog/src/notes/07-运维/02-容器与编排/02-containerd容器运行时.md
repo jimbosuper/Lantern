@@ -11,30 +11,13 @@ category: "07-运维"
 
 ## 一、运行时的调用链与定位
 
+![containerd容器运行时技术全景](./assets/02-containerd容器运行时/01-技术全景.svg)
+
 containerd 是一个常驻的容器运行时守护进程：它管理镜像、快照、容器与任务，自己不直接创建进程，而是通过 shim 调用 runc 完成。理解这一点，才能判断故障出在哪一层。
 
 ### 1.1 从 kubelet 到容器进程
 
-```mermaid
-graph TD
-  K[kubelet] -->|CRI gRPC| C[containerd 守护进程]
-  D[dockerd] -->|gRPC| C
-  N[nerdctl / ctr / crictl] -->|gRPC| C
-  C --> S[containerd-shim-runc-v2]
-  S --> R[runc]
-  R --> P[容器进程]
-  C --> I[content store 镜像层]
-  C --> F[snapshotter 可写层]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class K,D,N blue;
-  class C green;
-  class S amber;
-  class R,P gray;
-  class I,F gray;
-```
+![从 kubelet 到容器进程](./assets/02-containerd容器运行时/02-从-kubelet-到容器进程.svg)
 
 关键结论：
 
@@ -416,26 +399,7 @@ df -h /var/lib/containerd
 
 ### 6.2 排障顺序
 
-```mermaid
-graph TD
-  A[节点异常] --> B{containerd 在运行?}
-  B -->|否| C[systemctl status 与 journalctl -u containerd]
-  B -->|是| D{crictl info 通?}
-  D -->|否| E[检查 socket 路径与 crictl.yaml]
-  D -->|是| F{镜像在节点上?}
-  F -->|否| G[crictl pull 看仓库与证书]
-  F -->|是| H{沙箱创建成功?}
-  H -->|否| I[看 pause 镜像与 CNI]
-  H -->|是| J[看容器日志与 cgroup]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,B amber;
-  class C,D,E gray;
-  class F,G,H,I blue;
-  class J green;
-```
+![排障顺序](./assets/02-containerd容器运行时/03-排障顺序.svg)
 
 ### 6.3 四类典型故障
 
@@ -491,6 +455,8 @@ sudo crictl info | grep -i systemd
 ```
 
 ## 七、最佳实践案例
+
+![containerd容器运行时案例执行流程](./assets/02-containerd容器运行时/04-案例执行流程.svg)
 
 ### 7.1 案例背景
 

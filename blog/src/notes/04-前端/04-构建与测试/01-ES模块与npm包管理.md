@@ -11,6 +11,8 @@ category: "04-前端"
 
 ## 一、模块规范
 
+![ES模块与npm包管理技术全景](./assets/01-ES模块与npm包管理/01-技术全景.svg)
+
 JavaScript 在语言层面长期没有模块系统。CJS 由 Node 补上，AMD 由 RequireJS 补上，ESM 到 ES2015 才进入标准。新代码默认写 ESM，但读旧代码、发 npm 包、配构建工具时，三种规范都会遇到。
 
 ### 1.1 三种规范的边界
@@ -75,23 +77,7 @@ console.log(counter.count)
 
 ESM 的加载分四步：解析入口、递归解析静态导入、链接绑定、求值。CJS 是执行到 `require` 才去读文件，读到的模块先包进一个函数再执行，执行结果放进缓存。
 
-```mermaid
-flowchart LR
-  A["ESM 入口"] --> B["解析 import 声明"]
-  B --> C["构建完整模块图"]
-  C --> D["链接 建立绑定"]
-  D --> E["自底向上求值"]
-  F["CJS 执行 require"] --> G["读取文件 包装为函数"]
-  G --> H["执行并写入缓存"]
-  H --> F
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,F amber;
-  class B,C,D,E green;
-  class G,H blue;
-```
+![三种规范的边界](./assets/01-ES模块与npm包管理/02-三种规范的边界.svg)
 
 模块图在求值前已经完整，所以 ESM 的循环依赖能提前发现缺失的导出；CJS 的循环依赖只能拿到当时已执行的部分，属性可能是 `undefined`。
 
@@ -223,24 +209,7 @@ npm 从 3.0 起采用扁平化布局：所有能提升的依赖都放在项目�
 
 pnpm 不做扁平复制。每个包版本在全局 store 里只存一份，`node_modules/.pnpm` 下按版本建目录，项目 `node_modules` 里放的是指向这些目录的符号链接，包的依赖通过 `.pnpm` 内部的链接解析。
 
-```mermaid
-flowchart TD
-  S["全局 store 内容寻址"] --> P[".pnpm/vue@3.5.13"]
-  S --> Q[".pnpm/lodash-es@4.17.21"]
-  S --> R[".pnpm/dayjs@1.11.13"]
-  P --> N1["node_modules/vue 符号链接"]
-  Q --> N2["node_modules/lodash-es 符号链接"]
-  R --> N3["node_modules/dayjs 符号链接"]
-  A["apps/web"] --> N1
-  A --> N2
-  A --> N3
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  class S amber;
-  class P,Q,R green;
-  class N1,N2,N3,A blue;
-```
+![依赖树与 node_modules](./assets/01-ES模块与npm包管理/03-依赖树与-node_modules.svg)
 
 符号链接的隔离让未声明的依赖无法被解析，幽灵依赖在 pnpm 下直接报错。代价是部分老工具不跟随符号链接，需要 `node-linker=hoisted` 退回扁平布局。
 
@@ -567,21 +536,7 @@ sourcemap 是否随包发布取决于使用场景。库默认不带 sourcemap，
 | 预发布 | 加后缀 | 2.0.0-beta.1 |
 | 0.x 阶段 | minor 视为破坏 | 0.3.1 → 0.4.0 |
 
-```mermaid
-flowchart LR
-  A["提交改动"] --> B["changeset 记录变更级别"]
-  B --> C["version 更新版本与 CHANGELOG"]
-  C --> D["构建 ESM CJS d.ts"]
-  D --> E["npm pack 检查内容"]
-  E --> F["发布到 registry"]
-  F --> G["打 git tag 与 dist-tag"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  class A amber;
-  class B,C,D,E green;
-  class F,G blue;
-```
+![语义化版本与发布](./assets/01-ES模块与npm包管理/04-语义化版本与发布.svg)
 
 ```bash
 npm publish --access public --provenance
@@ -631,6 +586,8 @@ latest: 1.4.0
 `sideEffects` 写成数组时，只有列出的文件被视为有副作用，其余模块可被安全摇树。写成 `false` 表示整个包无副作用，CSS 导入会被删除，样式在页面上消失。
 
 ## 五、案例实践
+
+![ES模块与npm包管理案例执行流程](./assets/01-ES模块与npm包管理/05-案例执行流程.svg)
 
 ### 5.1 案例背景
 

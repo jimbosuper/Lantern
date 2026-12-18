@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="520" viewBox="0 0 1160 520" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<rect x="40" y="36" width="1080" height="390" rx="18" fill="#f8fafc" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="64" y="66" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="start" opacity="1">Ubuntu 24.04 服务器</text>
+<rect x="80" y="120" width="240" height="120" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="200.0" y="171.2" font-size="16" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">redis 容器</text>
+<text x="200.0" y="197.10000000000002" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">/data 数据目录</text>
+<text x="200.0" y="214.50000000000003" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">AOF 持久化</text>
+<rect x="430" y="120" width="270" height="120" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="565.0" y="170.5" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">命名卷 order-api_redis-data</text>
+<text x="565.0" y="197.10000000000002" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">由 Docker 管理</text>
+<text x="565.0" y="214.50000000000003" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">容器删除后仍保留</text>
+<line x1="320" y1="180" x2="426" y2="180" stroke="#d97706" stroke-width="1.6" marker-end="url(#arrow-amber)"/>
+<text x="373" y="166" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">挂载 /data</text>
+<path d="M 200 240 C 200 280, 260 280, 260 244" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arrow-green)"/>
+<text x="276" y="274" font-size="11" font-weight="400" fill="#166534" text-anchor="start" opacity="1">容器重建 数据仍在</text>
+<rect x="800" y="120" width="260" height="120" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="930.0" y="170.85" font-size="15" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">临时 alpine 容器</text>
+<text x="930.0" y="197.10000000000002" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">只读挂载卷</text>
+<text x="930.0" y="214.50000000000003" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">tar czf 备份到 /backup</text>
+<line x1="704" y1="180" x2="796" y2="180" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="750" y="166" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">只读挂载</text>
+<rect x="800" y="300" width="260" height="76" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="930.0" y="333.78" font-size="14" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">宿主机当前目录</text>
+<text x="930.0" y="355.53000000000003" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">redis-data-YYYY-MM-DD.tgz</text>
+<line x1="930" y1="240" x2="930" y2="296" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="944" y="270" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">写入备份文件</text>
+<rect x="80" y="300" width="420" height="76" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="290.0" y="333.43" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">恢复前：docker stop redis，确认备份可读</text>
+<text x="290.0" y="355.53000000000003" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">恢复命令：alpine tar xzf /backup/&lt;file&gt;.tgz -C /data</text>
+<path d="M 796 338 C 700 350, 620 360, 506 338" fill="none" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#arrow-blue)"/>
+<text x="620" y="324" font-size="12" font-weight="400" fill="#1e40af" text-anchor="middle" opacity="1">恢复</text>
+<rect x="60" y="446" width="1040" height="52" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="580" y="477" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">docker compose down 不删除命名卷  ｜  docker compose down -v 会删除命名卷  ｜  生产环境禁止执行 down -v</text>
+  </g>
+</svg>

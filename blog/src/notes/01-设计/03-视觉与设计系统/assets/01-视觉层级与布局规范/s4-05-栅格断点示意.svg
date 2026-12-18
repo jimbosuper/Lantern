@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="470" viewBox="0 0 1060 470" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<rect x="30" y="20" width="1000" height="420" rx="14" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="56" y="58" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">栅格参数与断点：移动 4 列、平板 8 列、桌面 12 列</text>
+<rect x="56" y="86" width="290" height="150" rx="10" fill="#ffffff" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="72" y="112" font-size="13" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">移动 &lt;768px</text>
+<text x="72" y="132" font-size="11" font-weight="400" fill="#475569" text-anchor="start" opacity="1">4 列 槽宽 16 边距 16</text>
+<rect x="72.0" y="148" width="58.5" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="138.5" y="148" width="58.5" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="205.0" y="148" width="58.5" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="271.5" y="148" width="58.5" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="386" y="86" width="290" height="150" rx="10" fill="#ffffff" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="402" y="112" font-size="13" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">平板 768–1199px</text>
+<text x="402" y="132" font-size="11" font-weight="400" fill="#475569" text-anchor="start" opacity="1">8 列 槽宽 24 边距 24</text>
+<rect x="402.0" y="148" width="23.5" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="435.5" y="148" width="23.5" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="469.0" y="148" width="23.5" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="502.5" y="148" width="23.5" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="536.0" y="148" width="23.5" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="569.5" y="148" width="23.5" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="603.0" y="148" width="23.5" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="636.5" y="148" width="23.5" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="716" y="86" width="290" height="150" rx="10" fill="#ffffff" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="732" y="112" font-size="13" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">桌面 ≥1200px</text>
+<text x="732" y="132" font-size="11" font-weight="400" fill="#475569" text-anchor="start" opacity="1">12 列 槽宽 24 边距 32 容器 1200</text>
+<rect x="732.0" y="148" width="12.333333333333334" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="754.3333333333334" y="148" width="12.333333333333334" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="776.6666666666666" y="148" width="12.333333333333334" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="799.0" y="148" width="12.333333333333334" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="821.3333333333334" y="148" width="12.333333333333334" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="843.6666666666667" y="148" width="12.333333333333334" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="866.0" y="148" width="12.333333333333334" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="888.3333333333334" y="148" width="12.333333333333334" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="910.6666666666667" y="148" width="12.333333333333334" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="933.0" y="148" width="12.333333333333334" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="955.3333333333334" y="148" width="12.333333333333334" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="977.6666666666667" y="148" width="12.333333333333334" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="56" y="270" width="950" height="150" rx="10" fill="#ffffff" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="72" y="296" font-size="13" font-weight="600" fill="#0f172a" text-anchor="start" opacity="1">宽屏 ≥1600px</text>
+<text x="72" y="316" font-size="11" font-weight="400" fill="#475569" text-anchor="start" opacity="1">容器最大 1440px 居中，不无限拉伸</text>
+<rect x="72.0" y="332" width="67.33333333333333" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="149.33333333333331" y="332" width="67.33333333333333" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="226.66666666666666" y="332" width="67.33333333333333" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="304.0" y="332" width="67.33333333333333" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="381.3333333333333" y="332" width="67.33333333333333" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="458.66666666666663" y="332" width="67.33333333333333" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="536.0" y="332" width="67.33333333333333" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="613.3333333333333" y="332" width="67.33333333333333" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="690.6666666666666" y="332" width="67.33333333333333" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="768.0" y="332" width="67.33333333333333" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="845.3333333333333" y="332" width="67.33333333333333" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<rect x="922.6666666666666" y="332" width="67.33333333333333" height="68" rx="4" fill="#dbeafe" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="80" y="372" font-size="12" font-weight="400" fill="#475569" text-anchor="start" opacity="1">内容区域限制最大宽度，左右留白自动居中</text>
+  </g>
+</svg>

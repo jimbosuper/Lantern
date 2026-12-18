@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="430" viewBox="0 0 1120 430" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="40" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">并发调用三个下游接口案例</text>
+<rect x="50" y="100" width="250" height="74" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="175.0" y="132.67000000000002" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">aggregate()</text>
+<text x="175.0" y="154.17" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">总超时 3 秒</text>
+<line x1="300" y1="137" x2="356" y2="137" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="328.0" y="129.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">gather</text>
+<rect x="360" y="80" width="260" height="56" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="490.0" y="105.83" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">GET /user</text>
+<text x="490.0" y="121.58000000000001" font-size="10" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">client.get timeout=2s</text>
+<rect x="360" y="150" width="260" height="56" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="490.0" y="175.83" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">GET /order</text>
+<text x="490.0" y="191.58" font-size="10" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">client.get timeout=2s</text>
+<rect x="360" y="220" width="260" height="56" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="490.0" y="245.83" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">GET /logistics</text>
+<text x="490.0" y="261.58" font-size="10" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">client.get timeout=2s</text>
+<line x1="620" y1="164" x2="676" y2="164" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="680" y="130" width="300" height="74" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="830.0" y="162.67000000000002" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">合并返回 dict</text>
+<text x="830.0" y="184.17" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">三路并发 不阻塞事件循环</text>
+<text x="560" y="340" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">超时、取消与异常处理完备；禁止在协程中调用 time.sleep/requests 同步阻塞</text>
+  </g>
+</svg>

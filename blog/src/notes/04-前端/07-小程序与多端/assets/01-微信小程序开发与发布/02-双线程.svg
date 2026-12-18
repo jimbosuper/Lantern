@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="586" viewBox="0 0 1160 586" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">双线程</text>
+<path d="M 580.0 162.0 C 723.0 204.0, 723.0 306.0, 580.0 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 580.0 406.0 C 580.0 434.8, 352.0 441.2, 352.0 470.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="580.0" y1="406.0" x2="580.0" y2="470.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 451.0 499.0 C 725.0 499.0, 725.0 377.0, 679.0 377.0" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<path d="M 679.0 499.0 C 725.0 499.0, 725.0 377.0, 679.0 377.0" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<path d="M 679.0 377.0 C 725.0 377.0, 725.0 133.0, 679.0 133.0" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<line x1="580.0" y1="162.0" x2="580.0" y2="226.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="580.0" y1="284.0" x2="580.0" y2="348.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 580.0 406.0 C 580.0 434.8, 808.0 441.2, 808.0 470.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="481.0" y="104.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="580.0" y="137.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">逻辑层 AppService</text>
+<rect x="481.0" y="348.0" width="198" height="58" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="580.0" y="381.2" font-size="12" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">Native 层 转发</text>
+<rect x="253.0" y="470.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="352.0" y="503.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">渲染层 WebView 页面 A</text>
+<rect x="481.0" y="470.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="580.0" y="503.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">渲染层 WebView 页面 B</text>
+<rect x="481.0" y="226.0" width="198" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="580.0" y="259.2" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">wx API 调用</text>
+<rect x="709.0" y="470.0" width="198" height="58" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="808.0" y="503.2" font-size="12" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">系统能力 相机 位置 支付</text>
+<rect x="697.43" y="243.0" width="119.14" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="757.0" y="256.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">setData 序列化数据</text>
+<rect x="680.56" y="428.0" width="56.88" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="709.0" y="441.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">事件对象</text>
+<rect x="680.56" y="400.0" width="56.88" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="709.0" y="413.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">事件对象</text>
+  </g>
+</svg>

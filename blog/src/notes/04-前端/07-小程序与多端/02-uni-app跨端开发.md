@@ -11,6 +11,8 @@ category: "04-前端"
 
 ## 一、uni-app 的定位
 
+![uni-app跨端开发技术全景](./assets/02-uni-app跨端开发/01-技术全景.svg)
+
 uni-app 是 DCloud 维护的跨端框架。源码是一套 Vue 单文件组件，产物是 H5 页面、小程序包、App 安装包。跨端能力来自两处：编译期把模板、样式、脚本翻译成各端能执行的形式；运行时提供统一的组件与 API，抹平平台差异。
 
 它不是一个运行在所有平台上的虚拟机。每个目标平台都有自己的编译器与产物，这一点决定了后续所有的取舍。
@@ -19,24 +21,7 @@ uni-app 是 DCloud 维护的跨端框架。源码是一套 Vue 单文件组件�
 
 同一份 `index.vue`，编译到微信小程序得到 WXML、WXSS、JS、JSON 四类文件；编译到 H5 得到 HTML、CSS、JS；编译到 App 得到运行在原生渲染层上的 JS 包。
 
-```mermaid
-flowchart LR
-  S["src 目录 Vue 单文件组件"] --> C["uni-app 编译器"]
-  C -->|"MP-WEIXIN"| M["WXML + WXSS + JS + JSON"]
-  C -->|"H5"| H["HTML + CSS + JS"]
-  C -->|"APP-PLUS"| A["原生渲染层 + JS 逻辑层"]
-  M --> R1["微信开发者工具"]
-  H --> R2["浏览器"]
-  A --> R3["iOS / Android 安装包"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class S amber;
-  class C blue;
-  class M,H,A green;
-  class R1,R2,R3 gray;
-```
+![编译期翻译](./assets/02-uni-app跨端开发/02-编译期翻译.svg)
 
 | 源码 | mp-weixin 产物 | H5 产物 | app-plus 产物 |
 |---|---|---|---|
@@ -369,23 +354,7 @@ H5 端的 `rpx` 有一个换算上限，默认按 960px 视口封顶，平板与
 
 应用、页面、组件三层各有自己的生命周期。业务代码最常打交道的是页面层。
 
-```mermaid
-flowchart TD
-  N1["onLoad 接收路由参数"] --> N2["onShow 页面显示"]
-  N2 --> N3["onReady 首次渲染完成"]
-  N3 --> N4["onHide 页面隐藏"]
-  N4 --> N2
-  N4 --> N5["onUnload 页面销毁"]
-  N5 --> N6["组件 onUnmounted"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class N1 amber;
-  class N2,N3 green;
-  class N4,N5 gray;
-  class N6 blue;
-```
+![生命周期](./assets/02-uni-app跨端开发/03-生命周期.svg)
 
 | 层级 | 钩子 | 触发时机 |
 |---|---|---|
@@ -512,22 +481,7 @@ H5 桌面 Chrome
 
 同一份源码，三端的构建命令、产物形态、发布通道都不同。构建配置写在 `manifest.json` 与 `vite.config.js` 里，发布流程在各平台的控制台完成。
 
-```mermaid
-flowchart TD
-  B["npm run build:mp-weixin"] --> P["Vite 构建"]
-  P --> D["条件编译裁剪其它平台代码"]
-  D --> O["dist/build/mp-weixin"]
-  O --> U["微信开发者工具 上传"]
-  U --> V["微信后台 提交审核"]
-  V --> W["审核通过 发布"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class B amber;
-  class P,D blue;
-  class O,U,V,W green;
-```
+![四、打包与发布](./assets/02-uni-app跨端开发/04-四-打包与发布.svg)
 
 ### 4.1 三端差异
 
@@ -639,6 +593,8 @@ plus.runtime.version  2.3.0 → 2.3.1
 边界：wgt 只能更新 JS 与资源，不能新增原生插件、不能改权限声明。涉及原生能力的版本必须走整包更新与应用商店审核。iOS 端的热更新条款由 App Store 审核指南约束，业务代码的动态下发要留在允许范围内。
 
 ## 五、案例实践
+
+![uni-app跨端开发案例执行流程](./assets/02-uni-app跨端开发/05-案例执行流程.svg)
 
 ### 5.1 案例背景
 

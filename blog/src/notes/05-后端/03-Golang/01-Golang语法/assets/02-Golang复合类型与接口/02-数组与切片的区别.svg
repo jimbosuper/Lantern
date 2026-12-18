@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="380" viewBox="0 0 1160 380" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">数组与切片的区别</text>
+<path d="M 541.0 133.0 C 576.1 133.0, 583.9 176.0, 619.0 176.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 541.0 219.0 C 576.1 219.0, 583.9 176.0, 619.0 176.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="343.0" y="104.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="442.0" y="128.5" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">切片 s：ptr 指向数组起点 /</text>
+<text x="442.0" y="145.89999999999998" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">len=3 / cap=3</text>
+<rect x="619.0" y="147.0" width="198" height="58" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="718.0" y="171.5" font-size="12" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">底层数组：3 个 int，值为 1</text>
+<text x="718.0" y="188.9" font-size="12" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">2 3</text>
+<rect x="343.0" y="190.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="442.0" y="214.5" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">切片 t = s：ptr 相同 / len</text>
+<text x="442.0" y="231.9" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">=3 / cap=3</text>
+  </g>
+</svg>

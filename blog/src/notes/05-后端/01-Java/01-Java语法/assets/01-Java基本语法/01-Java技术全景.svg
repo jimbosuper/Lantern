@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<rect x="40" y="36" width="390" height="264" rx="16" fill="#f7fef9" fill-opacity="1" stroke="#86efac" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="58" y="64" font-size="14" font-weight="700" fill="#475569" text-anchor="start" opacity="1">语言核心</text>
+<rect x="460" y="36" width="360" height="264" rx="16" fill="#f7fbff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="478" y="64" font-size="14" font-weight="700" fill="#475569" text-anchor="start" opacity="1">运行底座</text>
+<rect x="850" y="36" width="390" height="264" rx="16" fill="#fffdf5" fill-opacity="1" stroke="#fcd34d" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="868" y="64" font-size="14" font-weight="700" fill="#475569" text-anchor="start" opacity="1">工程交付</text>
+<rect x="70" y="96" width="150" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="145.0" y="122.94" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">语法基础</text>
+<text x="145.0" y="139.29" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">类型 控制流 方法</text>
+<rect x="250" y="96" width="150" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="325.0" y="122.94" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">面向对象</text>
+<text x="325.0" y="139.29" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">类 封装 继承 多态</text>
+<line x1="220" y1="125" x2="246" y2="125" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="70" y="196" width="150" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="145.0" y="222.94" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">集合与异常</text>
+<text x="145.0" y="239.29" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">List Map Exception</text>
+<rect x="250" y="196" width="150" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="325.0" y="222.94" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">IO 与并发</text>
+<text x="325.0" y="239.29" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">流 线程 异步</text>
+<line x1="145" y1="154" x2="145" y2="192" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="325" y1="154" x2="325" y2="192" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="220" y1="225" x2="246" y2="225" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="490" y="90" width="300" height="58" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="640.0" y="116.94" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">JDK 21 开发工具包</text>
+<text x="640.0" y="133.29" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">javac  java  jshell  jlink</text>
+<rect x="490" y="182" width="300" height="58" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="640.0" y="209.29" font-size="15" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">JVM</text>
+<text x="640.0" y="225.29" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">类加载  JIT  GC</text>
+<line x1="640" y1="148" x2="640" y2="178" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="650.0" y="167.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">编译与执行</text>
+<text x="640" y="276" font-size="11" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">一次编译为字节码，跨平台由 JVM 运行</text>
+<rect x="880" y="90" width="330" height="50" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="1045.0" y="113.9" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">工程构建</text>
+<text x="1045.0" y="127.85" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">Maven / Gradle 依赖与打包</text>
+<line x1="1045" y1="140" x2="1045" y2="160" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="880" y="162" width="330" height="50" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="1045.0" y="185.9" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">测试与质量</text>
+<text x="1045.0" y="199.85" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">JUnit 5  Mockito</text>
+<line x1="1045" y1="212" x2="1045" y2="232" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="880" y="234" width="330" height="48" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="1045.0" y="256.79" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">框架与数据访问</text>
+<text x="1045.0" y="270.14" font-size="10" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">Spring Boot  MyBatis  Redis  MQ</text>
+<rect x="40" y="340" width="1200" height="230" rx="16" fill="#f7fbff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="6 5"/>
+<text x="58" y="368" font-size="14" font-weight="700" fill="#475569" text-anchor="start" opacity="1">从源码到运行结果</text>
+<rect x="80" y="400" width="170" height="66" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="165.0" y="430.33" font-size="15" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">Hello.java</text>
+<text x="165.0" y="448.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">源文件</text>
+<line x1="250" y1="433" x2="306" y2="433" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="278.0" y="425.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">javac</text>
+<rect x="310" y="400" width="170" height="66" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="395.0" y="430.33" font-size="15" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">Hello.class</text>
+<text x="395.0" y="448.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">字节码</text>
+<line x1="480" y1="433" x2="536" y2="433" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="508.0" y="425.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">java</text>
+<rect x="540" y="400" width="190" height="66" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="635.0" y="430.33" font-size="15" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">JVM 启动</text>
+<text x="635.0" y="448.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">类加载 / 校验</text>
+<line x1="730" y1="433" x2="786" y2="433" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="758.0" y="425.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">执行</text>
+<rect x="790" y="400" width="190" height="66" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="885.0" y="429.97999999999996" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">解释执行 / JIT</text>
+<text x="885.0" y="448.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">字节码转本地代码</text>
+<line x1="980" y1="433" x2="1036" y2="433" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1040" y="400" width="160" height="66" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="1120.0" y="430.33" font-size="15" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">运行结果</text>
+<text x="1120.0" y="448.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">stdout / 服务</text>
+<text x="640" y="512" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">单文件 java Hello.java 可直接运行；生产项目通过构建工具打包并在服务器以 java -jar 或容器方式运行</text>
+<rect x="40" y="600" width="1200" height="64" rx="12" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="64" y="638" font-size="13" font-weight="400" fill="#475569" text-anchor="start" opacity="1">颜色图例：绿色 语言核心  ｜  蓝色 运行底座  ｜  橙色 工程与框架  ｜  灰色 范围外：Android、Kotlin、Scala、JVM 调优深度专题</text>
+  </g>
+</svg>

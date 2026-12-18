@@ -11,33 +11,15 @@ category: "04-前端"
 
 ## 一、事件循环
 
+![JavaScript异步与网络请求技术全景](./assets/03-JavaScript异步与网络请求/01-技术全景.svg)
+
 JavaScript 只有一个调用栈，同一时刻只执行一段代码。异步任务能「同时」推进，靠的是事件循环在栈空之后从队列里取下一个任务。所有关于 setTimeout 不准、Promise 先于定时器、页面卡顿的问题，都要回到这套调度规则上找原因。
 
 ### 1.1 调用栈与任务队列
 
 调用栈执行同步代码。遇到定时器、网络回调、用户事件，浏览器把回调登记到任务队列，等栈清空再取。一次取任务、执行、清空微任务、渲染，构成一轮循环。
 
-```mermaid
-flowchart TD
-  S["调用栈为空"] --> M{"微任务队列有任务"}
-  M -->|"有"| M1["取出并执行一个微任务"]
-  M1 --> M
-  M -->|"无"| R{"需要渲染"}
-  R -->|"是"| R1["样式 布局 绘制"]
-  R -->|"否"| T
-  R1 --> T{"宏任务队列有任务"}
-  T -->|"有"| T1["取出一个宏任务执行"]
-  T1 --> S
-  T -->|"无"| W["等待新任务"]
-  W --> S
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class S,W gray;
-  class M,M1 green;
-  class R,R1,T,T1 amber;
-```
+![调用栈与任务队列](./assets/03-JavaScript异步与网络请求/02-调用栈与任务队列.svg)
 
 关键顺序：每执行完一个宏任务，微任务队列必须清空，清空过程中新产生的微任务也在同一轮处理完；之后才轮到渲染和下一个宏任务。
 
@@ -151,20 +133,7 @@ then 1
 
 `then` 返回一个新的 Promise，值与它的回调返回值绑定：返回普通值时，新 Promise 以该值兑现；返回 Promise 时，新 Promise 跟随它的状态。
 
-```mermaid
-flowchart LR
-  P0["Promise pending"] -->|"resolve 1001"| P1["fulfilled"]
-  P1 --> T1["then 返回 order"]
-  T1 --> P2["新 Promise fulfilled"]
-  P2 --> T2["then 返回 items.length"]
-  T2 --> P3["新 Promise fulfilled 3"]
-  P3 --> T3["then 打印"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class P0,P1 blue;
-  class P2,P3,T1,T2,T3 green;
-```
+![Promise 状态与链式调用](./assets/03-JavaScript异步与网络请求/03-Promise-状态与链式调用.svg)
 
 ```js
 fetch('/api/orders/1001')
@@ -563,6 +532,8 @@ console.log(list.length)
 
 ## 五、案例实践
 
+![JavaScript异步与网络请求案例执行流程](./assets/03-JavaScript异步与网络请求/05-案例执行流程.svg)
+
 ### 5.1 案例背景
 
 一个 B 端订单管理 SaaS，付费客户 620 家，客单价 3.87 万元/年（示例）。订单详情页首屏要展示五块数据：订单主信息、商品明细、客户信息、退款记录、审批流。
@@ -585,26 +556,7 @@ console.log(list.length)
 
 请求分成两段：主单先发，拿到结果后其余四块并行。
 
-```mermaid
-flowchart LR
-  S["进入订单详情"] --> O["GET /orders/1001"]
-  O --> I["GET /orders/1001/items"]
-  O --> C["GET /customers/C-88"]
-  O --> R["GET /orders/1001/refunds"]
-  O --> A["GET /orders/1001/approval"]
-  I --> V["渲染 明细区块"]
-  C --> V2["渲染 客户区块"]
-  R --> V3["渲染 退款区块"]
-  A --> V4["渲染 审批区块"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class S gray;
-  class O amber;
-  class I,C,R,A blue;
-  class V,V2,V3,V4 green;
-```
+![案例实操](./assets/03-JavaScript异步与网络请求/04-案例实操.svg)
 
 第二步，落地为结果提取、聚合、挂载三层。
 

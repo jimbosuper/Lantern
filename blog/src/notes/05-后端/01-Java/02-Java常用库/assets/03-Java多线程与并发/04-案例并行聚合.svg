@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="500" viewBox="0 0 1160 500" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="40" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">并行聚合订单详情流程</text>
+<rect x="50" y="110" width="210" height="64" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="155.0" y="138.87" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">OrderDetailService</text>
+<text x="155.0" y="157.37" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">请求订单详情</text>
+<line x1="260" y1="142" x2="326" y2="142" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="293.0" y="134.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">异步提交</text>
+<rect x="330" y="70" width="240" height="62" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="450.0" y="98.11" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">用户查询</text>
+<text x="450.0" y="116.00999999999999" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">supplyAsync -&gt; user</text>
+<rect x="330" y="170" width="240" height="62" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="450.0" y="198.11" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">订单查询</text>
+<text x="450.0" y="216.01" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">supplyAsync -&gt; order</text>
+<rect x="330" y="270" width="240" height="62" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="450.0" y="298.11" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">物流查询</text>
+<text x="450.0" y="316.01000000000005" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">supplyAsync -&gt; logistics</text>
+<path d="M 260 142 C 292 142, 292 101, 326 101" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#arrow-blue)"/>
+<line x1="260" y1="145" x2="326" y2="198" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="260" y1="150" x2="326" y2="298" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="570" y1="240" x2="636" y2="240" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="603.0" y="232.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">allOf 等待全部完成</text>
+<rect x="640" y="200" width="230" height="80" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="755.0" y="234.95000000000002" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">CompletableFuture.allOf</text>
+<text x="755.0" y="257.9" font-size="10" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">汇总 user/order/logistics</text>
+<line x1="870" y1="240" x2="926" y2="240" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="898.0" y="232.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">thenApply</text>
+<rect x="930" y="190" width="190" height="60" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="1025.0" y="217.35000000000002" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">组合详情结果</text>
+<text x="1025.0" y="234.65" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">返回字符串</text>
+<line x1="1020" y1="250" x2="1020" y2="306" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="1030.0" y="282.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">超时/异常</text>
+<rect x="880" y="310" width="300" height="64" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="1030.0" y="338.87" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">orTimeout + exceptionally</text>
+<text x="1030.0" y="357.02" font-size="10" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">2 秒超时  失败返回降级详情</text>
+<text x="580" y="436" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">三个查询并行执行；使用业务线程池；超时与降级保证接口始终有返回</text>
+  </g>
+</svg>

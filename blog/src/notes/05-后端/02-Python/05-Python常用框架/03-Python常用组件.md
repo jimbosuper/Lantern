@@ -11,6 +11,8 @@ category: "05-后端"
 
 ## 一、组件的取舍原则
 
+![Python常用组件技术全景](./assets/03-Python常用组件/01-技术全景.svg)
+
 组件只在“业务已经需要、运维承担得起”时引入；每加一个中间件，就多一套连接、监控、备份和故障处理。
 
 判断顺序是：先用标准库和数据库解决，再考虑单机组件，最后才上分布式中间件。缓存、队列、对象存储都不是“架构标配”，没有对应问题就不引入。
@@ -23,26 +25,7 @@ category: "05-后端"
 | 日志 | stdout JSON | 需要检索时接 Loki/ES |
 | 配置 | 环境变量 | 配置项多、需要校验 |
 
-```mermaid
-graph LR
-  API[FastAPI] --> LOG[结构化日志]
-  API --> CFG[配置]
-  API --> REDIS[(Redis 缓存)]
-  API --> MQ[(Redis Broker)]
-  MQ --> W[Celery Worker]
-  W --> S3[(MinIO / S3)]
-  API --> HC[健康检查]
-  HC --> REDIS
-  HC --> S3
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class API,CFG blue;
-  class LOG,HC green;
-  class REDIS,MQ amber;
-  class W,S3 gray;
-```
+![一、组件的取舍原则](./assets/03-Python常用组件/02-一-组件的取舍原则.svg)
 
 ### 1.1 托管与自建
 
@@ -64,6 +47,7 @@ graph LR
 | Celery | 5.5+ | 5.7 已验证 |
 | boto3 | 1.35+ | S3 兼容接口 |
 | pydantic-settings | 2.6+ | 配置校验 |
+| prometheus-client | 0.21+ | `/metrics` 指标暴露 |
 
 > 边界：组件版本要跟托管服务的能力匹配。云 Redis 往往滞后于开源版本，按云厂商支持的版本写基线，不要照搬最新特性。
 
@@ -217,26 +201,49 @@ def configure_logging(level: str = "INFO") -> None:
     root.setLevel(level.upper())
 ```
 
-### 3.2 请求 ID 中间件
+### 3.2 请求 ID 与访问日志中间件
+
+访问日志和业务日志分开：访问日志一行一请求，记录方法、路由模板、状态码和耗时，供网关/ELK 统计；业务日志记录发生了什么业务事件。
 
 ```python
+import logging
+import time
 from uuid import uuid4
 
 from fastapi import FastAPI, Request
 
 app = FastAPI()
+access_logger = logging.getLogger("app.access")
 
 
 @app.middleware("http")
 async def request_context(request: Request, call_next):
     request_id = request.headers.get("X-Request-ID", uuid4().hex)
+    request.state.request_id = request_id
     token = request_id_var.set(request_id)
+    started = time.perf_counter()
+    status = 500
     try:
         response = await call_next(request)
+        status = response.status_code
+        response.headers["X-Request-ID"] = request_id
+        return response
     finally:
+        duration_ms = round((time.perf_counter() - started) * 1000, 2)
+        access_logger.info(
+            "http_access",
+            extra={
+                "method": request.method,
+                "path": request.url.path,
+                "status": status,
+                "duration_ms": duration_ms,
+            },
+        )
         request_id_var.reset(token)             # 请求结束必须还原，线程复用时不串号
-    response.headers["X-Request-ID"] = request_id
-    return response
+```
+
+```text
+{"ts":"2026-11-13T03:12:44.512Z","level":"INFO","logger":"app.access","msg":"http_access","request_id":"8f2c...","method":"GET","path":"/products/42","status":200,"duration_ms":12.4}
 ```
 
 ### 3.3 业务日志
@@ -263,7 +270,52 @@ async def read_product(product_id: int):
 | `msg` | 事件名 | 用 `order_created` 而不是长句 |
 | `exc` | 堆栈 | 只在异常日志出现 |
 
-> 边界：不要记录密码、令牌、完整身份证、银行卡。需要排查时记录哈希前缀或脱敏后的尾号。
+### 3.4 Prometheus 指标与 OpenTelemetry 追踪
+
+日志回答“这一次请求发生了什么”，指标回答“整体错误率和延迟是否异常”，链路回答“慢在哪个服务”。三者用同一个 `request_id`/`trace_id` 串起来。
+
+```bash
+uv add prometheus-client
+```
+
+```python
+from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_latest
+from starlette.responses import Response
+
+REQUESTS = Counter(
+    "http_requests_total", "HTTP requests", ["method", "route", "status"]
+)
+LATENCY = Histogram(
+    "http_request_duration_seconds", "HTTP latency", ["method", "route"]
+)
+
+
+@app.middleware("http")
+async def metrics_middleware(request: Request, call_next):
+    started = time.perf_counter()
+    response = await call_next(request)
+    route = request.scope.get("route")
+    route_path = getattr(route, "path", "unmatched")   # 用路由模板，避免把 /products/42 当维度
+    REQUESTS.labels(request.method, route_path, str(response.status_code)).inc()
+    LATENCY.labels(request.method, route_path).observe(time.perf_counter() - started)
+    return response
+
+
+@app.get("/metrics", include_in_schema=False)
+def metrics() -> Response:
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+```
+
+接入 OpenTelemetry 时，在启动命令前用自动插桩，不再手写 span：
+
+```bash
+uv add opentelemetry-distro opentelemetry-exporter-otlp
+uv run opentelemetry-instrument uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+自动插桩会读取 `OTEL_EXPORTER_OTLP_ENDPOINT`，从 `traceparent` 生成 trace，并给 FastAPI 路由打 span；日志里把当前 span 的 `trace_id` 写进 JSON，Loki/ELK 就能从一条错误日志跳到完整调用链。
+
+> 边界：不要把原始 URL 里的 ID 当作指标标签，否则时间序列会爆炸；`/metrics` 端点不要裸露在公网，至少放在内网或加鉴权；不要记录密码、令牌、完整身份证、银行卡。需要排查时记录哈希前缀或脱敏后的尾号。
 
 ## 四、Redis 缓存
 
@@ -611,6 +663,8 @@ readiness 失败时不要重启 Pod：Redis 抖动导致重启会放大故障。
 - 每个组件有超时、重试上限和熔断，不允许无限等待。
 
 ## 九、最佳实践案例
+
+![Python常用组件案例执行流程](./assets/03-Python常用组件/03-案例执行流程.svg)
 
 ### 9.1 案例背景
 

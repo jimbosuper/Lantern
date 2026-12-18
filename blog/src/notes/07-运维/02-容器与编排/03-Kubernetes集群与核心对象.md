@@ -26,37 +26,7 @@ Kubernetes 是容器的调度与控制系统，只做三件事：把 Pod 放到�
 
 集群由控制面（Control Plane）和工作节点（Node）两部分组成，前者存状态、做决策，后者跑容器。
 
-```mermaid
-graph TD
-  KUBECTL[kubectl / CI] --> API[kube-apiserver]
-  subgraph CP[控制面]
-    API
-    ETCD[(etcd)]
-    SCH[kube-scheduler]
-    CM[kube-controller-manager]
-  end
-  subgraph W1[工作节点]
-    KL[kubelet]
-    CRT[containerd]
-    KP[kube-proxy]
-    POD[业务 Pod]
-  end
-  API <--> ETCD
-  SCH --> API
-  CM --> API
-  KL --> API
-  KL --> CRT
-  CRT --> POD
-  KP --> API
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class API,SCH,CM,KL blue;
-  class ETCD,POD green;
-  class KUBECTL,KP gray;
-  class CRT amber;
-```
+![控制面与工作节点](./assets/03-Kubernetes集群与核心对象/02-控制面与工作节点.svg)
 
 各组件的职责与失效表现：
 
@@ -76,23 +46,7 @@ graph TD
 
 理解这条链路，等于拿到了排障地图：任何一步失败，现象都不一样。
 
-```mermaid
-sequenceDiagram
-  participant U as kubectl
-  participant A as kube-apiserver
-  participant E as etcd
-  participant C as controller-manager
-  participant S as scheduler
-  participant K as kubelet
-  U->>A: apply Deployment（认证、鉴权、准入）
-  A->>E: 写入对象，返回已接受
-  C->>A: watch 到新对象，创建 ReplicaSet
-  C->>A: ReplicaSet 创建 Pod（无节点）
-  S->>A: watch 到未调度 Pod，写入 nodeName
-  K->>A: watch 到属于本节点的 Pod
-  K->>K: 调 containerd 拉镜像、起容器
-  K->>A: 回报 Pod status 与 conditions
-```
+![一次 kubectl apply 的完整链路](./assets/03-Kubernetes集群与核心对象/03-一次-kubectl-apply-的完整.svg)
 
 几个容易忽略的细节：
 
@@ -455,6 +409,8 @@ kubectl cluster-info --context kind-dev
 - `kubeadm certs check-expiration` 显示剩余时间大于 90 天。
 
 ## 三、kubectl 与声明式对象模型
+
+![Kubernetes集群与核心对象技术全景](./assets/03-Kubernetes集群与核心对象/01-技术全景.svg)
 
 Kubernetes 的一切都是对象：期望状态写在 `spec`，实际状态写在 `status`，控制器不断把后者拉向前者。理解这一点，就不会用“重启服务”的思维去运维集群。
 
@@ -909,19 +865,7 @@ headless Service（`clusterIP: None`）不分配虚拟 IP，DNS 直接返回所�
 
 Service 的虚拟 IP 不是真实网卡地址，靠节点上的规则把访问重定向到 Pod。
 
-```mermaid
-graph LR
-  C[客户端 Pod] -->|访问 10.96.0.10:80| R[节点 iptables/IPVS 规则]
-  R -->|DNAT 到就绪端点| P1[Pod 10.244.1.37]
-  R -->|按概率分摊| P2[Pod 10.244.2.19]
-  R -->|无就绪端点则拒绝| D[REJECT]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class C,R blue;
-  class P1,P2 green;
-  class D gray;
-```
+![转发实现与 kube-proxy](./assets/03-Kubernetes集群与核心对象/04-转发实现与-kube-proxy.svg)
 
 三种模式的区别：
 
@@ -1417,6 +1361,8 @@ df -h /var/lib/kubelet /var/lib/containerd
 `DiskPressure` 会先把节点标记不可调度再驱逐 Pod；`PLEG is not healthy` 多半是容器运行时卡住，重启 containerd 前先确认没有正在拉取的大镜像。
 
 ## 十一、最佳实践案例
+
+![Kubernetes集群与核心对象案例执行流程](./assets/03-Kubernetes集群与核心对象/05-案例执行流程.svg)
 
 ### 11.1 案例背景
 

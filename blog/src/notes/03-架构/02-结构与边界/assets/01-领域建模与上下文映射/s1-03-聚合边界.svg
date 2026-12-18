@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="380" viewBox="0 0 1040 380" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">聚合边界与跨聚合一致性</text>
+<rect x="80" y="96" width="360" height="110" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="260.0" y="142.70000000000002" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">订单聚合</text>
+<text x="260.0" y="175.0" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">Order + OrderItem 强一致</text>
+<rect x="600" y="96" width="360" height="110" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="780.0" y="142.70000000000002" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">库存聚合</text>
+<text x="780.0" y="175.0" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">Inventory 强一致 原子扣减</text>
+<rect x="330" y="256" width="380" height="64" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="520.0" y="285.21999999999997" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">跨聚合事件与补偿</text>
+<text x="520.0" y="303.71999999999997" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">订单已支付 库存预占</text>
+<line x1="260" y1="206" x2="440" y2="252" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="350.0" y="221.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">事件</text>
+<line x1="780" y1="206" x2="600" y2="252" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="690.0" y="221.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">预占/释放</text>
+  </g>
+</svg>

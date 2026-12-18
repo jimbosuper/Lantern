@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="440" viewBox="0 0 1120 440" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<rect x="435.0" y="24" width="250" height="68" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="560.0" y="62.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">界面排版系统</text>
+<rect x="36.0" y="130" width="153.0" height="68" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="112.5" y="160.39000000000001" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">字体栈</text>
+<text x="112.5" y="180.09" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">中文 英文 等宽</text>
+<rect x="215.0" y="130" width="153.0" height="68" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="291.5" y="160.39000000000001" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">字号阶梯</text>
+<text x="291.5" y="180.09" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">展示 标题 正文 辅助</text>
+<rect x="394.0" y="130" width="153.0" height="68" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="470.5" y="160.39000000000001" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">字重与行高</text>
+<text x="470.5" y="180.09" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">层级与可读性</text>
+<rect x="573.0" y="130" width="153.0" height="68" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="649.5" y="160.39000000000001" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">行长与对齐</text>
+<text x="649.5" y="180.09" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">容器宽度与断行</text>
+<rect x="752.0" y="130" width="153.0" height="68" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="828.5" y="160.39000000000001" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">段落与间距</text>
+<text x="828.5" y="180.09" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">分组与留白</text>
+<rect x="931.0" y="130" width="153.0" height="68" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="1007.5" y="160.39000000000001" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">特殊内容</text>
+<text x="1007.5" y="180.09" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">数字 金额 代码 链接</text>
+<rect x="435.0" y="236" width="250" height="68" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="560.0" y="266.39" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">可读性与层级</text>
+<text x="560.0" y="286.09000000000003" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">扫读快 长时间不累</text>
+<rect x="435.0" y="342" width="250" height="68" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="560.0" y="372.39" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">跨端与无障碍验证</text>
+<text x="560.0" y="392.09000000000003" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">移动 缩放 对比度</text>
+<line x1="560.0" y1="92" x2="112.5" y2="130" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="560.0" y1="92" x2="291.5" y2="130" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="560.0" y1="92" x2="470.5" y2="130" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="560.0" y1="92" x2="649.5" y2="130" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="560.0" y1="92" x2="828.5" y2="130" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="560.0" y1="92" x2="1007.5" y2="130" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="112.5" y1="198" x2="560.0" y2="236" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="291.5" y1="198" x2="560.0" y2="236" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="470.5" y1="198" x2="560.0" y2="236" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="649.5" y1="198" x2="560.0" y2="236" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="828.5" y1="198" x2="560.0" y2="236" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="1007.5" y1="198" x2="560.0" y2="236" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="560.0" y1="304" x2="560.0" y2="342" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  </g>
+</svg>

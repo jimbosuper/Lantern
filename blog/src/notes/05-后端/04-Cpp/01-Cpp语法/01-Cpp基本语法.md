@@ -11,24 +11,11 @@ category: "05-后端"
 
 ## 一、C++ 的编译与运行模型
 
+![C++基本语法技术全景](./assets/01-Cpp基本语法/01-技术全景.svg)
+
 C++ 源码不是直接交给编译器，而是先经过预处理、编译、汇编，再由链接器把多个目标文件和库合成可执行文件。每一步的产物和错误类型都不同。
 
-```mermaid
-graph LR
-  H[.hpp 头文件] -->|预处理 #include| TU[翻译单元 .cpp]
-  TU -->|编译| OBJ[.o / .obj]
-  OBJ -->|链接| BIN[可执行文件]
-  LIB[静态库 .a / 动态库 .so] --> LINK[链接器]
-  LINK --> BIN
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class H,TU blue;
-  class OBJ,LINK amber;
-  class BIN green;
-  class LIB gray;
-```
+![一、C++ 的编译与运行模型](./assets/01-Cpp基本语法/02-一-C-的编译与运行模型.svg)
 
 四个阶段对应四类问题：
 
@@ -322,7 +309,7 @@ int main() {
 }
 ```
 
-有符号溢出是 UB，编译器可以假设“不会发生”，从而删掉溢出检查。需要环绕语义时用无符号；需要检测溢出时用 `__builtin_add_overflow`（GCC/Clang）或 C++23 的 `std::add_overflow`。
+有符号溢出是 UB，编译器可以假设“不会发生”，从而删掉溢出检查。需要环绕语义时用无符号；需要检测溢出时用 `__builtin_add_overflow`（GCC/Clang）或 C++26 的 `std::add_overflow`。
 
 ### 3.5 std::string 与 std::string_view
 
@@ -1001,6 +988,8 @@ lldb ./sales
 > 边界：ASan 只能发现实际执行到的错误；分支没跑到，问题仍可能存在。发布版至少跑一轮 UBSan 和单元测试，不要只依赖“本地没崩”。
 
 ## 九、最佳实践案例
+
+![C++基本语法案例执行流程](./assets/01-Cpp基本语法/03-案例执行流程.svg)
 
 ### 9.1 案例背景
 

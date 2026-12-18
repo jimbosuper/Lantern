@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="390" viewBox="0 0 1040 390" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<rect x="30" y="20" width="980" height="340" rx="14" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="56" y="58" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">桌面与移动端排版适配</text>
+<rect x="60" y="84" width="430" height="230" rx="10" fill="#ffffff" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="84" y="116" font-size="14" font-weight="600" fill="#1e40af" text-anchor="start" opacity="1">桌面端</text>
+<text x="84" y="160" font-size="24" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">页面标题 28–32px / 700</text>
+<text x="84" y="198" font-size="15" font-weight="400" fill="#334155" text-anchor="start" opacity="1">正文 15–16px / 400 / 行高 1.65</text>
+<text x="84" y="230" font-size="13" font-weight="400" fill="#475569" text-anchor="start" opacity="1">行长 60–75 字符；容器限制最大宽度</text>
+<text x="84" y="262" font-size="13" font-weight="400" fill="#475569" text-anchor="start" opacity="1">标题单行，信息密度适中</text>
+<rect x="570" y="84" width="270" height="230" rx="16" fill="#ffffff" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="590" y="116" font-size="14" font-weight="600" fill="#166534" text-anchor="start" opacity="1">移动端</text>
+<text x="590" y="154" font-size="20" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">页面标题 24px</text>
+<text x="590" y="188" font-size="15" font-weight="400" fill="#334155" text-anchor="start" opacity="1">正文 15–16px</text>
+<text x="590" y="214" font-size="14" font-weight="400" fill="#334155" text-anchor="start" opacity="1">行高 1.7</text>
+<text x="590" y="240" font-size="13" font-weight="400" fill="#475569" text-anchor="start" opacity="1">行长 35–45 字符</text>
+<text x="590" y="272" font-size="12" font-weight="400" fill="#475569" text-anchor="start" opacity="1">标题允许两行，正文不缩小</text>
+<line x1="510" y1="196" x2="560" y2="196" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<text x="535.0" y="188.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">重排</text>
+  </g>
+</svg>

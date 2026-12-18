@@ -11,6 +11,8 @@ category: "04-前端"
 
 ## 一、类型基础
 
+![TypeScript类型系统与工程实践技术全景](./assets/04-TypeScript类型系统与工程实践/01-技术全景.svg)
+
 TypeScript 的类型只存在于编译期。`tsc` 把类型标注擦除，产出普通 JavaScript，运行时拿不到任何类型信息，也不会因为类型不对而抛错。这条前提决定了后面所有判断：类型能拦住写错的代码，拦不住跑错的数据。
 
 ### 1.1 类型擦除
@@ -589,27 +591,7 @@ Found 1 error in src/domain/order.ts:42
 
 整条链路的分工：
 
-```mermaid
-flowchart LR
-  A["src/*.ts"] --> B["tsc 或 vue-tsc"]
-  A --> C["esbuild 转译"]
-  B -->|"类型错误"| D["构建失败"]
-  B -->|"通过"| E["无产物 noEmit"]
-  C --> F["ESM 代码"]
-  F --> G["Rollup 打包"]
-  G --> H["dist 产物"]
-  E --> I["CI 门禁"]
-  H --> J["部署"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A amber;
-  class B,E gray;
-  class C,G green;
-  class D,I blue;
-  class H,J blue;
-```
+![与构建工具集成](./assets/04-TypeScript类型系统与工程实践/02-与构建工具集成.svg)
 
 CI 里单独跑 `typecheck` 有三个好处：失败信息独立、可以并行、本地 `vite dev` 不受影响。`vue-tsc` 与 `tsc` 的差别只在 `.vue` 文件，纯 TS 项目用 `tsc` 更快。
 
@@ -621,6 +603,8 @@ CI 里单独跑 `typecheck` 有三个好处：失败信息独立、可以并行�
 - 类型覆盖率不是 100% 就等于安全，`as` 与 `any` 会让覆盖率数字失真，需要配合 lint 规则限制。
 
 ## 五、案例实践
+
+![TypeScript类型系统与工程实践案例执行流程](./assets/04-TypeScript类型系统与工程实践/04-案例执行流程.svg)
 
 ### 5.1 案例背景
 
@@ -755,23 +739,7 @@ export async function fetchOrder(id: string): Promise<Order> {
 
 状态迁移的完整形状：
 
-```mermaid
-stateDiagram-v2
-  state "N1 待支付" as N1
-  state "N2 已支付" as N2
-  state "N3 已发货" as N3
-  state "N4 已完成" as N4
-  state "N5 已关闭" as N5
-  [*] --> N1
-  N1 --> N2: "支付成功"
-  N1 --> N5: "超时关闭"
-  N2 --> N3: "发货"
-  N2 --> N5: "整单退款"
-  N3 --> N4: "确认收货"
-  N3 --> N5: "拒收退款"
-  N4 --> N5: "售后退款"
-  N5 --> [*]
-```
+![案例实操](./assets/04-TypeScript类型系统与工程实践/03-案例实操.svg)
 
 改动集中在五个文件：
 

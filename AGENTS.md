@@ -45,7 +45,7 @@ Lantern全栈博客/     # Git 仓库根（本地名；远端仓库仍是 studyn
       │  ├─ public/project-assets/  # proto.html / arch.html / topo.html（sync:project 拷入）
       │  └─ public/workflow/        # ai-sdlc.html 交互总图（sync:workflow 拷入）
       ├─ index.md     # 首页（10 个方向的 feature 卡片）
-      ├─ notes/       # 全栈笔记（同步产物，10 方向 254 篇）
+      ├─ notes/       # 全栈笔记（同步产物，10 方向 240 篇）
       ├─ workflow/    # Agent 工作流（同步产物，00-导读 + 01–06 + 首页）
       ├─ projects/    # 全栈项目：00-内容导读 + 01-Lantern全栈博客（七个角色目录由 sync:project 生成）
       ├─ methods/     # 学习方法（手写，目录 + 8 个模型入口）
@@ -80,11 +80,13 @@ NOTES_SRC=/path/to/fullstack-notes WORKFLOW_SRC=/path/to/fullstack-workflow npm 
 `scripts/sync-content.mjs` 是唯一入口，它做四件事：
 
 1. **复制**：`fullstack-notes` → `src/notes/`；`fullstack-workflow/backup-docs` → `src/workflow/`；`fullstack-workflow/skills/fullstack-workflow/references` → `docs/99-模板文档/`（`project-layout.md` + `questioning.md` + `doc-templates/*.md`）
-2. **改名**：路径里的 `C++` 改成 `Cpp`。VuePress 会把 `+` 转义成 `_`，不改 `/notes/` 目录页那条链接会 404
+2. **改名**：路径里的 `C++` 改成 `Cpp`，正文链接目标里的 `C++` 同步改。VuePress 会把 `+` 转义成 `_`，不改 `/notes/` 目录页那条链接会 404
 3. **修补**：三种源库写法会让 Vue 编译失败或渲染残缺，同步时自动处理
    - 标题带 `01-` 序号 → 去掉序号（页面标题不该带编号）
    - 行内代码里的 `${{ github.sha }}` → 包 `<span v-pre>`，否则 Vue 当插值，抛 TypeError 让整页内容残缺
    - 源库 README → `notes/00-导读.md`；无 H1 的页面补 `title`
+   - 图片与跨篇链接路径里的空格 → `%20`，否则 Markdown 在空格处截断，图片不显示、链接失效
+   - `学习笔记撰写逻辑.md` 是源库写作规范，不发布；工作流根目录交互总图 → `public/workflow/ai-sdlc.html` 与 `src/workflow/assets/ai-sdlc-overview.png`
 4. **校验**：扫全站 Markdown 的跨篇链接与图片引用，断链或缺图直接报出来，退出码非 0
 
 **两条线同源、同时跟进：** `blog/src/workflow/` 发布 `fullstack-workflow/backup-docs` 的 7 份（当前 v2.3.0）；`docs/99-模板文档/` 复制 `skills/fullstack-workflow/references` 的规范与 8 份产物模板。两者由同一次 `npm run sync` 更新。
@@ -101,7 +103,7 @@ npm run sync
 - 目录与文件名保留数字前缀：`00-计算机基础`、`01-数据结构`、`01-绪论`。排序依赖这些前缀
 - `05-后端` 比其他方向多一层：`语言 / 语法 | 常用库 | 工程化 | 数据库 | 常用框架 | 微服务 / 篇`。侧边栏与目录页都支持三层
 - 图片放在章节同级的 `assets/`，用 `./assets/xxx.png` 引用。**不要放在笔记同目录**，源库统一在章节层
-- 路径含中文，链接一律用相对路径，不手写 URL 编码
+- 路径含中文，链接一律用相对路径，不手写 URL 编码；路径带空格保持原样，同步脚本会编码成 `%20`
 - 每个文件第一行是一个 `# 标题`，不带数字序号
 - 正文里的 `${{ … }}`（GitHub Actions 表达式）必须写进行内代码，同步脚本会加保护；写成裸文本会破坏构建
 - 结构性关系用 Mermaid 内联（` ```mermaid `），不额外生成图片
@@ -135,7 +137,7 @@ blog/.wrangler/
 - 仓库分支：`master`
 - Cloudflare Pages：Root directory `blog`，构建命令 `npm run build`（线上没有源仓库，只构建已提交内容），输出 `src/.vuepress/dist`
 - 推送 `master` 即自动部署，不需要 GitHub Actions
-- 构建产物体积：当前 405 页、1,899 个文件、238 MB，Cloudflare 上限是 20,000 文件 / 单文件 25 MiB，还有余量
+- 构建产物体积：当前 377 页、2,424 个文件、239 MB，Cloudflare 上限是 20,000 文件 / 单文件 25 MiB，还有余量
 - 新增内容后**必须把同步产物一起提交**，否则线上还是旧内容
 - 旧链接重定向写在 `blog/src/.vuepress/public/_redirects`（Cloudflare Pages 读取），随构建产物上线
 
@@ -144,7 +146,7 @@ blog/.wrangler/
 - 改内容：去源仓库改，回来跑 `npm run sync`，再提交同步产物
 - 改项目文档：改 `<仓库根>/docs/`，回来跑 `npm run sync:project`，再提交 `src/projects/01-Lantern全栈博客` 的七个角色目录与 `public/project-assets/`；**`00-项目介绍`、`index.md`、`projects/README.md` 是手写，脚本不碰**
 - 改站点：直接改 `blog/src/.vuepress/` 或 `blog/scripts/`
-- 修改配置或布局后至少跑一次 `npm run build`，确认 405 页全部渲染、无 Vue 编译报错
+- 修改配置或布局后至少跑一次 `npm run build`，确认 377 页全部渲染、无 Vue 编译报错
 - 提交信息用「类型: 说明」格式，例如 `feat: 接入全栈笔记 v3`、`docs: 更新部署说明`
 
 ## 文档口径

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="380" viewBox="0 0 1160 380" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">一、所有权模型</text>
+<line x1="403.0" y1="133.0" x2="481.0" y2="133.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="679.0" y1="133.0" x2="757.0" y2="133.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 679.0 133.0 C 714.1 133.0, 721.9 219.0, 757.0 219.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="403.0" y1="219.0" x2="481.0" y2="219.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="205.0" y="104.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="304.0" y="137.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">let s = String::from(hi)</text>
+<rect x="481.0" y="104.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="580.0" y="128.5" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">栈: s</text>
+<text x="580.0" y="145.89999999999998" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">ptr / len / cap</text>
+<rect x="757.0" y="104.0" width="198" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="856.0" y="137.2" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">堆: h i</text>
+<rect x="757.0" y="190.0" width="198" height="58" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="856.0" y="223.2" font-size="12" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">drop: 释放堆内存</text>
+<rect x="205.0" y="190.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="304.0" y="223.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">let n = 42</text>
+<rect x="481.0" y="190.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="580.0" y="214.5" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">栈: n = 42</text>
+<text x="580.0" y="231.9" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">直接复制</text>
+<rect x="688.02" y="111.0" width="59.96" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="718.0" y="124.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">ptr 指向</text>
+<rect x="683.95" y="154.0" width="68.1" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="718.0" y="167.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">离开作用域</text>
+  </g>
+</svg>

@@ -5,34 +5,17 @@ category: "05-后端"
 
 # Redis缓存
 
-> 这篇从 Redis 的单线程内存模型讲起，经过安装配置、数据类型与底层编码、key 与过期管理、内存淘汰、RDB/AOF 持久化、缓存模式与一致性、分布式锁，最后落到上线检查、现场排障和一个"商品详情页从数据库直查改成 Redis 旁路缓存"的完整演练。
+> 这篇从 Redis 的单线程内存模型讲起，经过安装配置、数据类型与底层编码、key 与过期管理、内存淘汰、RDB/AOF 持久化、缓存模式与一致性、分布式锁、Pipeline/事务/Lua、高可用与集群部署，最后落到上线检查、现场排障和一个"商品详情页从数据库直查改成 Redis 旁路缓存"的完整演练。
 >
-> 学完能独立部署并加固一个 Redis 实例，按数据特征选对类型与编码，设计不会穿透、击穿、雪崩的缓存链路，写出不会误删别人锁的分布式锁，并在内存告警、bigkey、热 key、主从切换时按第一条命令定位。
+> 学完能独立部署并加固一个 Redis 实例，按数据特征选对类型与编码，设计不会穿透、击穿、雪崩的缓存链路，写出不会误删别人锁的分布式锁，正确使用 Pipeline/事务/Lua，并能在内存告警、bigkey、热 key、主从切换和集群重定向时按第一条命令定位。
 
 ## 一、定位与内存模型
 
+![Redis缓存技术全景](./assets/01-Redis缓存/01-技术全景.svg)
+
 Redis 是一个把数据放在内存里的键值数据库，所有命令在单线程里串行执行——这条设计决定了它的一切：单条命令天生原子、没有锁竞争、延迟稳定在微秒级，同时任何一条慢命令都会堵住所有客户端。
 
-```mermaid
-graph LR
-  A[应用客户端] --> B[连接与 IO 线程]
-  B --> C[命令队列]
-  C --> D[单线程命令执行]
-  D --> E[内存数据结构]
-  E --> F[过期 / 淘汰]
-  D --> G[AOF 缓冲]
-  G --> H[(appendonly 文件)]
-  D --> I[后台 bgsave fork]
-  I --> J[(dump.rdb)]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,B,C blue;
-  class D,E green;
-  class F amber;
-  class G,H,I,J gray;
-```
+![一、定位与内存模型](./assets/01-Redis缓存/02-一-定位与内存模型.svg)
 
 "单线程"指的是命令执行。Redis 6.0 起网络读写可以多线程（`io-threads`），7.x 默认仍是 1；真正要关心的不是 IO，而是执行线程上有没有 `KEYS *`、大 `HGETALL`、`DEL` 大 key 这类占住时间片的操作。
 
@@ -457,21 +440,7 @@ loading:0
 
 缓存与数据库的一致性问题，本质是"两个存储的写顺序"。工程上最稳的是**旁路缓存（cache-aside）：读时回填，写时先更新数据库、再删除缓存**。删而不是改，避免并发写导致旧值覆盖新值。
 
-```mermaid
-sequenceDiagram
-    participant App as 应用
-    participant R as Redis
-    participant D as 数据库
-    App->>R: GET product:1001
-    R-->>App: nil（未命中）
-    App->>D: SELECT ...
-    D-->>App: 行数据
-    App->>R: SET product:1001 json EX 600
-    App->>D: UPDATE product ...
-    D-->>App: OK
-    App->>R: DEL product:1001
-    Note over R,D: 先更库后删缓存，删失败进重试队列
-```
+![七、缓存模式与一致性](./assets/01-Redis缓存/03-七-缓存模式与一致性.svg)
 
 读路径的实现如下（片段：`db_query`、`db_tx`、`retry_queue` 是项目内的数据访问与重试封装，Redis 相关部分可直接运行）：
 
@@ -653,7 +622,139 @@ db.execute("UPDATE stock SET qty=qty-1, last_fence=%s WHERE id=%s AND last_fence
 
 > 边界：锁的 TTL 不能拍脑袋。先测 P99 执行时间，TTL 取 3–5 倍，并配合看门狗。不要用 `KEYS lock:*` 清理锁，会误删正在使用的锁；让 TTL 自然过期。
 
-## 九、上线检查与排障
+## 九、Pipeline、事务与 Lua
+
+缓存场景经常要一次读写多个 key，或做"读-判断-写"的原子操作。Pipeline 解决网络往返，事务/Lua 解决原子性，两者不是一回事。
+
+### 9.1 Pipeline：减少往返，不是原子操作
+
+```python
+# 一次发送 500 条命令，减少 500 次 RTT
+pipe = r.pipeline(transaction=False)
+for item in items[:500]:
+    pipe.set(f"product:{item['id']}", json.dumps(item), ex=600)
+results = pipe.execute()
+```
+
+- Pipeline 只是把命令打包成一批发送，服务端仍按顺序逐条执行，中间可能穿插其他客户端命令；
+- 结果顺序与命令入队顺序一致，单条命令出错不会阻止后面的命令执行，要检查返回值；
+- 每批控制在几百到一千条，避免一次构造超大 pipeline 占住 Redis 执行线程和客户端内存；
+- 集群模式下 pipeline 里的多个 key 可能被分发到不同节点，客户端库会拆分，不能假设跨 slot 原子。
+
+### 9.2 事务：MULTI/EXEC 与 WATCH
+
+```python
+from redis.exceptions import WatchError
+
+def deduct_stock(r, sku: str, qty: int) -> bool:
+    key = f"stock:{sku}"
+    with r.pipeline() as pipe:
+        while True:
+            try:
+                pipe.watch(key)                       # WATCH 后 key 被其他客户端修改则 EXEC 失败
+                current = int(pipe.get(key) or 0)
+                if current < qty:
+                    pipe.unwatch()
+                    return False
+                pipe.multi()
+                pipe.decrby(key, qty)
+                pipe.execute()
+                return True
+            except WatchError:
+                continue                              # 乐观锁冲突，重试
+```
+
+Redis 事务和关系库事务不同：`MULTI` 入队的语法错误会导致整个 `EXEC` 失败，但运行期错误（例如对字符串执行 `INCR`）不会回滚已经执行的命令，也不会自动重试；`WATCH` 是乐观锁，适合冲突不高的读改写。
+
+### 9.3 Lua：原子执行一段逻辑
+
+```python
+# 原子比较并删除锁，防止删掉别人的锁
+UNLOCK_SCRIPT = """
+if redis.call('get', KEYS[1]) == ARGV[1] then
+  return redis.call('del', KEYS[1])
+else
+  return 0
+end
+"""
+
+def unlock(key: str, token: str) -> bool:
+    return bool(r.eval(UNLOCK_SCRIPT, 1, key, token))
+```
+
+- Lua 在 Redis 单线程里整体执行，期间不会插入其他命令，适合"判断 + 修改"、原子解锁、限流；
+- 脚本要短小、避免循环大 key 或全量扫描，执行时间过长会阻塞所有请求，触发 `BUSY`；
+- 集群模式下 `KEYS` 必须落在同一 slot，多 key 要么用 hash tag，要么拆成多次调用；
+- 用 `register_script`/`EVALSHA` 复用脚本，减少传输；脚本抛出错误不会回滚已经执行的写命令，要自己保证幂等或前置校验。
+
+| 方案 | 原子性 | 失败回滚 | 适用 |
+|---|---|---|---|
+| Pipeline | 否 | 无 | 批量写入/读取、预热、降低 RTT |
+| MULTI/EXEC | 命令组原子执行（无并发插入） | 运行期错误不回滚 | 批量写、配合 WATCH 做乐观锁 |
+| WATCH | 乐观锁 | EXEC 失败可重试 | 冲突少的读改写 |
+| Lua | 是 | 业务自己保证 | 原子解锁、限流、库存预扣等短逻辑 |
+
+> 边界：Redis 事务不是数据库事务的替代品。扣库存、余额变更最终仍要落数据库事务/行锁；Redis 只做缓存预减或限流计数，并接受进程重启/主从切换可能丢数据的窗口。
+
+## 十、高可用与集群部署
+
+高可用按规模分三步：单机 → 主从 + Sentinel → Cluster。不要从单机一步跳到 Cluster：主从解决读扩展和故障切换，Cluster 解决容量与写入水平扩展。
+
+![十、高可用与集群部署](./assets/01-Redis缓存/04-十-高可用与集群部署.svg)
+
+### 10.1 主从复制
+
+```bash
+# 从库配置：指向主库，只读（默认 replica-read-only yes）
+redis-cli REPLICAOF 10.0.0.11 6379
+redis-cli INFO replication
+```
+
+复制过程是：首次全量同步（主库 fork/generate RDB + 增量缓冲），之后持续发送写命令流；复制是异步的，主库崩溃时未同步到从库的写会丢。`replication backlog` 太小会导致从库断线后重新全量同步，监控 `master_link_status`、`master_repl_offset` 与从库 `slave_repl_offset` 差值。
+
+```text
+role:slave
+master_host:10.0.0.11
+master_link_status:up
+slave_repl_offset:12884021
+```
+
+从库默认只读，读请求可以分散到多个从库，但刚写的 key 可能读不到；需要强一致的读走主库。主库可配置 `min-replicas-to-write 1` 与 `min-replicas-max-lag 10`，至少有一个足够新的从库才接受写，代价是主库故障时可能拒绝写。
+
+### 10.2 Sentinel：自动故障切换
+
+```bash
+# 三个 Sentinel 节点，每台一份 sentinel.conf
+sentinel monitor mymaster 10.0.0.11 6379 2
+sentinel down-after-milliseconds mymaster 5000
+sentinel failover-timeout mymaster 60000
+sentinel parallel-syncs mymaster 1
+redis-server /etc/redis/sentinel.conf --sentinel
+```
+
+Sentinel 建议部署 3 或 5 个奇数节点，`quorum=2` 表示至少 2 个哨兵认为主库下线才触发选举。客户端通过 Sentinel 查询 `mymaster` 的当前主地址，而不是写死 IP；故障切换后旧主恢复可能成为从库，需要有旧的写被截断的心理准备。哨兵本身也要多节点、独立部署，不能和业务进程混在一起。
+
+### 10.3 Cluster：分片、槽位与扩缩容
+
+```bash
+redis-cli --cluster create   10.0.0.21:6379 10.0.0.22:6379 10.0.0.23:6379   10.0.0.24:6379 10.0.0.25:6379 10.0.0.26:6379   --cluster-replicas 1
+redis-cli -p 6379 CLUSTER INFO
+redis-cli -p 6379 CLUSTER NODES
+```
+
+- 16384 个 slot 分给主节点，key 通过 `CRC16(key) % 16384` 路由；客户端收到 `MOVED`/`ASK` 重定向并缓存槽位；
+- 每个主节点至少一个从节点，主节点故障时从节点接管它负责的 slot；
+- 多 key 命令（`MGET`/`MSET`/Lua/事务）要求 key 在同 slot，用 hash tag `{user1001}:cart` 和 `{user1001}:profile` 把同一业务实体放到一起；
+- 扩容用 `redis-cli --cluster add-node` 加入节点，再 `--cluster reshard` 迁移 slot；迁移期间有 `ASK` 重定向，客户端要支持；迁移要限速，避免打满带宽；
+- 集群只支持 db 0，跨 slot 的 `SCAN`/`KEYS`/管道聚合要在客户端遍历所有主节点。
+
+### 10.4 备份与故障演练
+
+RDB/AOF 负责持久化，复制负责可用性，两者不能互相替代：从库是实时复制，误删也会同步；备份要独立保留 RDB/快照文件并定期恢复演练。切换前确认：主从复制追上、应用客户端支持 Sentinel/Cluster、读写切换后缓存命中率与错误率、旧主重新加入后的数据一致性。
+
+> 边界：Redis 主从复制是异步的，故障切换会丢掉未同步的写；`WAIT 1 1000` 可等待至少 1 个副本确认（最多 1 秒），7.4 的 `WAITAOF` 可等 AOF 落盘，但都会增加延迟。Cluster 不支持跨 slot 的多键命令和事务，`SELECT` 只有 db 0；迁移前先改掉跨 slot 用法并做客户端压测。
+
+## 十一、上线检查与排障
 
 上线前把六件事核对完，比出事后再查省一个通宵：
 
@@ -755,27 +856,17 @@ mem_fragmentation_ratio:1.21
 
 （示例。`-1` 占比高就要查是谁写的无 TTL key。）
 
-高可用按规模三步走：单机 → 主从 + 哨兵 → Cluster。
+## 十二、最佳实践案例
 
-| 形态 | 容量上限 | 切换 | 适用 |
-|---|---|---|---|
-| 单机 | 单机内存 | 无 | 开发、可重建缓存 |
-| 主从 + Sentinel | 单机内存 | 哨兵自动选主 | 中小生产 |
-| Cluster | 水平扩展 | 分片内自动切换 | 大容量、高吞吐 |
+![Redis缓存案例执行流程](./assets/01-Redis缓存/05-案例执行流程.svg)
 
-主从复制是异步的，故障切换会丢掉未同步的写；`WAIT 1 1000` 可以等待至少 1 个副本确认（最多 1 秒），7.4 的 `WAITAOF` 还能等 AOF 落盘。哨兵部署至少 3 个节点、奇数个，`quorum` 设为 2；Cluster 有 16384 个 slot，多键操作必须落在同一 slot，用 hash tag `{user1001}:cart` 强制同 slot。
-
-> 边界：Cluster 不支持跨 slot 的多键命令与事务，`MGET` 的 key 要同 tag；`SELECT` 只有 db 0。迁移到 Cluster 前先改掉所有跨 slot 用法，否则上线才发现。
-
-## 十、最佳实践案例
-
-### 10.1 案例背景
+### 12.1 案例背景
 
 一个自营商城的商品详情页，日活 40 万，峰值 QPS 约 6000，其中详情页占 70%。原架构是每次请求直查 MySQL：单行查询 3–8 ms，但热点商品把单表 QPS 打到 4000，数据库 CPU 长期 70%，大促前压测一过 8000 QPS 就出现慢查询堆积。团队决定加 Redis 做旁路缓存，约束是：不能改表结构、缓存失效时页面必须能降级、不能出现"缓存与库长期不一致"、变更窗口只有两个迭代。
 
 现状还有三个隐患：商品 ID 是自增的，爬虫遍历不存在的 ID 导致大量空查询；几个爆款商品的 TTL 都设成整 10 分钟，每晚 20:00 同时过期，数据库出现周期性尖峰；详情页有"库存"字段，团队想把库存也放进同一个缓存 key。
 
-### 10.2 案例实操
+### 12.2 案例实操
 
 第一步，容量估算，决定实例规格。单条详情 JSON 约 4 KB，热数据 20 万个商品，加 key 与对象开销按 1.3 倍算：`200000 × 4 KB × 1.3 ≈ 1.04 GB`。留一倍余量和 fork 空间，选 4 GB 实例、`maxmemory 3gb`。
 
@@ -913,7 +1004,7 @@ SET: 121951.22 requests per second, p50=1.247 msec
 
 上线后盯四个数：命中率、`evicted_keys`、慢日志、回源 QPS。命中率低于 90% 先查 TTL 与 key 设计，不要先加内存。
 
-### 10.3 案例结果
+### 12.3 案例结果
 
 | 指标 | 改造前 | 改造后（示例） |
 |---|---|---|

@@ -11,6 +11,8 @@ category: "07-运维"
 
 ## 一、Pod 网络模型与 CNI
 
+![Kubernetes网络存储与调度技术全景](./assets/04-Kubernetes网络存储与调度/01-技术全景.svg)
+
 Kubernetes 对网络只提四条要求：每个 Pod 有独立 IP；所有 Pod 之间可以直接通信，不做 NAT；节点与 Pod 之间可以直接通信；Pod 看到的自己的 IP 和别人看到的同一个 IP。满足这四条，应用就不需要关心自己跑在哪。
 
 把这四条翻成运维语言：集群需要一个扁平的、可路由的 Pod 网段，跨节点转发由 CNI 负责，Service 的虚拟 IP 由 kube-proxy 或 eBPF 负责，二者互不替代。
@@ -48,30 +50,7 @@ node-02 10.244.2.0/24
 
 CNI 是一个二进制插件规范，不是守护进程。kubelet 创建 Pod 沙箱时通过 CRI 调 containerd，containerd 再调用 `/opt/cni/bin` 下的插件，插件读 `/etc/cni/net.d` 里的配置，完成 veth 创建、IP 分配和路由写入。
 
-```mermaid
-graph LR
-  subgraph P[Pod 网络命名空间]
-    E[eth0 10.244.1.37]
-    A[业务容器]
-  end
-  E --- V[veth pair]
-  V --- H[宿主侧 veth]
-  H --- B[网桥 cali0 / 路由]
-  B --- N[节点路由或隧道]
-  N --- O[目标节点]
-  O --- T[目标 Pod]
-  K[kubelet] -->|调用 CRI| C[containerd]
-  C -->|执行 CNI ADD| PL[CNI 插件]
-  PL -->|"分配 IP、写路由"| B
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  class E,A,V green;
-  class B,N,O amber;
-  class K,C,PL blue;
-  class T,H gray;
-```
+![CNI 的工作方式](./assets/04-Kubernetes网络存储与调度/02-CNI-的工作方式.svg)
 
 几个直接影响排障的点：
 
@@ -521,21 +500,7 @@ spec:
 
 PV 是集群级存储资源，PVC 是 namespace 级的申请，StorageClass 决定由谁、怎么供给。
 
-```mermaid
-graph LR
-  P[Pod] -->|挂载| C[PVC 申请 20Gi]
-  C -->|匹配 class| S[StorageClass]
-  S -->|动态供给| PV[PV 20Gi]
-  S -->|或绑定| MP[已有 PV]
-  PV -->|后端| D[本地盘 / Ceph / 云盘]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class P,C blue;
-  class PV,S amber;
-  class D,MP green;
-```
+![PV、PVC 与 StorageClass](./assets/04-Kubernetes网络存储与调度/03-PV-PVC-与-StorageClas.svg)
 
 访问模式决定能不能多点挂载：
 
@@ -1209,6 +1174,8 @@ kubectl -n kube-system logs deploy/coredns --tail=100 | grep -i timeout
 ```
 
 ## 九、最佳实践案例
+
+![Kubernetes网络存储与调度案例执行流程](./assets/04-Kubernetes网络存储与调度/04-案例执行流程.svg)
 
 ### 9.1 案例背景
 

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="520" viewBox="0 0 820 520" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<rect x="285.0" y="24" width="250" height="66" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="410.0" y="61.9" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">列出页面所有信息元素</text>
+<rect x="285.0" y="124" width="250" height="66" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="410.0" y="153.98000000000002" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">不看它能否完成任务</text>
+<text x="410.0" y="172.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">否 → 主层级；是 → 继续判断</text>
+<rect x="285.0" y="224" width="250" height="66" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="410.0" y="253.98000000000002" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">是否影响理解或决策</text>
+<text x="410.0" y="272.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">是 → 次层级；否 → 继续判断</text>
+<rect x="285.0" y="324" width="250" height="66" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="410.0" y="353.97999999999996" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">是否出错时才需要查阅</text>
+<text x="410.0" y="372.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">是 → 辅助层级；否 → 删除或移出首屏</text>
+<rect x="285.0" y="424" width="250" height="66" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="410.0" y="453.97999999999996" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">每屏只保留一个主焦点</text>
+<text x="410.0" y="472.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">主次层级通过固定令牌表达</text>
+<line x1="410.0" y1="90" x2="410.0" y2="124" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="410.0" y1="190" x2="410.0" y2="224" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="410.0" y1="290" x2="410.0" y2="324" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="410.0" y1="390" x2="410.0" y2="424" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  </g>
+</svg>

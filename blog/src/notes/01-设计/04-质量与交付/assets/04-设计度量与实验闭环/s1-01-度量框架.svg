@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="390" viewBox="0 0 1040 390" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">设计度量框架</text>
+<rect x="360" y="66" width="320" height="54" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="520.0" y="91.42" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">设计假设</text>
+<text x="520.0" y="106.92" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">改什么 影响谁 预期变化</text>
+<rect x="60" y="152" width="280" height="70" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="200.0" y="183.5" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">行为指标</text>
+<text x="200.0" y="203.79999999999998" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">完成率 耗时 步骤 错误率</text>
+<rect x="380" y="152" width="280" height="70" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="520.0" y="183.5" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">体验指标</text>
+<text x="520.0" y="203.79999999999998" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">满意度 理解度 求助率</text>
+<rect x="700" y="152" width="280" height="70" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="840.0" y="183.5" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">业务指标</text>
+<text x="840.0" y="203.79999999999998" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">转化 留存 收入</text>
+<rect x="380" y="256" width="280" height="54" rx="10" fill="#fef2f2" fill-opacity="1" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="520.0" y="281.41999999999996" font-size="14" font-weight="600" fill="#991b1b" text-anchor="middle" opacity="1">护栏指标</text>
+<text x="520.0" y="296.92" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">退款 投诉 失败率</text>
+<rect x="360" y="340" width="320" height="44" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="520.0" y="361.62" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">对照或灰度判断效果</text>
+<line x1="200" y1="120" x2="200" y2="148" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="520" y1="120" x2="520" y2="148" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="840" y1="120" x2="840" y2="148" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="520" y1="222" x2="520" y2="254" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="520" y1="310" x2="520" y2="338" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="700" y1="188" x2="720" y2="252" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="720.0" y="224.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">限定</text>
+  </g>
+</svg>

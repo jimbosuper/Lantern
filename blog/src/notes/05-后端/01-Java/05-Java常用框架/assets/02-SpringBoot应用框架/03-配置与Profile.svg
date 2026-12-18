@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="508" viewBox="0 0 1220 508" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">六、启动流程与生命周期</text>
+<rect x="6.0" y="62" width="168" height="42" rx="9" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="90.0" y="87.2" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">main</text>
+<line x1="90.0" y1="112" x2="90.0" y2="484" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="214.0" y="62" width="168" height="42" rx="9" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.4"/>
+<text x="298.0" y="87.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">SpringApplication</text>
+<line x1="298.0" y1="112" x2="298.0" y2="484" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="422.0" y="62" width="168" height="42" rx="9" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="506.0" y="87.2" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">Environment</text>
+<line x1="506.0" y1="112" x2="506.0" y2="484" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="630.0" y="62" width="168" height="42" rx="9" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="714.0" y="87.2" font-size="12" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">ApplicationContext</text>
+<line x1="714.0" y1="112" x2="714.0" y2="484" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="838.0" y="62" width="168" height="42" rx="9" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="922.0" y="87.2" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">Tomcat</text>
+<line x1="922.0" y1="112" x2="922.0" y2="484" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="1046.0" y="62" width="168" height="42" rx="9" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.4"/>
+<text x="1130.0" y="87.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">Runner</text>
+<line x1="1130.0" y1="112" x2="1130.0" y2="484" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="90.0" y1="164.0" x2="298.0" y2="164.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="93.17000000000003" y="144.0" width="201.65999999999994" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="194.0" y="157.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">run(HelloApplication.class, args)</text>
+<line x1="298.0" y1="208.0" x2="506.0" y2="208.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="304.25" y="188.0" width="195.5" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="402.0" y="201.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">准备配置 命令行 环境变量 Profile</text>
+<line x1="298.0" y1="252.0" x2="714.0" y2="252.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="454.12" y="232.0" width="103.76" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="506.0" y="245.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">创建并准备上下文</text>
+<path d="M 714.0 284.0 C 764.0 284.0, 764.0 304.0, 714.0 304.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="780.0" y="283.0" width="128.59999999999997" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="844.3" y="296.85" font-size="11" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">refresh 实例化 Bean</text>
+<line x1="714.0" y1="340.0" x2="922.0" y2="340.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="771.73" y="320.0" width="92.54" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="818.0" y="333.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">启动内嵌服务器</text>
+<line x1="298.0" y1="384.0" x2="1130.0" y2="384.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="575.22" y="364.0" width="277.55999999999995" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="714.0" y="377.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">执行 ApplicationRunner 与 CommandLineRunner</text>
+<line x1="298.0" y1="428.0" x2="90.0" y2="428.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="109.89000000000001" y="408.0" width="168.21999999999997" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="194.0" y="421.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">发布 ApplicationReadyEvent</text>
+  </g>
+</svg>

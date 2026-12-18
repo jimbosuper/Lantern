@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1220" height="128" viewBox="0 0 1220 128" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<rect x="54.5" y="26" width="145" height="64" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="127.0" y="61.85" font-size="11" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">清点重复元素</text>
+<line x1="199.5" y1="58.0" x2="215.5" y2="58.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="215.5" y="26" width="145" height="64" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="288.0" y="61.85" font-size="11" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">判断层级</text>
+<line x1="360.5" y1="58.0" x2="376.5" y2="58.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="376.5" y="26" width="145" height="64" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="449.0" y="61.85" font-size="11" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">设计 API 与状态</text>
+<line x1="521.5" y1="58.0" x2="537.5" y2="58.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="537.5" y="26" width="145" height="64" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="610.0" y="61.85" font-size="11" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">单业务试点</text>
+<line x1="682.5" y1="58.0" x2="698.5" y2="58.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="698.5" y="26" width="145" height="64" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="771.0" y="61.85" font-size="11" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">合入组件库</text>
+<line x1="843.5" y1="58.0" x2="859.5" y2="58.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="859.5" y="26" width="145" height="64" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="932.0" y="61.85" font-size="11" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">迁移旧页面</text>
+<line x1="1004.5" y1="58.0" x2="1020.5" y2="58.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1020.5" y="26" width="145" height="64" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="1093.0" y="61.85" font-size="11" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">清理废弃</text>
+  </g>
+</svg>

@@ -11,28 +11,13 @@ category: "05-后端"
 
 ## 一、编译模型与工具链
 
+![Rust基本语法技术全景](./assets/01-Rust基本语法/01-技术全景.svg)
+
 Rust 是静态类型、编译期检查内存安全的系统级语言：源码由 `rustc` 编译成本地机器码，所有权和借用规则在编译期验证，运行期没有垃圾回收器。
 
 ### 1.1 rustc、Cargo 与 LLVM
 
-```mermaid
-graph LR
-  A[main.rs / lib.rs] -->|rustc| B[类型检查与借用检查]
-  B -->|MIR| C[LLVM IR]
-  C -->|优化| D[机器码]
-  D --> E[可执行文件 / 库]
-  F[Cargo.toml] -->|cargo build| B
-  F -->|依赖| G[crates.io]
-  G --> F
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,F blue;
-  class B,C amber;
-  class D,E green;
-  class G gray;
-```
+![rustc、Cargo 与 LLVM](./assets/01-Rust基本语法/02-rustc-Cargo-与-LLVM.svg)
 
 三层职责要分清：
 
@@ -973,6 +958,8 @@ stack backtrace:
 > 边界：`dbg!` 输出到 stderr 且带文件名行号，适合临时排查，不要留在提交里；长期可观测性用 `tracing` 或 `log` 加 `env_logger`。
 
 ## 十、最佳实践案例
+
+![Rust基本语法案例执行流程](./assets/01-Rust基本语法/03-案例执行流程.svg)
 
 ### 10.1 案例背景
 

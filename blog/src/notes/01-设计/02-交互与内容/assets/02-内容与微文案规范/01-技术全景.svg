@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="310" viewBox="0 0 1160 310" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="40" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">界面内容的四个层次</text>
+<rect x="42.0" y="96" width="254.0" height="112" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="169.0" y="132.2" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle" opacity="1">识别层</text>
+<text x="169.0" y="175.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">标题、导航、按钮、字段标签</text>
+<line x1="296.0" y1="152.0" x2="316.0" y2="152.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="316.0" y="96" width="254.0" height="112" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="443.0" y="132.2" font-size="12" font-weight="700" fill="#166534" text-anchor="middle" opacity="1">操作层</text>
+<text x="443.0" y="175.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">帮助文本、格式提示、示例、自动填充说明</text>
+<line x1="570.0" y1="152.0" x2="590.0" y2="152.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="590.0" y="96" width="254.0" height="112" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="717.0" y="132.2" font-size="12" font-weight="700" fill="#166534" text-anchor="middle" opacity="1">反馈层</text>
+<text x="717.0" y="175.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">加载、成功、失败、空态、确认、撤销</text>
+<line x1="844.0" y1="152.0" x2="864.0" y2="152.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="864.0" y="96" width="254.0" height="112" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="991.0" y="132.2" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle" opacity="1">恢复层</text>
+<text x="991.0" y="175.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">错误原因、可执行下一步、联系/重试路径</text>
+<rect x="42" y="238" width="1076" height="46" rx="9" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="580.0" y="265.025" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">文案的目标不是“写得好看”，而是让用户知道发生了什么、下一步做什么、做错后怎么恢复。</text>
+  </g>
+</svg>

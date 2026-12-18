@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="470" viewBox="0 0 840 470" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="420.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">质量保障流程</text>
+<rect x="240" y="64" width="360" height="48" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="420.0" y="86.79" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">需求评审</text>
+<text x="420.0" y="100.49" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">识别高风险点</text>
+<line x1="420" y1="112" x2="420" y2="130" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240" y="130" width="360" height="48" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="420.0" y="152.79000000000002" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">设计评审</text>
+<text x="420.0" y="166.48999999999998" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">补异常与边界</text>
+<line x1="420" y1="178" x2="420" y2="196" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240" y="196" width="360" height="48" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="420.0" y="218.79000000000002" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">开发前</text>
+<text x="420.0" y="232.48999999999998" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">明确验收与测试方案</text>
+<line x1="420" y1="244" x2="420" y2="262" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240" y="262" width="360" height="48" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="420.0" y="284.79" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">提测</text>
+<text x="420.0" y="298.49" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">按清单检查</text>
+<line x1="420" y1="310" x2="420" y2="328" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240" y="328" width="360" height="48" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="420.0" y="350.79" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">发布前</text>
+<text x="420.0" y="364.49" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">上线检查与灰度准备</text>
+<line x1="420" y1="376" x2="420" y2="394" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240" y="394" width="360" height="48" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="420.0" y="416.79" font-size="13" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">上线后</text>
+<text x="420.0" y="430.49" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">监控 复盘 改进</text>
+  </g>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="380" viewBox="0 0 1040 380" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">原型测试与人工代办验证</text>
+<rect x="60" y="86" width="430" height="96" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="275.0" y="127.38000000000001" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">原型测试</text>
+<text x="275.0" y="155.48" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">验证理解与操作 能否完成真实任务</text>
+<rect x="550" y="86" width="430" height="96" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="765.0" y="127.38000000000001" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">人工代办 concierge</text>
+<text x="765.0" y="155.48" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">先人工交付验证真实流程与价值</text>
+<rect x="60" y="220" width="430" height="80" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="275.0" y="255.3" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">适用</text>
+<text x="275.0" y="278.59999999999997" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">方案未开发 需要验证路径与文案</text>
+<rect x="550" y="220" width="430" height="80" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="765.0" y="255.3" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">适用</text>
+<text x="765.0" y="278.59999999999997" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">不确定需求是否成立 但可人工服务</text>
+<text x="520.0" y="342" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">记录完成率 时间 求助点 失败原因 是否愿意改变现有流程</text>
+  </g>
+</svg>

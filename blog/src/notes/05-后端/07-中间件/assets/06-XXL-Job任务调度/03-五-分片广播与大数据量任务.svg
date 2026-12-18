@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="596" viewBox="0 0 1040 596" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">五、分片广播与大数据量任务</text>
+<rect x="6.0" y="62" width="168" height="42" rx="9" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="90.0" y="87.2" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">调度中心</text>
+<line x1="90.0" y1="112" x2="90.0" y2="572" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="292.6666666666667" y="62" width="168" height="42" rx="9" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.4"/>
+<text x="376.6666666666667" y="87.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">执行器 0/3</text>
+<line x1="376.7" y1="112" x2="376.7" y2="572" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="579.3333333333334" y="62" width="168" height="42" rx="9" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="663.3333333333334" y="87.2" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">执行器 1/3</text>
+<line x1="663.3" y1="112" x2="663.3" y2="572" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="866.0" y="62" width="168" height="42" rx="9" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.4"/>
+<text x="950.0" y="87.2" font-size="12" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">执行器 2/3</text>
+<line x1="950.0" y1="112" x2="950.0" y2="572" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="90.0" y1="164.0" x2="376.7" y2="164.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="135.03333333333336" y="144.0" width="196.59999999999994" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="233.33333333333334" y="157.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">触发 shardIndex=0 shardTotal=3</text>
+<line x1="90.0" y1="208.0" x2="663.3" y2="208.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="278.36666666666673" y="188.0" width="196.59999999999994" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="376.6666666666667" y="201.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">触发 shardIndex=1 shardTotal=3</text>
+<line x1="90.0" y1="252.0" x2="950.0" y2="252.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="421.70000000000005" y="232.0" width="196.59999999999994" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="520.0" y="245.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">触发 shardIndex=2 shardTotal=3</text>
+<path d="M 376.7 284.0 C 426.7 284.0, 426.7 304.0, 376.7 304.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="442.6666666666667" y="283.0" width="148.17999999999998" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="516.7566666666667" y="296.85" font-size="11" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">处理 id % 3 == 0 的数据</text>
+<path d="M 663.3 328.0 C 713.3 328.0, 713.3 348.0, 663.3 348.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="729.3333333333334" y="327.0" width="148.17999999999998" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="803.4233333333334" y="340.85" font-size="11" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">处理 id % 3 == 1 的数据</text>
+<path d="M 950.0 372.0 C 1000.0 372.0, 1000.0 392.0, 950.0 392.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="735.82" y="371.0" width="148.17999999999998" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="809.9100000000001" y="384.85" font-size="11" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">处理 id % 3 == 2 的数据</text>
+<line x1="376.7" y1="428.0" x2="90.0" y2="428.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="183.10333333333335" y="408.0" width="100.46000000000001" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="233.33333333333334" y="421.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">成功 + 处理条数</text>
+<line x1="663.3" y1="472.0" x2="90.0" y2="472.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="326.43666666666667" y="452.0" width="100.46000000000001" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="376.6666666666667" y="465.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">成功 + 处理条数</text>
+<line x1="950.0" y1="516.0" x2="90.0" y2="516.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="469.77" y="496.0" width="100.46000000000001" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="520.0" y="509.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">成功 + 处理条数</text>
+  </g>
+</svg>

@@ -11,26 +11,11 @@ category: "05-后端"
 
 ## 一、文档模型与副本集架构
 
+![MongoDB文档数据库技术全景](./assets/04-MongoDB文档数据库/01-技术全景.svg)
+
 MongoDB 把一条记录存成 BSON 文档，一个集合里的文档不要求同构；读写的最小原子单位是单个文档，可用性由副本集提供。这两点决定了建模方式与事务边界。
 
-```mermaid
-graph LR
-  A[应用 / 驱动] --> B[主节点 primary 读写]
-  A -.读偏好 secondary.-> C[从节点 secondary]
-  B -.oplog 异步复制.-> C
-  B -.oplog 异步复制.-> D[从节点 secondary]
-  B --> E[(WiredTiger 数据文件)]
-  C --> F[(WiredTiger 数据文件)]
-  C -.选举投票.-> B
-  D -.选举投票.-> B
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,B blue;
-  class C,D,E,F green;
-  class C amber;
-```
+![一、文档模型与副本集架构](./assets/04-MongoDB文档数据库/02-一-文档模型与副本集架构.svg)
 
 写入只落主节点，主节点把变更写进 `local.oplog.rs`，从节点拉取并重放；主节点故障时，能连上多数派的从节点发起选举，默认在 10 秒左右选出新主。仲裁节点（arbiter）只投票不存数据，用于把节点数凑成奇数，不承担读负载。
 
@@ -192,7 +177,7 @@ true
 
 ```text
 mongodb://shop_app:App%40123456@10.0.0.11:27017,10.0.0.12:27017,10.0.0.13:27017/shop
-  ?replicaSet=rs0&authSource=shop&readPreference=primary&retryWrites=true&w=majority
+  ?replicaSet=rs0&authSource=admin&readPreference=primary&retryWrites=true&w=majority
 ```
 
 > 边界：`bindIp` 写 `0.0.0.0` 必须配合安全组，MongoDB 历史上多次大规模泄露都源于公网裸奔加无认证。开启 `authorization` 前要先建管理员，否则重启后连不进去，只能走 localhost exception 补救。`cacheSizeGB` 过大会让文件系统缓存变小，整机吞吐反而下降。
@@ -626,8 +611,6 @@ db.orders.aggregate([
 
 mongosh 按 UTC 打印日期，`timezone: "Asia/Shanghai"` 下的 11-11 零点就是 `2026-11-10T16:00:00Z`；少了 `timezone` 参数，同一条语句会按 UTC 切日，日报整体错 8 小时。
 
-`$dateTrunc` 的 `timezone` 决定"一天"从几点切分，跨时区业务必须显式写，否则按 UTC 切，日报会错 8 小时。
-
 ### 6.3 连接与多维汇总
 
 `$lookup` 是左外连接，代价与"每个输入文档查一次"接近，被连接集合的字段必须有索引：
@@ -688,7 +671,12 @@ db.orders.aggregate([
 ```javascript
 db.orders.aggregate([
   { $match: { createdAt: { $gte: ISODate("2026-11-13"), $lt: ISODate("2026-11-14") } } },
-  { $group: { _id: { tenantId: "$tenantId", sku: "$items.sku" }, gmv: { $sum: "$amount" } } },
+  { $unwind: "$items" },
+  { $group: {
+      _id: { tenantId: "$tenantId", sku: "$items.sku" },
+      qty: { $sum: "$items.qty" },
+      gmv: { $sum: { $multiply: ["$items.qty", "$items.price"] } }
+  } },
   { $merge: {
       into: "daily_sku_sales",
       on: "_id",
@@ -928,6 +916,8 @@ changeStream.on("change", c => console.log(c.documentKey, c.fullDocument));
 
 ## 九、最佳实践案例
 
+![MongoDB文档数据库案例执行流程](./assets/04-MongoDB文档数据库/03-案例执行流程.svg)
+
 ### 9.1 案例背景
 
 一个社区团购平台，订单服务原本用 MySQL：订单主表加订单项子表，商品的多形态属性（规格、产地、团购批次）塞在 `JSON` 字段里。两年后出现三个问题：详情页要 3 次查询拼装，P95 480 ms；大促期间订单项表写入热点集中在自增主键尾部，锁等待明显；运营按 SKU 反查订单再聚合进日报，要在两张大表之间反复连接，慢查询频出。团队决定把"订单 + 订单项 + 属性快照"整体迁到 MongoDB 8.0，MySQL 继续承载结算与财务对账。
@@ -977,7 +967,7 @@ db.stock.insertMany([
 const { MongoClient, Decimal128, Long } = require("mongodb");
 
 const uri = "mongodb://shop_app:App%40123456@10.0.0.11:27017,10.0.0.12:27017,10.0.0.13:27017/shop"
-          + "?replicaSet=rs0&authSource=shop&retryWrites=true";
+          + "?replicaSet=rs0&authSource=admin&retryWrites=true";
 
 async function main([orderNo, sku, qtyText]) {
   const qty = Number(qtyText);

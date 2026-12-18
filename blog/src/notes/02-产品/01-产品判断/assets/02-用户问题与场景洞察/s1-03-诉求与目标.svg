@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="390" viewBox="0 0 1040 390" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">从表层诉求到结果目标</text>
+<rect x="60" y="90" width="240" height="72" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="180.0" y="122.26" font-size="14" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">用户说</text>
+<text x="180.0" y="143.16" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">要一个导出按钮</text>
+<rect x="400" y="90" width="250" height="72" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="525.0" y="122.26" font-size="14" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">真实情境</text>
+<text x="525.0" y="143.16" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">财务每月对账 需在表格后续处理</text>
+<rect x="750" y="90" width="230" height="72" rx="10" fill="#fef2f2" fill-opacity="1" stroke="#fca5a5" stroke-width="1.5"/>
+<text x="865.0" y="122.26" font-size="14" font-weight="600" fill="#991b1b" text-anchor="middle" opacity="1">真正障碍</text>
+<text x="865.0" y="143.16" font-size="12" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">字段不一致 需要手工整理</text>
+<line x1="304" y1="126" x2="396" y2="126" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="654" y1="126" x2="746" y2="126" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="200" y="220" width="640" height="66" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="520" y="248" font-size="14" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">结果目标：20 分钟内完成对账并找出差异</text>
+<text x="520" y="272" font-size="12" font-weight="400" fill="#166534" text-anchor="middle" opacity="1">方案：导出即可对账 字段映射 筛选与模板</text>
+<line x1="520" y1="164" x2="520" y2="216" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arrow-green)"/>
+<text x="530.0" y="194.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">方案假设</text>
+  </g>
+</svg>

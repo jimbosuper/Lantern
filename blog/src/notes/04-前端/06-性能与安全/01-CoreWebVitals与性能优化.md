@@ -11,6 +11,8 @@ category: "04-前端"
 
 ## 一、指标：LCP、INP、CLS 的定义与阈值
 
+![Core Web Vitals与性能优化技术全景](./assets/01-CoreWebVitals与性能优化/01-技术全景.svg)
+
 性能不能靠感觉判断。Core Web Vitals 把用户体感拆成三个可测量的量：加载是否够快、交互是否跟手、页面是否跳动。三个指标都取第 75 百分位，衡量的是多数用户的真实体验，不是实验室里的最好成绩。
 
 ### 1.1 三个指标测什么
@@ -41,23 +43,7 @@ console.log(`CLS ${(impact * distance).toFixed(3)}`)
 CLS 0.060
 ```
 
-```mermaid
-flowchart LR
-  N["导航开始"] --> T["TTFB 首字节"]
-  T --> F["FCP 首次内容绘制"]
-  F --> L["LCP 最大内容绘制"]
-  L --> I["INP 访问期内最慢交互"]
-  I --> C["CLS 访问期内累计偏移"]
-  C --> E["离开页面"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class T blue;
-  class F,L green;
-  class I,C amber;
-  class N,E gray;
-```
+![三个指标测什么](./assets/01-CoreWebVitals与性能优化/02-三个指标测什么.svg)
 
 ### 1.2 阈值与分级
 
@@ -127,22 +113,7 @@ TBT 只在实验室有。它是主线程被长任务阻塞的时间总和，与 
 
 两类数据构成一个闭环：现场发现问题，实验室复现并定位，改完回到现场验证。
 
-```mermaid
-flowchart TD
-  R["RUM 现场数据"] -->|"p75 超标"| A["按模板与设备归因"]
-  A --> L["Lighthouse 实验室复现"]
-  L --> F["定位长任务与阻塞资源"]
-  F --> O["实施改动"]
-  O --> V["RUM 观察一周"]
-  V --> R
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class R,V blue;
-  class A,L,F amber;
-  class O green;
-```
+![两种数据的差别](./assets/01-CoreWebVitals与性能优化/03-两种数据的差别.svg)
 
 ### 2.2 Lighthouse
 
@@ -367,21 +338,7 @@ LCP 图片不能加 `loading="lazy"`，否则会推迟到布局完成之后才�
 
 首屏只需要当前路由的代码。把路由、图表库、富文本编辑器、导出模块拆开，首屏包体可以降一个数量级。
 
-```mermaid
-flowchart TD
-  E["entry 12KB"] --> V["vendor 186KB"]
-  E --> R["router 8KB"]
-  R -->|"直接加载"| O["orders 42KB"]
-  R -->|"点击图表"| C["charts 128KB"]
-  R -->|"点击编辑"| X["editor 96KB"]
-  R -->|"点击导出"| D["export 64KB"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class E,R blue;
-  class O,V green;
-  class C,X,D gray;
-```
+![分包](./assets/01-CoreWebVitals与性能优化/04-分包.svg)
 
 ```js
 const openChart = async () => {
@@ -548,6 +505,8 @@ Worker 不能访问 DOM，通信靠结构化克隆，传大对象本身有成本
 内存优化不要过早做。先确认堆内存曲线确实单调上升，再拍快照定位。凭感觉加缓存上限、加 `WeakMap`，往往只是把问题藏起来。
 
 ## 五、案例实践
+
+![Core Web Vitals与性能优化案例执行流程](./assets/01-CoreWebVitals与性能优化/05-案例执行流程.svg)
 
 ### 5.1 案例背景
 

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1246" height="380" viewBox="0 0 1246 380" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">一、定位与边界</text>
+<line x1="308.0" y1="133.0" x2="386.0" y2="133.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="584.0" y1="133.0" x2="662.0" y2="133.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="860.0" y1="133.0" x2="938.0" y2="133.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 1037.0 162.0 C 1037.0 204.0, 761.0 204.0, 761.0 162.0" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<path d="M 761.0 162.0 C 761.0 204.0, 485.0 204.0, 485.0 162.0" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<path d="M 485.0 162.0 C 485.0 204.0, 209.0 204.0, 209.0 162.0" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="110.0" y="104.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="209.0" y="128.5" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">工作区</text>
+<text x="209.0" y="145.89999999999998" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">Working Directory</text>
+<rect x="386.0" y="104.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="485.0" y="128.5" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">暂存区</text>
+<text x="485.0" y="145.89999999999998" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">Staging Index</text>
+<rect x="662.0" y="104.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="761.0" y="128.5" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">本地仓库</text>
+<text x="761.0" y="145.89999999999998" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">Local Repository</text>
+<rect x="938.0" y="104.0" width="198" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="1037.0" y="128.5" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">远程仓库</text>
+<text x="1037.0" y="145.89999999999998" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">origin</text>
+<rect x="320.1" y="111.0" width="53.800000000000004" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="347.0" y="124.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">git add</text>
+<rect x="585.32" y="111.0" width="75.36" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="623.0" y="124.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">git commit</text>
+<rect x="868.91" y="111.0" width="60.18000000000001" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="899.0" y="124.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">git push</text>
+<rect x="846.25" y="184.0" width="105.49999999999999" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="899.0" y="197.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">git fetch / pull</text>
+<rect x="554.63" y="184.0" width="136.73999999999995" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="623.0" y="197.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">git restore --staged</text>
+<rect x="307.34" y="184.0" width="79.32000000000001" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="347.0" y="197.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">git restore</text>
+  </g>
+</svg>

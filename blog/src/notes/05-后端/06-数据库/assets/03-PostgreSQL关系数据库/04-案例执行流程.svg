@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="310" viewBox="0 0 1160 310" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="40" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">PostgreSQL关系数据库 · 案例执行流程</text>
+<rect x="40.0" y="98" width="163.33333333333334" height="112" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="54.0" y="120" font-size="9.5" font-weight="700" fill="#1e3a8a" text-anchor="start" opacity="0.8">STEP 01</text>
+<text x="121.66666666666667" y="168.025" font-size="11.5" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">目标库按新模型建表</text>
+<line x1="203.33333333333334" y1="154.0" x2="223.33333333333334" y2="154.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="223.33333333333334" y="98" width="163.33333333333334" height="112" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="237.33333333333334" y="120" font-size="9.5" font-weight="700" fill="#166534" text-anchor="start" opacity="0.8">STEP 02</text>
+<text x="305.0" y="168.025" font-size="11.5" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">建两类索引</text>
+<line x1="386.6666666666667" y1="154.0" x2="406.6666666666667" y2="154.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="406.6666666666667" y="98" width="163.33333333333334" height="112" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="420.6666666666667" y="120" font-size="9.5" font-weight="700" fill="#166534" text-anchor="start" opacity="0.8">STEP 03</text>
+<text x="488.33333333333337" y="159.6875" font-size="11.5" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">用 pgloader 迁移 MySQL</text>
+<text x="488.33333333333337" y="176.3625" font-size="11.5" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">数据</text>
+<line x1="570.0" y1="154.0" x2="590.0" y2="154.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="590.0" y="98" width="163.33333333333334" height="112" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="604.0" y="120" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="start" opacity="0.8">STEP 04</text>
+<text x="671.6666666666666" y="168.025" font-size="11.5" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">迁移后必须校验</text>
+<line x1="753.3333333333334" y1="154.0" x2="773.3333333333334" y2="154.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="773.3333333333334" y="98" width="163.33333333333334" height="112" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="787.3333333333334" y="120" font-size="9.5" font-weight="700" fill="#92400e" text-anchor="start" opacity="0.8">STEP 05</text>
+<text x="855.0" y="168.025" font-size="11.5" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">开启行级安全</text>
+<line x1="936.6666666666667" y1="154.0" x2="956.6666666666667" y2="154.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="956.6666666666667" y="98" width="163.33333333333334" height="112" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="970.6666666666667" y="120" font-size="9.5" font-weight="700" fill="#5b21b6" text-anchor="start" opacity="0.8">STEP 06</text>
+<text x="1038.3333333333335" y="168.025" font-size="11.5" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">做切换演练</text>
+<rect x="40" y="238" width="1080" height="46" rx="9" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="580.0" y="265.025" font-size="11.5" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">按顺序执行；每步以命令或测试输出验证，失败时回到上一步排查并记录复盘。</text>
+  </g>
+</svg>

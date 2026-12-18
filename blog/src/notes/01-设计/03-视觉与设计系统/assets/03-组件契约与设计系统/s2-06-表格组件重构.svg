@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="430" viewBox="0 0 1080 430" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="540.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">表格组件 API 重构前后</text>
+<rect x="40" y="66" width="490" height="330" rx="14" fill="#ffffff" fill-opacity="1" stroke="#fecaca" stroke-width="1.5"/>
+<text x="64" y="98" font-size="14" font-weight="600" fill="#991b1b" text-anchor="start" opacity="1">重构前：35 个属性</text>
+<rect x="64" y="124" width="440" height="38" rx="8" fill="#fef2f2" fill-opacity="1" stroke="#fca5a5" stroke-width="1.3"/>
+<text x="78" y="147.2" font-size="12" font-weight="400" fill="#991b1b" text-anchor="start" opacity="1">请求 分页 筛选 全部内置</text>
+<rect x="64" y="176" width="440" height="38" rx="8" fill="#fef2f2" fill-opacity="1" stroke="#fca5a5" stroke-width="1.3"/>
+<text x="78" y="199.2" font-size="12" font-weight="400" fill="#991b1b" text-anchor="start" opacity="1">columns 里塞渲染函数</text>
+<rect x="64" y="228" width="440" height="38" rx="8" fill="#fef2f2" fill-opacity="1" stroke="#fca5a5" stroke-width="1.3"/>
+<text x="78" y="251.2" font-size="12" font-weight="400" fill="#991b1b" text-anchor="start" opacity="1">style color 样式透传</text>
+<rect x="64" y="280" width="440" height="38" rx="8" fill="#fef2f2" fill-opacity="1" stroke="#fca5a5" stroke-width="1.3"/>
+<text x="78" y="303.2" font-size="12" font-weight="400" fill="#991b1b" text-anchor="start" opacity="1">每加业务就加布尔开关</text>
+<line x1="540" y1="220" x2="580" y2="220" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arrow-blue)"/>
+<text x="560.0" y="212.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">重构</text>
+<rect x="600" y="66" width="440" height="330" rx="14" fill="#ffffff" fill-opacity="1" stroke="#bbf7d0" stroke-width="1.5"/>
+<text x="624" y="98" font-size="14" font-weight="600" fill="#166534" text-anchor="start" opacity="1">重构后：12 个属性</text>
+<rect x="624" y="124" width="390" height="38" rx="8" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.3"/>
+<text x="638" y="147.2" font-size="12" font-weight="400" fill="#166534" text-anchor="start" opacity="1">rows 与 columns 数据驱动</text>
+<rect x="624" y="176" width="390" height="38" rx="8" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.3"/>
+<text x="638" y="199.2" font-size="12" font-weight="400" fill="#166534" text-anchor="start" opacity="1">loading 与 empty 插槽</text>
+<rect x="624" y="228" width="390" height="38" rx="8" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.3"/>
+<text x="638" y="251.2" font-size="12" font-weight="400" fill="#166534" text-anchor="start" opacity="1">actions 行操作插槽</text>
+<rect x="624" y="280" width="390" height="38" rx="8" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.3"/>
+<text x="638" y="303.2" font-size="12" font-weight="400" fill="#166534" text-anchor="start" opacity="1">数据请求上移业务层</text>
+  </g>
+</svg>

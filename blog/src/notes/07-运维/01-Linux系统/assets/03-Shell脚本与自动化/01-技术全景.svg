@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="330" viewBox="0 0 1160 330" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="42" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">Shell脚本与自动化</text>
+<rect x="42.0" y="82" width="197.6" height="132" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="140.8" y="114.2" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle" opacity="1">Shell 的边界与执行模型</text>
+<text x="140.8" y="148.0" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">Shell 是命令解释器，也是一门编程语</text>
+<text x="140.8" y="162.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">言，但它首先是“把已有命令粘起来”</text>
+<text x="140.8" y="177.0" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">的工具。判</text>
+<text x="140.8" y="202" font-size="10" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="0.65">01</text>
+<line x1="239.6" y1="148.0" x2="261.6" y2="148.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="261.6" y="82" width="197.6" height="132" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="360.40000000000003" y="114.2" font-size="12" font-weight="700" fill="#166534" text-anchor="middle" opacity="1">变量、引号与参数</text>
+<text x="360.40000000000003" y="148.0" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">Shell 变量的值永远是字符串，数组是</text>
+<text x="360.40000000000003" y="162.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">字符串的有序集合。引号决定展开后是</text>
+<text x="360.40000000000003" y="177.0" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">否再次分词</text>
+<text x="360.40000000000003" y="202" font-size="10" font-weight="600" fill="#166534" text-anchor="middle" opacity="0.65">02</text>
+<line x1="459.20000000000005" y1="148.0" x2="481.20000000000005" y2="148.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="481.2" y="82" width="197.6" height="132" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="580.0" y="114.2" font-size="12" font-weight="700" fill="#166534" text-anchor="middle" opacity="1">文本处理与数据管道</text>
+<text x="580.0" y="148.0" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">文本处理的原则是“一个任务一个工具</text>
+<text x="580.0" y="162.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">，管道组合”，不要把所有逻辑塞进一</text>
+<text x="580.0" y="177.0" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">个 awk。选型</text>
+<text x="580.0" y="202" font-size="10" font-weight="600" fill="#166534" text-anchor="middle" opacity="0.65">03</text>
+<line x1="678.8" y1="148.0" x2="700.8" y2="148.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="700.8" y="82" width="197.6" height="132" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="799.5999999999999" y="114.2" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle" opacity="1">发布脚本与持续集成</text>
+<text x="799.5999999999999" y="148.0" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">发布脚本的目标不是“把文件拷过去”</text>
+<text x="799.5999999999999" y="162.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">，而是“任何一步失败都能停下并回到</text>
+<text x="799.5999999999999" y="177.0" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">上一个可用版本”</text>
+<text x="799.5999999999999" y="202" font-size="10" font-weight="600" fill="#92400e" text-anchor="middle" opacity="0.65">04</text>
+<line x1="898.4" y1="148.0" x2="920.4" y2="148.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="920.4" y="82" width="197.6" height="132" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="1019.1999999999999" y="114.2" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle" opacity="1">最佳实践案例</text>
+<text x="1019.1999999999999" y="155.25" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">一套订单服务（Java 21 + Spring</text>
+<text x="1019.1999999999999" y="169.75" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">Boot 3.5）部署在 3 台 U</text>
+<text x="1019.1999999999999" y="202" font-size="10" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="0.65">05</text>
+<rect x="42" y="246" width="1076" height="56" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="62" y="268" font-size="11" font-weight="700" fill="#2563eb" text-anchor="start" opacity="1">核心判断</text>
+<text x="130" y="284.2" font-size="12" font-weight="500" fill="#334155" text-anchor="start" opacity="1">这篇从 Shell 的执行模型讲起，经过变量与引号、条件与循环、函数与错误处理、文本处理与静态检查，最后落到 cron/systemd timer 定时任务和一个带健康检查与自动回滚的发布脚本。</text>
+  </g>
+</svg>

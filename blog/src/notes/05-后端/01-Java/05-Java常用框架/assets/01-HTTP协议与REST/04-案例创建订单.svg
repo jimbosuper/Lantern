@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="697" viewBox="0 0 1040 697" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">六、幂等与并发控制</text>
+<rect x="6.0" y="62" width="168" height="42" rx="9" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.4"/>
+<text x="90.0" y="87.2" font-size="12" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">客户端</text>
+<line x1="90.0" y1="112" x2="90.0" y2="673" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="436.0" y="62" width="168" height="42" rx="9" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.4"/>
+<text x="520.0" y="87.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">服务端</text>
+<line x1="520.0" y1="112" x2="520.0" y2="673" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<rect x="866.0" y="62" width="168" height="42" rx="9" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.4"/>
+<text x="950.0" y="87.2" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">幂等存储</text>
+<line x1="950.0" y1="112" x2="950.0" y2="673" stroke="#cbd5e1" stroke-width="1.3" stroke-dasharray="5 5"/>
+<line x1="90.0" y1="164.0" x2="520.0" y2="164.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="180.08000000000004" y="144.0" width="249.8399999999999" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="305.0" y="157.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">POST /orders Idempotency-Key req-1001</text>
+<line x1="520.0" y1="208.0" x2="950.0" y2="208.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="704.02" y="188.0" width="61.96000000000001" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="735.0" y="201.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">查询 key</text>
+<line x1="950.0" y1="252.0" x2="520.0" y2="252.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="711.17" y="232.0" width="47.660000000000004" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="735.0" y="245.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">不存在</text>
+<path d="M 520.0 284.0 C 570.0 284.0, 570.0 304.0, 520.0 304.0" fill="none" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="586.0" y="283.0" width="88.78" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="630.39" y="296.85" font-size="11" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">创建订单 1001</text>
+<line x1="520.0" y1="340.0" x2="950.0" y2="340.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="684.0" y="320.0" width="102.00000000000001" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="735.0" y="333.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">保存 key 与响应</text>
+<line x1="520.0" y1="384.0" x2="90.0" y2="384.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="232.55" y="364.0" width="144.89999999999998" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="305.0" y="377.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">201 Created 订单 1001</text>
+<rect x="20" y="402" width="150.0" height="43" rx="8" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.2"/>
+<text x="95.0" y="427.35" font-size="11" font-weight="500" fill="#92400e" text-anchor="middle" opacity="1">网络超时，客户端重试</text>
+<line x1="90.0" y1="485.0" x2="520.0" y2="485.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="180.08000000000004" y="465.0" width="249.8399999999999" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="305.0" y="478.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">POST /orders Idempotency-Key req-1001</text>
+<line x1="520.0" y1="529.0" x2="950.0" y2="529.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="704.02" y="509.0" width="61.96000000000001" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="735.0" y="522.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">查询 key</text>
+<line x1="950.0" y1="573.0" x2="520.0" y2="573.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="677.51" y="553.0" width="114.98" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="735.0" y="566.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">已存在，请求体一致</text>
+<line x1="520.0" y1="617.0" x2="90.0" y2="617.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="248.5" y="597.0" width="112.99999999999999" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="305.0" y="610.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">200 OK 订单 1001</text>
+  </g>
+</svg>

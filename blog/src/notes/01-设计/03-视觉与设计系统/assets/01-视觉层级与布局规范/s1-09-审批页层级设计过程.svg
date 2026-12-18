@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="520" viewBox="0 0 1080 520" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<rect x="415.0" y="24" width="250" height="66" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="540.0" y="61.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">页面目标：处理待审批单</text>
+<rect x="139.0" y="124" width="250" height="66" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="264.0" y="153.63000000000002" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">第一层级</text>
+<text x="264.0" y="172.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">当前状态与主操作</text>
+<rect x="415.0" y="124" width="250" height="66" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="540.0" y="153.63000000000002" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">第二层级</text>
+<text x="540.0" y="172.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">申请信息与审批意见</text>
+<rect x="691.0" y="124" width="250" height="66" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="816.0" y="153.63000000000002" font-size="13" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">第三层级</text>
+<text x="816.0" y="172.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">历史记录 附件 打印</text>
+<rect x="139.0" y="224" width="250" height="66" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="264.0" y="253.63000000000002" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">状态标签 + 主实心按钮</text>
+<text x="264.0" y="272.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">同意唯一主操作 其余降级</text>
+<rect x="415.0" y="224" width="250" height="66" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="540.0" y="253.63000000000002" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">分组标题 16px 600</text>
+<text x="540.0" y="272.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">组内 12px 组间 32px</text>
+<rect x="691.0" y="224" width="250" height="66" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="816.0" y="253.63000000000002" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">折叠或页底</text>
+<text x="816.0" y="272.73" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">次要按钮与更多菜单</text>
+<rect x="415.0" y="324" width="250" height="66" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="540.0" y="361.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">线框验证</text>
+<rect x="415.0" y="424" width="250" height="66" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="540.0" y="461.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">灰度与 5 秒测试</text>
+<line x1="540.0" y1="90" x2="264.0" y2="124" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="540.0" y1="90" x2="540.0" y2="124" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="540.0" y1="90" x2="816.0" y2="124" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="264.0" y1="190" x2="264.0" y2="224" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="540.0" y1="190" x2="540.0" y2="224" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="816.0" y1="190" x2="816.0" y2="224" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="264.0" y1="290" x2="540.0" y2="324" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="540.0" y1="290" x2="540.0" y2="324" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="816.0" y1="290" x2="540.0" y2="324" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="540.0" y1="390" x2="540.0" y2="424" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+  </g>
+</svg>

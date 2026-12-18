@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="400" viewBox="0 0 1040 400" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">资料分析与洞察输出</text>
+<rect x="100" y="74" width="180" height="44" rx="8" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="114" y="100.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="start" opacity="1">转录</text>
+<rect x="300" y="74" width="640" height="44" rx="8" fill="#f8fafc" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.3"/>
+<text x="314" y="100.2" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">原话与行为记录</text>
+<rect x="100" y="134" width="180" height="44" rx="8" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="114" y="160.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="start" opacity="1">编码</text>
+<rect x="300" y="134" width="640" height="44" rx="8" fill="#f8fafc" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.3"/>
+<text x="314" y="160.2" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">目标 行为 障碍 替代方案</text>
+<rect x="100" y="194" width="180" height="44" rx="8" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="114" y="220.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="start" opacity="1">聚类</text>
+<rect x="300" y="194" width="640" height="44" rx="8" fill="#f8fafc" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.3"/>
+<text x="314" y="220.2" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">主题与出现频次</text>
+<rect x="100" y="254" width="180" height="44" rx="8" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="114" y="280.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="start" opacity="1">证据</text>
+<rect x="300" y="254" width="640" height="44" rx="8" fill="#f8fafc" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.3"/>
+<text x="314" y="280.2" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">每个结论附原话或案例</text>
+<rect x="100" y="314" width="180" height="44" rx="8" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.3"/>
+<text x="114" y="340.55" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="start" opacity="1">输出</text>
+<rect x="300" y="314" width="640" height="44" rx="8" fill="#f8fafc" fill-opacity="1" stroke="#e2e8f0" stroke-width="1.3"/>
+<text x="314" y="340.2" font-size="12" font-weight="400" fill="#334155" text-anchor="start" opacity="1">洞察 建议 待验证</text>
+  </g>
+</svg>

@@ -11,6 +11,8 @@ category: "04-前端"
 
 ## 一、类型与值
 
+![JavaScript语法与类型系统技术全景](./assets/01-JavaScript语法与类型系统/01-技术全景.svg)
+
 JavaScript 的值分两类：原始类型与对象。两类的存储方式、比较方式、复制方式都不同，混用是大量线上问题的来源。
 
 ### 1.1 七种原始类型
@@ -340,22 +342,7 @@ console.log(order.currency)  // 'CNY'，来自原型
 console.log(Object.getPrototypeOf(order) === base) // true
 ```
 
-```mermaid
-flowchart LR
-  I["order 实例"] --> B["base 原型对象"]
-  B --> O["Object.prototype"]
-  O --> N["null"]
-  I --> P1["id = A-1001 自有"]
-  B --> P2["currency = CNY"]
-  O --> P3["hasOwnProperty 等方法"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class I,B,O blue;
-  class P1,P2,P3 green;
-  class N gray;
-```
+![原型链](./assets/01-JavaScript语法与类型系统/02-原型链.svg)
 
 | 操作 | 查找范围 | 典型用途 |
 |---|---|---|
@@ -595,25 +582,7 @@ const { exportOrders } = await import('./export.js')
 
 两个模块互相导入时，执行顺序决定谁先拿到未完成的对象。
 
-```mermaid
-flowchart TD
-  A["order.js 开始执行"] --> B["import refund.js"]
-  B --> C["refund.js 开始执行"]
-  C --> D["import order.js 取绑定"]
-  D --> E["order.js 尚未完成 绑定存在但未初始化"]
-  E --> F["refund.js 顶层访问该绑定"]
-  F --> G["ReferenceError 或 undefined"]
-  C --> H["refund.js 导出完成"]
-  H --> I["order.js 继续执行"]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,C blue;
-  class E,G amber;
-  class H,I green;
-  class B,D,F gray;
-```
+![循环依赖](./assets/01-JavaScript语法与类型系统/03-循环依赖.svg)
 
 ```js
 // order.js
@@ -682,6 +651,8 @@ formatDate  保留              移除
 边界：tree shaking 只删除未被引用的导出，不删除被引用函数内部的死代码。函数内部的无用分支交给压缩器的 DCE 处理，两者不是一回事。
 
 ## 五、案例实践
+
+![JavaScript语法与类型系统案例执行流程](./assets/01-JavaScript语法与类型系统/04-案例执行流程.svg)
 
 ### 5.1 案例背景
 

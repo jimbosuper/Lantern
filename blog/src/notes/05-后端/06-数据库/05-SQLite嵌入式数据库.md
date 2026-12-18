@@ -13,24 +13,7 @@ category: "05-后端"
 
 SQLite 不是数据库服务，而是一个链接进程序的 C 库：没有监听端口、没有账号体系、没有独立进程，所有 SQL 都在调用方进程内执行，数据落在单个 `.db` 文件里。这个模型决定了它的全部优点与全部边界——省掉了网络往返和运维，也拿不到多机共享与高并发写入。
 
-```mermaid
-graph LR
-  A[应用进程 Python / Java / Go] --> B[sqlite3 库 libsqlite3]
-  B --> C[SQL 编译器 / 虚拟机]
-  C --> D[B-Tree 页缓存]
-  D --> E[VFS 抽象层]
-  E --> F[(main.db)]
-  E --> G[(main.db-wal)]
-  E --> H[(main.db-shm)]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class A,B,C blue;
-  class D green;
-  class E amber;
-  class F,G,H gray;
-```
+![一、一个文件就是一个数据库](./assets/05-SQLite嵌入式数据库/02-一-一个文件就是一个数据库.svg)
 
 图里三个文件是一组：主库、预写日志（write-ahead log，WAL）和共享内存索引（shared memory，`-shm`）。复制主库文件时漏掉 WAL，等于丢最近的事务；所以备份要用 SQLite 自己的接口，不用 `cp`。
 
@@ -346,22 +329,11 @@ orders|idx_open|6667 6667
 
 ## 六、事务与并发模型
 
+![SQLite嵌入式数据库技术全景](./assets/05-SQLite嵌入式数据库/01-技术全景.svg)
+
 SQLite 的并发模型可以一句话概括：**多个读者可以同时读，写者全局只有一个**。这句话在回滚日志（rollback journal）与 WAL 两种模式下都成立，区别在读与写能不能重叠。
 
-```mermaid
-sequenceDiagram
-    participant W as 写事务 A
-    participant D as 数据库文件
-    participant R as 读事务 B
-    W->>D: BEGIN IMMEDIATE 取写锁
-    W->>D: 修改页（写入 WAL）
-    R->>D: SELECT 读旧快照
-    D-->>R: 返回事务开始前的数据
-    W->>D: COMMIT 追加提交记录
-    R->>D: 再次 SELECT
-    D-->>R: 仍读自己的快照
-    Note over D: 单写者，读不阻塞写（WAL）
-```
+![六、事务与并发模型](./assets/05-SQLite嵌入式数据库/03-六-事务与并发模型.svg)
 
 事务的开启方式决定锁什么时候拿，这是 Python/Java 驱动里最容易踩的坑：
 
@@ -668,6 +640,8 @@ sqlite3 gateway.db "PRAGMA journal_mode;"
 > 边界：`PRAGMA writable_schema=ON` 能强行改系统表修数据，但一步写错就让库彻底不可用，只在有备份时用。`.recover` 也不能保证恢复全部行，恢复后必须逐表核对行数与关键业务字段。
 
 ## 十、最佳实践案例
+
+![SQLite嵌入式数据库案例执行流程](./assets/05-SQLite嵌入式数据库/04-案例执行流程.svg)
 
 ### 10.1 案例背景
 

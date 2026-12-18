@@ -11,30 +11,13 @@ category: "05-后端"
 
 ## 一、并发模型与内存模型
 
+![C++并发与性能技术全景](./assets/02-Cpp并发与性能/01-技术全景.svg)
+
 C++ 的并发是「共享内存 + 线程」模型：同一进程内的线程共享代码段、堆和全局变量，各自拥有栈和寄存器。并发错误的根源不在语法，而在线程调度不可预测，以及编译器和 CPU 会重排指令。
 
 ### 1.1 线程共享什么、私有什么
 
-```mermaid
-graph TD
-  P[进程] --> C[代码段 共享]
-  P --> H[堆 共享]
-  P --> G[全局/静态变量 共享]
-  P --> T1[线程 1]
-  P --> T2[线程 2]
-  T1 --> S1[栈 私有]
-  T1 --> R1[寄存器 私有]
-  T2 --> S2[栈 私有]
-  T2 --> R2[寄存器 私有]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class P blue;
-  class C,H,G green;
-  class T1,T2 amber;
-  class S1,S2,R1,R2 gray;
-```
+![线程共享什么、私有什么](./assets/02-Cpp并发与性能/02-线程共享什么-私有什么.svg)
 
 判断一个变量是否需要同步，先看它在哪里：
 
@@ -751,24 +734,7 @@ still running
 
 ### 8.1 结构
 
-```mermaid
-graph LR
-  C[调用方 submit] -->|打包| T[packaged_task]
-  T --> Q[任务队列 deque]
-  Q -->|notify| W1[工作线程 1]
-  Q -->|notify| W2[工作线程 2]
-  W1 -->|执行| R[结果 / 异常]
-  W2 -->|执行| R
-  R -->|future| C
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class C,T blue;
-  class Q amber;
-  class W1,W2 green;
-  class R gray;
-```
+![结构](./assets/02-Cpp并发与性能/03-结构.svg)
 
 关键设计点：
 
@@ -1007,6 +973,8 @@ int main() {
 5. **换无锁结构**：只在 1–4 都做完、且有测量数据支撑时考虑。
 
 ## 十、最佳实践案例
+
+![C++并发与性能案例执行流程](./assets/02-Cpp并发与性能/04-案例执行流程.svg)
 
 ### 10.1 案例背景
 

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="450" viewBox="0 0 1140 450" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="40" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">配置加载与自定义 Bean 装配</text>
+<rect x="60" y="90" width="260" height="80" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="190.0" y="124.95" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle" opacity="1">application.yml</text>
+<text x="190.0" y="148.25" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">自动配置默认值</text>
+<line x1="320" y1="130" x2="376" y2="130" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="348.0" y="122.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">绑定</text>
+<rect x="380" y="90" width="300" height="80" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="530.0" y="124.95" font-size="13" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">@ConfigurationProperties</text>
+<text x="530.0" y="148.25" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">类型安全配置对象</text>
+<line x1="680" y1="130" x2="736" y2="130" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="708.0" y="122.0" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">创建 Bean</text>
+<rect x="740" y="90" width="300" height="80" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="890.0" y="124.95" font-size="13" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">自定义 Bean 覆盖默认</text>
+<text x="890.0" y="147.9" font-size="10" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">线程池 缓存管理器 TaskScheduler</text>
+<rect x="380" y="240" width="300" height="70" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="530.0" y="271.15000000000003" font-size="13" font-weight="600" fill="#5b21b6" text-anchor="middle" opacity="1">@Async / @Scheduled / @Cacheable</text>
+<text x="530.0" y="291.45000000000005" font-size="11" font-weight="400" fill="#334155" text-anchor="middle" opacity="1">指定业务实现与参数</text>
+<line x1="530" y1="170" x2="530" y2="236" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="580" y="368" font-size="12" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">生产：禁止默认无界线程池；缓存与上传限制显式配置；Actuator 最小暴露</text>
+  </g>
+</svg>

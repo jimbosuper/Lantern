@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="310" viewBox="0 0 1160 310" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="40" y="36" font-size="17" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">RAG 数据流与失败点</text>
+<rect x="42.0" y="96" width="199.2" height="112" rx="10" fill="#eff6ff" fill-opacity="1" stroke="#93c5fd" stroke-width="1.5"/>
+<text x="141.6" y="132.2" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle" opacity="1">文档接入</text>
+<text x="141.6" y="175.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">权限、版本、去重、增量</text>
+<line x1="241.2" y1="152.0" x2="261.2" y2="152.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="261.2" y="96" width="199.2" height="112" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="360.79999999999995" y="132.2" font-size="12" font-weight="700" fill="#166534" text-anchor="middle" opacity="1">切分与向量化</text>
+<text x="360.79999999999995" y="168.25" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">chunk 策略、embedding 版本、元数</text>
+<text x="360.79999999999995" y="182.75" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">据</text>
+<line x1="460.4" y1="152.0" x2="480.4" y2="152.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="480.4" y="96" width="199.2" height="112" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="580.0" y="132.2" font-size="12" font-weight="700" fill="#166534" text-anchor="middle" opacity="1">检索与重排</text>
+<text x="580.0" y="175.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">过滤、召回、重排、阈值与拒答</text>
+<line x1="679.5999999999999" y1="152.0" x2="699.5999999999999" y2="152.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="699.5999999999999" y="96" width="199.2" height="112" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="799.1999999999999" y="132.2" font-size="12" font-weight="700" fill="#92400e" text-anchor="middle" opacity="1">上下文组装</text>
+<text x="799.1999999999999" y="175.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">预算、引用编号、冲突/时效处理</text>
+<line x1="898.8" y1="152.0" x2="918.8" y2="152.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="918.8" y="96" width="199.2" height="112" rx="10" fill="#f5f3ff" fill-opacity="1" stroke="#c4b5fd" stroke-width="1.5"/>
+<text x="1018.4" y="132.2" font-size="12" font-weight="700" fill="#5b21b6" text-anchor="middle" opacity="1">生成与核验</text>
+<text x="1018.4" y="175.5" font-size="10" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">引用回链、幻觉检查、敏感输出过滤</text>
+<rect x="42" y="238" width="1076" height="46" rx="9" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="580.0" y="265.025" font-size="11.5" font-weight="400" fill="#475569" text-anchor="middle" opacity="1">每个阶段都要有评估指标和失败兜底；检索不到时应拒答或转人工，而不是硬编。</text>
+  </g>
+</svg>

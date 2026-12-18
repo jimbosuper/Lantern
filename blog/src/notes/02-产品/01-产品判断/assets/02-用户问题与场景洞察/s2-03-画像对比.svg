@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="380" viewBox="0 0 1040 380" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="520.0" y="32" font-size="17" font-weight="700" fill="#0f172a" text-anchor="middle" opacity="1">空泛画像与证据画像对比</text>
+<rect x="50" y="70" width="450" height="260" rx="12" fill="#ffffff" fill-opacity="1" stroke="#fecaca" stroke-width="1.5"/>
+<text x="74" y="102" font-size="14" font-weight="600" fill="#991b1b" text-anchor="start" opacity="1">空泛画像</text>
+<rect x="74" y="124" width="400" height="34" rx="8" fill="#fef2f2" fill-opacity="1" stroke="#fca5a5" stroke-width="1.3"/>
+<text x="88" y="145.2" font-size="12" font-weight="400" fill="#991b1b" text-anchor="start" opacity="1">28 岁 一线城市 爱喝咖啡</text>
+<rect x="74" y="168" width="400" height="34" rx="8" fill="#fef2f2" fill-opacity="1" stroke="#fca5a5" stroke-width="1.3"/>
+<text x="88" y="189.2" font-size="12" font-weight="400" fill="#991b1b" text-anchor="start" opacity="1">喜欢高效好用的工具</text>
+<rect x="74" y="212" width="400" height="34" rx="8" fill="#fef2f2" fill-opacity="1" stroke="#fca5a5" stroke-width="1.3"/>
+<text x="88" y="233.2" font-size="12" font-weight="400" fill="#991b1b" text-anchor="start" opacity="1">希望功能更丰富</text>
+<rect x="74" y="256" width="400" height="34" rx="8" fill="#fef2f2" fill-opacity="1" stroke="#fca5a5" stroke-width="1.3"/>
+<text x="88" y="277.2" font-size="12" font-weight="400" fill="#991b1b" text-anchor="start" opacity="1">无证据来源</text>
+<rect x="540" y="70" width="450" height="260" rx="12" fill="#ffffff" fill-opacity="1" stroke="#bbf7d0" stroke-width="1.5"/>
+<text x="564" y="102" font-size="14" font-weight="600" fill="#166534" text-anchor="start" opacity="1">证据画像</text>
+<rect x="564" y="124" width="400" height="34" rx="8" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.3"/>
+<text x="578" y="145.2" font-size="12" font-weight="400" fill="#166534" text-anchor="start" opacity="1">区域运营 管理 20 到 50 家门店</text>
+<rect x="564" y="168" width="400" height="34" rx="8" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.3"/>
+<text x="578" y="189.2" font-size="12" font-weight="400" fill="#166534" text-anchor="start" opacity="1">核心任务：每周检查库存并补货</text>
+<rect x="564" y="212" width="400" height="34" rx="8" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.3"/>
+<text x="578" y="233.2" font-size="12" font-weight="400" fill="#166534" text-anchor="start" opacity="1">痛点：编码不一致 漏新店</text>
+<rect x="564" y="256" width="400" height="34" rx="8" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.3"/>
+<text x="578" y="277.2" font-size="12" font-weight="400" fill="#166534" text-anchor="start" opacity="1">证据：4 人访谈 23 条工单</text>
+  </g>
+</svg>

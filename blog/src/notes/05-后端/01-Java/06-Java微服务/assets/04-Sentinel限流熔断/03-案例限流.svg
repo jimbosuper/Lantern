@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="380" viewBox="0 0 1160 380" role="img">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+    
+  </defs>
+  <g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif" fill="#0f172a">
+<text x="32" y="28" font-size="16" font-weight="700" fill="#0f172a" text-anchor="start" opacity="1">熔断规则</text>
+<line x1="403.0" y1="133.0" x2="481.0" y2="133.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<line x1="679.0" y1="133.0" x2="757.0" y2="133.0" stroke="#64748b" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M 856.0 162.0 C 856.0 204.0, 304.0 204.0, 304.0 162.0" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<path d="M 856.0 162.0 C 856.0 204.0, 580.0 204.0, 580.0 162.0" fill="none" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)" stroke-dasharray="6 5"/>
+<rect x="205.0" y="104.0" width="198" height="58" rx="10" fill="#ecfdf5" fill-opacity="1" stroke="#86efac" stroke-width="1.5"/>
+<text x="304.0" y="137.2" font-size="12" font-weight="600" fill="#166534" text-anchor="middle" opacity="1">CLOSED 正常放行</text>
+<rect x="481.0" y="104.0" width="198" height="58" rx="10" fill="#fffbeb" fill-opacity="1" stroke="#fcd34d" stroke-width="1.5"/>
+<text x="580.0" y="137.2" font-size="12" font-weight="600" fill="#92400e" text-anchor="middle" opacity="1">OPEN 直接拒绝</text>
+<rect x="757.0" y="104.0" width="198" height="58" rx="10" fill="#f8fafc" fill-opacity="1" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="856.0" y="137.2" font-size="12" font-weight="600" fill="#334155" text-anchor="middle" opacity="1">HALF_OPEN 放探测请求</text>
+<rect x="387.93" y="72.0" width="108.14" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="442.0" y="85.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">慢调用/异常超阈值</text>
+<rect x="664.59" y="72.0" width="106.82" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="718.0" y="85.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">等待 timeWindow</text>
+<rect x="551.56" y="184.0" width="56.88" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="580.0" y="197.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">探测成功</text>
+<rect x="689.56" y="184.0" width="56.88" height="20" rx="4" fill="#ffffff" fill-opacity="1" stroke="#ffffff" stroke-width="0"/>
+<text x="718.0" y="197.85" font-size="11" font-weight="500" fill="#475569" text-anchor="middle" opacity="1">探测失败</text>
+  </g>
+</svg>

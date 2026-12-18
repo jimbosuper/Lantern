@@ -11,6 +11,8 @@ category: "05-后端"
 
 ## 一、Cargo 的工程模型
 
+![Cargo依赖与工程化技术全景](./assets/01-Cargo依赖与工程化/01-技术全景.svg)
+
 Cargo 同时是包管理器、构建驱动和发布工具，三者共用一份 `Cargo.toml`；理解 package、crate、target 三个词的区别，是读懂后面所有配置的前提。
 
 | 术语 | 含义 | 对应文件或配置 |
@@ -23,23 +25,7 @@ Cargo 同时是包管理器、构建驱动和发布工具，三者共用一份 `
 
 一个 package 可以同时有 `src/lib.rs` 和 `src/main.rs`：库 crate 承载逻辑，二进制 crate 只做参数解析和输出。这样集成测试可以直接 `use` 库，不必启动进程。
 
-```mermaid
-graph TD
-  WS[workspace 根 Cargo.toml] --> P1[package: pricing]
-  WS --> P2[package: cli]
-  P1 --> L1[lib crate: pricing]
-  P1 --> T1[tests/quote.rs 集成测试]
-  P2 --> B1[bin crate: cli]
-  P2 -->|path 依赖| L1
-  L1 --> R[(crates.io registry)]
-  classDef blue fill:#eff6ff,stroke:#93c5fd,color:#1e3a8a;
-  classDef green fill:#ecfdf5,stroke:#86efac,color:#166534;
-  classDef amber fill:#fffbeb,stroke:#fcd34d,color:#92400e;
-  classDef gray fill:#f8fafc,stroke:#cbd5e1,color:#334155;
-  class WS,P1,P2 blue;
-  class L1,B1,T1 amber;
-  class R green;
-```
+![一、Cargo 的工程模型](./assets/01-Cargo依赖与工程化/02-一-Cargo-的工程模型.svg)
 
 构建产物按 target 分目录存放：`target/debug/` 是开发构建，`target/release/` 是优化构建，交叉编译再加一层三元组目录，例如 `target/x86_64-unknown-linux-musl/release/`。同一 workspace 的所有成员共享一个 `target/`，这是后面增量编译和磁盘占用的关键。
 
@@ -745,6 +731,8 @@ components = ["rustfmt", "clippy"]
 > 边界：`rust-toolchain.toml` 会让 rustup 自动下载指定版本，离线机器会失败；内网环境改成 `channel = "stable"` 并预装工具链。
 
 ## 九、最佳实践案例
+
+![Cargo依赖与工程化案例执行流程](./assets/01-Cargo依赖与工程化/03-案例执行流程.svg)
 
 ### 9.1 案例背景
 
