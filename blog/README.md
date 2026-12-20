@@ -67,4 +67,4 @@ blog/
 
 ## 部署
 
-Cloudflare Pages，Root directory `blog`，构建命令 `npm run build`，输出 `src/.vuepress/dist`。当前产物 377 页 / 2,424 个文件 / 239 MB、站内 6,323 条链接 0 死链。详见 [`../docs/06-运维/03-运维手册/01-运维手册.md`](../docs/06-运维/03-运维手册/01-运维手册.md)。
+Cloudflare Pages，Root directory `blog`，构建命令 `npm run build`，输出 `src/.vuepress/dist`。当前产物 387 页 / 2,444 个文件 / 239 MB、站内 6,536 条链接 0 死链。详见 [`../docs/06-运维/03-运维手册/01-运维手册.md`](../docs/06-运维/03-运维手册/01-运维手册.md)。

@@ -95,6 +95,10 @@ const readProjectDir = (dir: string, root = false): SidebarArrayOptions => {
     .readdirSync(dir, { withFileTypes: true })
     .filter((entry) => !entry.name.startsWith(".") && entry.name !== "assets")
     .sort((a, b) => {
+      // 先按文件名里的数字前缀排，让 02-技术方案/ 目录排在 03-实现记录.md 之前
+      const na = Number.parseInt(a.name, 10);
+      const nb = Number.parseInt(b.name, 10);
+      if (!Number.isNaN(na) && !Number.isNaN(nb) && na !== nb) return na - nb;
       if (a.isDirectory() !== b.isDirectory()) return a.isDirectory() ? 1 : -1;
       return a.name.localeCompare(b.name, "zh-CN", { numeric: true });
     })) {

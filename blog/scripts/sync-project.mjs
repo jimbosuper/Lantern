@@ -139,8 +139,7 @@ function protectMustache(text) {
 
 /**
  * src   —— 相对 docs/ 的路径（单份 Markdown）
- * sources —— 多份 Markdown 合并成同一页（页面规格总线 + 6 屏组、技术方案总线 + 2 模块）
- * out   —— 相对 01-Lantern全栈博客/<角色>/ 的文件名
+ * out   —— 相对 01-Lantern全栈博客/<角色>/ 的文件名（可带子目录）
  *
  * 文件名里的序号与 docs/ 完全一致（03-PRD、04-术语表…），
  * 序号有跳号的地方说明 docs 里本来就没有那份产物，跳号原样保留。
@@ -164,17 +163,45 @@ const MAP = [
   },
   {
     dir: "01-设计",
-    out: "04-页面规格.md",
-    title: "页面规格",
-    sources: [
-      "01-设计/04-页面规格/v1.0.0/01-全栈笔记站_页面规格_总线_v1.0.0_20261207.md",
-      "01-设计/04-页面规格/v1.0.0/02-首页_页面规格_屏组_v1.0.0_20261207.md",
-      "01-设计/04-页面规格/v1.0.0/03-笔记_页面规格_屏组_v1.0.0_20261207.md",
-      "01-设计/04-页面规格/v1.0.0/04-工作流_页面规格_屏组_v1.0.0_20261207.md",
-      "01-设计/04-页面规格/v1.0.0/05-项目_页面规格_屏组_v1.0.0_20261207.md",
-      "01-设计/04-页面规格/v1.0.0/06-资源_页面规格_屏组_v1.0.0_20261207.md",
-      "01-设计/04-页面规格/v1.0.0/07-方法_页面规格_屏组_v1.0.0_20261207.md",
-    ],
+    src: "01-设计/04-页面规格/v1.0.0/01-全栈笔记站_页面规格_总线_v1.0.0_20261207.md",
+    out: "04-页面规格/01-总线.md",
+    title: "页面规格 · 总线",
+  },
+  {
+    dir: "01-设计",
+    src: "01-设计/04-页面规格/v1.0.0/02-首页_页面规格_屏组_v1.0.0_20261207.md",
+    out: "04-页面规格/02-首页.md",
+    title: "页面规格 · 首页",
+  },
+  {
+    dir: "01-设计",
+    src: "01-设计/04-页面规格/v1.0.0/03-笔记_页面规格_屏组_v1.0.0_20261207.md",
+    out: "04-页面规格/03-笔记.md",
+    title: "页面规格 · 笔记",
+  },
+  {
+    dir: "01-设计",
+    src: "01-设计/04-页面规格/v1.0.0/04-工作流_页面规格_屏组_v1.0.0_20261207.md",
+    out: "04-页面规格/04-工作流.md",
+    title: "页面规格 · 工作流",
+  },
+  {
+    dir: "01-设计",
+    src: "01-设计/04-页面规格/v1.0.0/05-项目_页面规格_屏组_v1.0.0_20261207.md",
+    out: "04-页面规格/05-项目.md",
+    title: "页面规格 · 项目",
+  },
+  {
+    dir: "01-设计",
+    src: "01-设计/04-页面规格/v1.0.0/06-资源_页面规格_屏组_v1.0.0_20261207.md",
+    out: "04-页面规格/06-资源.md",
+    title: "页面规格 · 资源",
+  },
+  {
+    dir: "01-设计",
+    src: "01-设计/04-页面规格/v1.0.0/07-方法_页面规格_屏组_v1.0.0_20261207.md",
+    out: "04-页面规格/07-方法.md",
+    title: "页面规格 · 方法",
   },
 
   // 02-产品（04-PRD、05-术语表；01-需求池、02-BRD、03-MRD 本项目没有）
@@ -242,13 +269,21 @@ const MAP = [
   },
   {
     dir: "04-开发",
-    out: "02-技术方案.md",
-    title: "技术方案 · 站点从零搭建",
-    sources: [
-      "04-开发/02-技术方案/v1.0.0/01-站点从零搭建_技术方案_总线_v1.0.0_20261207.md",
-      "04-开发/02-技术方案/v1.0.0/02-内容同步_技术方案_模块_v1.0.0_20261207.md",
-      "04-开发/02-技术方案/v1.0.0/03-站点呈现_技术方案_模块_v1.0.0_20261207.md",
-    ],
+    src: "04-开发/02-技术方案/v1.0.0/01-站点从零搭建_技术方案_总线_v1.0.0_20261207.md",
+    out: "02-技术方案/01-总线.md",
+    title: "技术方案 · 总线",
+  },
+  {
+    dir: "04-开发",
+    src: "04-开发/02-技术方案/v1.0.0/02-内容同步_技术方案_模块_v1.0.0_20261207.md",
+    out: "02-技术方案/02-内容同步.md",
+    title: "技术方案 · 内容同步（M1）",
+  },
+  {
+    dir: "04-开发",
+    src: "04-开发/02-技术方案/v1.0.0/03-站点呈现_技术方案_模块_v1.0.0_20261207.md",
+    out: "02-技术方案/03-站点呈现.md",
+    title: "技术方案 · 站点呈现（M2）",
   },
   {
     dir: "04-开发",
@@ -419,29 +454,17 @@ function syncProject() {
       continue;
     }
 
-    // Markdown → 笔记（sources 可以是多份，合并成同一页；单份时用 src）
-    const relSources = entry.sources ?? [entry.src];
-    const parts = [];
-    let missing = false;
-    for (const rel of relSources) {
-      const srcFile = path.join(DOCS_SRC, rel);
-      if (!fs.existsSync(srcFile)) {
-        console.log(`  ! 缺失 ${rel}，跳过`);
-        missing = true;
-        break;
-      }
-      let text = read(srcFile);
-      text = splitHeaderBlockquote(text);
-      text = protectMustache(text);
-      parts.push(text.trimEnd());
+    // Markdown → 笔记（每份源文档一页，拆分文档各自成页，不合并）
+    const srcFile = path.join(DOCS_SRC, entry.src);
+    if (!fs.existsSync(srcFile)) {
+      console.log(`  ! 缺失 ${entry.src}，跳过`);
+      continue;
     }
-    if (missing) continue;
 
-    const text = withFrontmatter(
-      parts.join("\n\n---\n\n"),
-      entry.title,
-      entry.dir,
-    );
+    let text = read(srcFile);
+    text = splitHeaderBlockquote(text);
+    text = protectMustache(text);
+    text = withFrontmatter(text, entry.title, entry.dir);
     write(path.join(PROJECT_DIR, entry.dir, entry.out), text);
     pages++;
   }

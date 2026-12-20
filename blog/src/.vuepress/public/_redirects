@@ -9,3 +9,9 @@
 /projects/01-%E7%B1%B3%E5%A5%87%E5%A6%99%E5%A6%99%E5%B1%8B  /projects/01-Lantern%E5%85%A8%E6%A0%88%E5%8D%9A%E5%AE%A2  301
 /projects/01-%E7%B1%B3%E5%A5%87%E5%A6%99%E5%A6%99%E5%B1%8B/  /projects/01-Lantern%E5%85%A8%E6%A0%88%E5%8D%9A%E5%AE%A2/  301
 /projects/01-%E7%B1%B3%E5%A5%87%E5%A6%99%E5%A6%99%E5%B1%8B/*  /projects/01-Lantern%E5%85%A8%E6%A0%88%E5%8D%9A%E5%AE%A2/:splat  301
+
+# 页面规格 / 技术方案拆分后旧单页 301 到总览页（2026-12-20）
+/projects/01-Lantern全栈博客/01-设计/04-页面规格.html  /projects/01-Lantern全栈博客/01-设计/04-页面规格/01-总线.html  301
+/projects/01-Lantern全栈博客/04-开发/02-技术方案.html  /projects/01-Lantern全栈博客/04-开发/02-技术方案/01-总线.html  301
+/projects/01-Lantern%E5%85%A8%E6%A0%88%E5%8D%9A%E5%AE%A2/01-%E8%AE%BE%E8%AE%A1/04-%E9%A1%B5%E9%9D%A2%E8%A7%84%E6%A0%BC.html  /projects/01-Lantern%E5%85%A8%E6%A0%88%E5%8D%9A%E5%AE%A2/01-%E8%AE%BE%E8%AE%A1/04-%E9%A1%B5%E9%9D%A2%E8%A7%84%E6%A0%BC/01-%E6%80%BB%E7%BA%BF.html  301
+/projects/01-Lantern%E5%85%A8%E6%A0%88%E5%8D%9A%E5%AE%A2/04-%E5%BC%80%E5%8F%91/02-%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88.html  /projects/01-Lantern%E5%85%A8%E6%A0%88%E5%8D%9A%E5%AE%A2/04-%E5%BC%80%E5%8F%91/02-%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88/01-%E6%80%BB%E7%BA%BF.html  301

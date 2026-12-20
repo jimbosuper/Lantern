@@ -137,7 +137,7 @@ blog/.wrangler/
 - 仓库分支：`master`
 - Cloudflare Pages：Root directory `blog`，构建命令 `npm run build`（线上没有源仓库，只构建已提交内容），输出 `src/.vuepress/dist`
 - 推送 `master` 即自动部署，不需要 GitHub Actions
-- 构建产物体积：当前 377 页、2,424 个文件、239 MB、站内链接 6,323 条 0 死链；Cloudflare 上限是 20,000 文件 / 单文件 25 MiB，还有余量
+- 构建产物体积：当前 387 页、2,444 个文件、239 MB、站内链接 6,536 条 0 死链；Cloudflare 上限是 20,000 文件 / 单文件 25 MiB，还有余量
 - 新增内容后**必须把同步产物一起提交**，否则线上还是旧内容
 - 旧链接重定向写在 `blog/src/.vuepress/public/_redirects`（Cloudflare Pages 读取），随构建产物上线
 
@@ -146,7 +146,7 @@ blog/.wrangler/
 - 改内容：去源仓库改，回来跑 `npm run sync`，再提交同步产物
 - 改项目文档：改 `<仓库根>/docs/`，回来跑 `npm run sync:project`，再提交 `src/projects/01-Lantern全栈博客` 的七个角色目录与 `public/project-assets/`；**`00-项目介绍`、`index.md`、`projects/README.md` 是手写，脚本不碰**
 - 改站点：直接改 `blog/src/.vuepress/` 或 `blog/scripts/`
-- 修改配置、布局或 `docs/` 后至少跑一次 `npm run build`，确认 377 页全部渲染、无 Vue 编译报错
+- 修改配置、布局或 `docs/` 后至少跑一次 `npm run build`，确认 387 页全部渲染、无 Vue 编译报错
 - 提交信息用「类型: 说明」格式，例如 `feat: 接入全栈笔记 v3`、`docs: 更新部署说明`
 
 ## 文档口径

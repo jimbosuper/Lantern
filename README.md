@@ -84,7 +84,7 @@ NOTES_SRC=/path/to/fullstack-notes WORKFLOW_SRC=/path/to/fullstack-workflow npm 
 
 ## 部署
 
-推送到 `master` 后由 Cloudflare Pages 自动构建发布。当前产物 377 页 / 2,424 个文件 / 239 MB，站内 6,323 条链接 0 死链。
+推送到 `master` 后由 Cloudflare Pages 自动构建发布。当前产物 387 页 / 2,444 个文件 / 239 MB，站内 6,536 条链接 0 死链。
 
 | 配置项 | 值 |
 | --- | --- |
