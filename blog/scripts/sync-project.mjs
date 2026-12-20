@@ -59,31 +59,59 @@ const h1Of = (text) => {
  * 渲染出来就是「PRD1 … 审查：… 放行：…」挤成一长串。
  * 在每两行之间插一个空的 > 行，让每项各自成段。
  *
- * 只处理第一个 # 标题之前的那段，正文里的引用块不动。
+ * 支持两种位置：旧写法在 # 标题之前；v2.3.0 写法在 # 标题之后、
+ * 第一个 ## 标题之前的头部引用块。正文里的引用块不动。
  */
 function splitHeaderBlockquote(text) {
   const lines = text.split("\n");
   const headingIndex = lines.findIndex((l) => l.startsWith("# "));
-  const end = headingIndex === -1 ? lines.length : headingIndex;
+  const insertBefore = new Set();
 
-  const out = [];
-  let inHeader = false;
+  const markQuoteBlock = (start, end) => {
+    let prevQuote = false;
+    for (let i = start; i < end; i++) {
+      const line = lines[i];
+      if (line.startsWith(">")) {
+        if (prevQuote && lines[i - 1] !== ">" && line !== ">") {
+          insertBefore.add(i);
+        }
+        prevQuote = true;
+      } else {
+        prevQuote = false;
+      }
+    }
+  };
 
-  for (let i = 0; i < end; i++) {
-    const line = lines[i];
-    const isQuote = line.startsWith(">");
+  if (headingIndex === -1) {
+    markQuoteBlock(0, lines.length);
+  } else {
+    // 旧写法：头部引用块在 H1 之前
+    if (headingIndex > 0) markQuoteBlock(0, headingIndex);
 
-    if (isQuote) {
-      if (inHeader && out.length && out[out.length - 1] !== ">") out.push(">");
-      inHeader = true;
-      out.push(line);
-    } else {
-      inHeader = false;
-      out.push(line);
+    // 新写法：H1 之后、第一个 ## 之前的首个引用块
+    const firstH2 = lines.findIndex(
+      (l, i) => i > headingIndex && l.startsWith("## "),
+    );
+    const limit = firstH2 === -1 ? lines.length : firstH2;
+    let quoteStart = -1;
+    for (let i = headingIndex + 1; i < limit; i++) {
+      if (lines[i].startsWith(">")) {
+        quoteStart = i;
+        break;
+      }
+    }
+    if (quoteStart !== -1) {
+      let quoteEnd = quoteStart;
+      while (quoteEnd < limit && lines[quoteEnd].startsWith(">")) quoteEnd++;
+      markQuoteBlock(quoteStart, quoteEnd);
     }
   }
 
-  out.push(...lines.slice(end));
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (insertBefore.has(i)) out.push(">");
+    out.push(lines[i]);
+  }
   return out.join("\n");
 }
 
@@ -110,7 +138,8 @@ function protectMustache(text) {
 /* ---------------- 映射表 ---------------- */
 
 /**
- * src   —— 相对 docs/ 的路径
+ * src   —— 相对 docs/ 的路径（单份 Markdown）
+ * sources —— 多份 Markdown 合并成同一页（页面规格总线 + 6 屏组、技术方案总线 + 2 模块）
  * out   —— 相对 01-Lantern全栈博客/<角色>/ 的文件名
  *
  * 文件名里的序号与 docs/ 完全一致（03-PRD、04-术语表…），
@@ -135,9 +164,17 @@ const MAP = [
   },
   {
     dir: "01-设计",
-    src: "01-设计/04-页面规格/v1.0.0/01-全栈笔记站_页面规格_v1.0.0_20261207.md",
     out: "04-页面规格.md",
     title: "页面规格",
+    sources: [
+      "01-设计/04-页面规格/v1.0.0/01-全栈笔记站_页面规格_总线_v1.0.0_20261207.md",
+      "01-设计/04-页面规格/v1.0.0/02-首页_页面规格_屏组_v1.0.0_20261207.md",
+      "01-设计/04-页面规格/v1.0.0/03-笔记_页面规格_屏组_v1.0.0_20261207.md",
+      "01-设计/04-页面规格/v1.0.0/04-工作流_页面规格_屏组_v1.0.0_20261207.md",
+      "01-设计/04-页面规格/v1.0.0/05-项目_页面规格_屏组_v1.0.0_20261207.md",
+      "01-设计/04-页面规格/v1.0.0/06-资源_页面规格_屏组_v1.0.0_20261207.md",
+      "01-设计/04-页面规格/v1.0.0/07-方法_页面规格_屏组_v1.0.0_20261207.md",
+    ],
   },
 
   // 02-产品（04-PRD、05-术语表；01-需求池、02-BRD、03-MRD 本项目没有）
@@ -205,9 +242,13 @@ const MAP = [
   },
   {
     dir: "04-开发",
-    src: "04-开发/02-技术方案/v1.0.0/01-站点从零搭建_技术方案_v1.0.0_20261207.md",
     out: "02-技术方案.md",
     title: "技术方案 · 站点从零搭建",
+    sources: [
+      "04-开发/02-技术方案/v1.0.0/01-站点从零搭建_技术方案_总线_v1.0.0_20261207.md",
+      "04-开发/02-技术方案/v1.0.0/02-内容同步_技术方案_模块_v1.0.0_20261207.md",
+      "04-开发/02-技术方案/v1.0.0/03-站点呈现_技术方案_模块_v1.0.0_20261207.md",
+    ],
   },
   {
     dir: "04-开发",
@@ -378,17 +419,29 @@ function syncProject() {
       continue;
     }
 
-    // Markdown → 笔记
-    const srcFile = path.join(DOCS_SRC, entry.src);
-    if (!fs.existsSync(srcFile)) {
-      console.log(`  ! 缺失 ${entry.src}，跳过`);
-      continue;
+    // Markdown → 笔记（sources 可以是多份，合并成同一页；单份时用 src）
+    const relSources = entry.sources ?? [entry.src];
+    const parts = [];
+    let missing = false;
+    for (const rel of relSources) {
+      const srcFile = path.join(DOCS_SRC, rel);
+      if (!fs.existsSync(srcFile)) {
+        console.log(`  ! 缺失 ${rel}，跳过`);
+        missing = true;
+        break;
+      }
+      let text = read(srcFile);
+      text = splitHeaderBlockquote(text);
+      text = protectMustache(text);
+      parts.push(text.trimEnd());
     }
+    if (missing) continue;
 
-    let text = read(srcFile);
-    text = splitHeaderBlockquote(text);
-    text = protectMustache(text);
-    text = withFrontmatter(text, entry.title, entry.dir);
+    const text = withFrontmatter(
+      parts.join("\n\n---\n\n"),
+      entry.title,
+      entry.dir,
+    );
     write(path.join(PROJECT_DIR, entry.dir, entry.out), text);
     pages++;
   }

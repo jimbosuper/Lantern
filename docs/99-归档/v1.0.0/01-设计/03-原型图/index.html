@@ -1,0 +1,3247 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern 全栈博客 · 功能演示原型</title>
+<style>
+
+  :root {
+    --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "PingFang SC", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+    --white: #ffffff;
+    --bg: #ffffff;
+    --bg-subtle: #f6f6f7;
+    --text: #3c3c43;
+    --text-78: rgba(60, 60, 67, 0.78);
+    --text-56: rgba(60, 60, 67, 0.56);
+    --brand: #2f845d;
+    --brand-hover: #43bc85;
+    --brand-solid: #3ca978;
+    --brand-tint: rgba(47, 132, 93, 0.08);
+    --brand-tint-strong: rgba(47, 132, 93, 0.14);
+    --border: #c2c2c4;
+    --divider: #e2e2e3;
+    --hover-tint: rgba(60, 60, 67, 0.05);
+
+    --gradient-text: linear-gradient(92deg, #0f9d6b 0%, #2f7df6 55%, #8b5cf6 100%);
+    --gradient-mark: linear-gradient(140deg, #0f9d6b, #2f7df6);
+
+    --glass-bg: rgba(255, 255, 255, 0.62);
+    --glass-blur: blur(8px);
+    --glass-shadow: 0 0 0 1px #c2c2c4, 0 1px 2px rgba(60, 60, 67, 0.04);
+    --card-hover-shadow: 0 0 0 1px #a9a9ad, 0 8px 20px rgba(60, 60, 67, 0.08);
+
+    --aurora-grid: rgba(60, 60, 67, 0.055);
+    --aurora-green: rgba(98, 220, 170, 0.28);
+    --aurora-blue: rgba(120, 180, 255, 0.22);
+    --aurora-purple: rgba(200, 150, 255, 0.16);
+
+    --fs-hero: 3.6rem;
+    --fs-sub: 1.6rem;
+    --fs-h1: 1.75rem;
+    --fs-h2: 1.25rem;
+    --fs-h3: 1.0625rem;
+    --fs-body: 1rem;
+    --fs-table: 0.875rem;
+    --fs-side: 0.8125rem;
+    --fs-group: 0.86rem;
+    --lh-body: 1.75;
+
+    --nav-h: 60px;
+    --side-w: 288px;
+    --content-max: 1080px;
+    --home-max: 1160px;
+    --toc-w: 256px;
+    --card-radius: 0.85rem;
+    --card-pad: 16px;
+    --btn-radius: 2rem;
+    --btn-secondary-bg: rgba(142, 150, 170, 0.1);
+    --btn-secondary-hover: rgba(142, 150, 170, 0.18);
+    --bar-h: 48px;
+    --avatar-size: 290px;
+
+    --stage-bg: #ececef;
+    --frame-shadow: 0 12px 40px rgba(30, 30, 40, 0.18);
+    --nav-bg: rgba(255, 255, 255, 0.9);
+    --avatar-grad: linear-gradient(145deg, rgba(98, 220, 170, 0.42), rgba(120, 180, 255, 0.34) 58%, rgba(200, 150, 255, 0.30));
+    --avatar-inner: rgba(255, 255, 255, 0.5);
+    --avatar-inner-ring: rgba(255, 255, 255, 0.6);
+    --avatar-shadow: 0 0 0 1px var(--border), 0 12px 32px rgba(60, 60, 67, 0.10);
+    --btn-shadow: 0 1px 2px rgba(47, 132, 93, 0.24);
+    --tab-active-bg: #2c2c31;
+    --shimmer-base: #f6f6f7;
+    --shimmer-sweep: #ececef;
+
+    /* 原型工具条（道具层）：刻意与产品界面反色，一眼可辨 */
+    --proto-bg: #17181c;
+    --proto-fg: rgba(255, 255, 255, 0.66);
+    --proto-fg-strong: #ffffff;
+    --proto-fg-dim: rgba(255, 255, 255, 0.62);
+    --proto-pill-bg: rgba(255, 255, 255, 0.07);
+    --proto-pill-border: rgba(255, 255, 255, 0.12);
+    --proto-pill-hover: rgba(255, 255, 255, 0.10);
+    --proto-active-bg: #f4f4f5;
+    --proto-active-fg: #17181c;
+
+    --code-bg: #fbfbfc;
+    --code-text: #2f3138;
+    --code-line-no: #b4b4ba;
+    --tok-kw: #6d3fd6;
+    --tok-type: #1f66d0;
+    --tok-fn: #8a5a00;
+
+    --danger-text: #8c2f2f;
+    --danger-border: #e0b4b4;
+    --danger-bg: #fdf3f3;
+
+    --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; padding: 0; }
+
+  body {
+    height: 100dvh;
+    overflow: hidden;
+    background: var(--stage-bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { color: var(--brand-hover); }
+
+  :focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px; height: 1px;
+    padding: 0; margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* ---------- 原型工具条 ---------- */
+
+  .app { height: 100dvh; display: flex; flex-direction: column; }
+
+  /* 原型工具条：刻意做成深色，与白色产品界面分开——它是道具，不是产品的一部分 */
+  .proto-bar {
+    flex: 0 0 auto;
+    height: var(--bar-h);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 0 16px;
+    background: var(--proto-bg);
+    color: var(--proto-fg);
+    border-bottom: 0;
+    position: relative;
+    z-index: 50;
+  }
+
+  .proto-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.75rem;
+    color: var(--proto-fg-dim);
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+  }
+
+  .proto-j {
+    width: 18px; height: 18px;
+    border-radius: 5px;
+    display: grid;
+    place-items: center;
+    background: var(--gradient-mark);
+    color: var(--white);
+    font-size: 0.625rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    flex: 0 0 auto;
+  }
+
+  .proto-device {
+    display: flex;
+    gap: 2px;
+    margin-left: auto;
+    padding: 4px;
+    background: var(--proto-pill-bg);
+    border-radius: 10px;
+  }
+
+  .proto-device button {
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    color: var(--proto-fg);
+    padding: 6px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.18s var(--ease), color 0.18s var(--ease);
+  }
+
+  .proto-device button:hover { color: var(--proto-fg-strong); background: var(--proto-pill-hover); }
+
+  .proto-device button.is-active {
+    background: var(--brand);
+    color: var(--white);
+  }
+
+  .stage {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    background: var(--stage-bg);
+  }
+
+  .app[data-device="mobile"] .stage { padding: 16px; }
+  .app[data-device="tablet"] .stage { padding: 20px; }
+
+  .frame {
+    width: 100%;
+    max-width: 1920px;
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background: var(--bg);
+    container-type: inline-size;
+    position: relative;
+  }
+
+  .app[data-device="tablet"] .frame { width: 768px; max-width: 100%; border-radius: 14px; box-shadow: var(--frame-shadow), 0 0 0 1px var(--border); }
+  .app[data-device="mobile"] .frame {
+    width: 390px;
+    max-width: 100%;
+    border-radius: 18px;
+    box-shadow: var(--frame-shadow), 0 0 0 1px var(--border);
+  }
+
+  .frame::-webkit-scrollbar { width: 10px; }
+  .frame::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 10px;
+    border: 3px solid var(--bg);
+  }
+
+  .screen { display: none; min-height: 100%; }
+
+  .screen.is-active { display: block; }
+  [hidden] { display: none !important; }
+
+  /* ---------- 站内顶部导航 ---------- */
+
+  .site-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: var(--nav-h);
+    background: var(--nav-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .nav-inner {
+    height: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 11.2px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 0 0 auto;
+    color: var(--brand);
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .brand:hover { color: var(--brand); }
+
+  .brand-mark {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: var(--gradient-mark);
+    color: var(--white);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    flex: 0 0 auto;
+  }
+
+  .site-nav {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar { display: none; }
+
+  .site-nav a {
+    padding: 0 4px;
+    line-height: 32px;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-78);
+    white-space: nowrap;
+    transition: color 0.18s var(--ease);
+  }
+
+  .site-nav a:hover { color: var(--text); }
+
+  .site-nav a.is-active {
+    color: var(--brand);
+    background: transparent;
+    font-weight: 500;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+  }
+
+  .nav-search {
+    width: 130px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 9px;
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text-56);
+    font-family: inherit;
+    font-size: 0.8125rem;
+    cursor: pointer;
+    transition: background 0.18s var(--ease), color 0.18s var(--ease);
+  }
+
+  .nav-search:hover { background: var(--bg-subtle); color: var(--text); }
+
+  .search-keys { display: flex; gap: 2px; }
+
+  .dir-desc { margin: 0; font-size: 0.8125rem; line-height: 1.6; color: var(--text-78); }
+
+  .search-keys kbd {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 4px;
+    display: grid;
+    place-items: center;
+    border: 1px solid var(--divider);
+    border-radius: 4px;
+    background: var(--bg-subtle);
+    color: var(--text-56);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    line-height: 1;
+  }
+
+  .nav-theme {
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text-78);
+    cursor: pointer;
+    transition: background 0.18s var(--ease), color 0.18s var(--ease);
+  }
+
+  .nav-theme:hover { background: var(--bg-subtle); color: var(--text); }
+  .nav-theme svg { width: 18px; height: 18px; }
+
+  /* ---------- 首页 ---------- */
+
+  .screen[data-screen="home"] {
+    background-color: var(--bg);
+    background-image:
+      radial-gradient(520px 420px at 18% 26%, var(--aurora-green), transparent 70%),
+      radial-gradient(480px 380px at 82% 20%, var(--aurora-blue), transparent 70%),
+      radial-gradient(680px 480px at 50% 96%, var(--aurora-purple), transparent 72%),
+      linear-gradient(to right, var(--aurora-grid) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--aurora-grid) 1px, transparent 1px);
+    background-size: auto, auto, auto, 2rem 2rem, 2rem 2rem;
+    background-attachment: fixed;
+  }
+
+  .home-wrap {
+    max-width: var(--home-max);
+    margin: 0 auto;
+    padding: 0;
+  }
+
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    gap: 48px;
+    padding: 88px 0 56px;
+  }
+
+  .hero-copy { min-width: 0; width: 543px; max-width: 100%; }
+
+  .hero h1 {
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 0 20px;
+    font-size: var(--fs-hero);
+    line-height: 1.5;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-sub {
+    max-width: 35rem;
+    margin: 0 0 32px;
+    font-size: var(--fs-sub);
+    line-height: 1.3;
+    font-weight: 500;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    padding: 9.6px 24px;
+    border-radius: 32px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    line-height: 1.5;
+    transition: background 0.18s var(--ease), box-shadow 0.18s var(--ease), transform 0.18s var(--ease);
+  }
+
+  .btn:active { transform: translateY(1px); }
+
+  .btn-primary {
+    background: var(--brand-solid);
+    color: var(--white);
+    box-shadow: var(--btn-shadow);
+  }
+
+  .btn-primary:hover { background: var(--brand-hover); color: var(--white); }
+
+  .btn-secondary {
+    background: var(--btn-secondary-bg);
+    color: var(--text);
+  }
+
+  .btn-secondary:hover { background: var(--btn-secondary-hover); color: var(--text); }
+
+  .avatar {
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+    margin: 16px;
+    border-radius: 24px;
+    position: relative;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: var(--avatar-grad);
+    box-shadow: var(--avatar-shadow);
+  }
+
+  .avatar::before {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    border-radius: 1rem;
+    background: var(--avatar-inner);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: inset 0 0 0 1px var(--avatar-inner-ring);
+  }
+
+  .avatar-mono {
+    position: relative;
+    font-size: 4rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    background: var(--gradient-text);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: 0 0 72px;
+  }
+
+  .dir-card {
+    display: block;
+    margin: 8px;
+    padding: var(--card-pad);
+    border-radius: var(--card-radius);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    box-shadow: var(--glass-shadow);
+    color: var(--text);
+    transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease);
+  }
+
+  .dir-card:hover {
+    color: var(--text);
+    transform: translateY(-2px);
+    box-shadow: var(--card-hover-shadow);
+  }
+
+  .dir-icon {
+    width: 22.88px; height: 22.88px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    background: var(--brand-tint);
+    color: var(--brand);
+  }
+
+  .dir-icon svg { width: 20px; height: 20px; }
+
+  .dir-card h3 {
+    margin: 0 0 8px;
+    font-size: 1.3rem;
+    line-height: 26px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .dir-card p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 22.4px;
+    font-weight: 500;
+    color: var(--text-78);
+  }
+
+  .about {
+    max-width: none;
+    margin: 0;
+    padding: 8px 0 88px;
+  }
+
+  .about h2 {
+    margin: 0 0 24px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .about p {
+    margin: 0 0 11.2px;
+    font-size: 0.92rem;
+    line-height: 25.02px;
+    color: var(--text);
+  }
+
+  .about p:last-child { margin-bottom: 0; }
+
+  .site-footer {
+    padding: 32px 24px 44px;
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--text-56);
+    border-top: 1px solid var(--divider);
+  }
+
+  /* 首页这类「内容不够高」的屏：让主区至少占满可视高，页脚才沉底 */
+  .screen.is-active > main { min-height: calc(100dvh - var(--bar-h) - var(--nav-h) - 96px); }
+
+  /* ---------- 目录型页面 ---------- */
+
+  .layout {
+    display: grid;
+    grid-template-columns: var(--side-w) minmax(0, 1fr);
+    align-items: start;
+    min-height: calc(100dvh - var(--bar-h) - var(--nav-h));
+  }
+
+  .sidebar {
+    position: sticky;
+    top: var(--nav-h);
+    align-self: start;
+    height: calc(100dvh - var(--bar-h) - var(--nav-h));
+    overflow-y: auto;
+    padding: 20px 12px 32px;
+    background: var(--bg-subtle);
+    border-right: 1px solid var(--divider);
+    scrollbar-width: thin;
+  }
+
+  .side-group {
+    padding: 0 10px 10px;
+    font-size: var(--fs-group);
+    font-weight: 600;
+    color: var(--text);
+    letter-spacing: 0.01em;
+  }
+
+  .side-list,
+  .side-list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .side-list ul { margin-top: 2px; padding-left: 12px; }
+
+  .side-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 7px;
+    font-size: var(--fs-side);
+    line-height: 1.5;
+    color: var(--text-78);
+  }
+
+  a.side-item:hover { background: var(--hover-tint); color: var(--text); }
+
+  .side-item.is-open { color: var(--text); font-weight: 500; }
+
+  .side-item.is-active {
+    color: var(--brand);
+    background: var(--brand-tint);
+    font-weight: 600;
+  }
+
+  .side-item .chev {
+    margin-left: auto;
+    color: var(--text-56);
+    font-size: 0.875rem;
+    line-height: 1;
+  }
+
+  .side-item.is-open .chev { color: var(--text-78); }
+  .side-item.is-active .chev { color: var(--brand); }
+
+  .side-note {
+    display: block;
+    padding: 5px 10px;
+    font-size: 0.75rem;
+    color: var(--text-56);
+    line-height: 1.5;
+  }
+
+  /* 全栈项目：一行一个项目，不是卡片墙 */
+  .project-list { display: flex; flex-direction: column; gap: 10px; margin-top: 18px; }
+  .project-row {
+    display: grid;
+    grid-template-columns: minmax(0, 220px) 90px minmax(0, 1fr);
+    align-items: baseline;
+    gap: 14px;
+    padding: 14px 16px;
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    background: var(--bg-subtle);
+  }
+  .project-row:hover { border-color: var(--border); background: var(--brand-tint); }
+  .project-row.is-placeholder { opacity: 0.72; }
+  .project-name { font-weight: 600; font-size: 0.9375rem; color: var(--text); }
+  .project-state { font-size: 0.75rem; color: var(--brand); }
+  .project-row.is-placeholder .project-state { color: var(--text-56); }
+  .project-desc { font-size: 0.8125rem; color: var(--text-78); line-height: 1.6; }
+  .rule-list { margin: 10px 0 0; padding-left: 20px; font-size: 0.875rem; line-height: 1.9; color: var(--text-78); }
+
+  .page {
+    width: 100%;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 40px 48px 96px;
+    min-width: 0;
+  }
+
+  .page-head { margin-bottom: 8px; }
+
+  .page-notes {
+    max-width: 784px;
+    padding: 0 0 96px;
+  }
+
+  .page-notes .page-head h1 {
+    padding-top: 60px;
+    font-size: 2.2rem;
+    line-height: 44px;
+  }
+
+  .page-notes table.data { font-size: 1rem; }
+
+  .page-head h1 {
+    margin: 0 0 10px;
+    font-size: var(--fs-h1);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8125rem;
+    color: var(--text-56);
+    line-height: 1.5;
+  }
+
+  .meta span { white-space: nowrap; }
+  .meta span:not(:last-child)::after {
+    content: "·";
+    margin-left: 8px;
+    color: var(--border);
+  }
+
+  .page-intro {
+    max-width: 64ch;
+    margin: 20px 0 32px;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+    color: var(--text-78);
+  }
+
+  .section-title {
+    margin: 40px 0 18px;
+    padding-bottom: 10px;
+    font-size: var(--fs-h2);
+    font-weight: 600;
+    line-height: 1.5;
+    border-bottom: 1px solid var(--divider);
+    scroll-margin-top: calc(var(--nav-h) + 16px);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    margin: 0 0 8px;
+    border-radius: 8px;
+    border: 1px solid var(--divider);
+  }
+
+  table.data {
+    width: 100%;
+    min-width: 520px;
+    border-collapse: collapse;
+    background: var(--bg);
+    font-size: var(--fs-table);
+    line-height: 1.6;
+  }
+
+  table.data th {
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--text);
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  table.data td {
+    padding: 10px 14px;
+    vertical-align: top;
+    color: var(--text);
+    border-bottom: 1px solid var(--divider);
+  }
+
+  table.data tbody tr:last-child td { border-bottom: 0; }
+
+  .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  table.data tr.total td {
+    font-weight: 700;
+    background: var(--bg-subtle);
+    border-top: 1px solid var(--border);
+  }
+
+  table.data a:hover { text-decoration: underline; }
+
+  .sep { color: var(--border); }
+  .dash { color: var(--text-56); }
+
+  .detail-block { margin-top: 32px; }
+
+  .detail-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .detail-head h3 {
+    margin: 0;
+    font-size: var(--fs-h3);
+    font-weight: 600;
+  }
+
+  .detail-head span {
+    font-size: 0.8125rem;
+    color: var(--text-56);
+  }
+
+  .subtoc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: 0.8125rem;
+    color: var(--text-78);
+  }
+
+  .subtoc i {
+    font-style: normal;
+    color: var(--text-56);
+  }
+
+  .more-note {
+    margin: 28px 0 0;
+    padding: 20px;
+    border-radius: 8px;
+    background: var(--bg-subtle);
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--text-56);
+  }
+
+  .lead {
+    margin: 20px 0 12px;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .lead-sub {
+    margin: 0 0 28px;
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    color: var(--text-78);
+  }
+
+  .table-note {
+    margin: 16px 0 0;
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  code {
+    padding: 1px 5px;
+    border: 1px solid var(--divider);
+    border-radius: 4px;
+    background: var(--bg-subtle);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 0.8125em;
+    white-space: nowrap;
+  }
+
+  /* ---------- 笔记正文 ---------- */
+
+  .note-layout {
+    display: grid;
+    grid-template-columns: var(--side-w) minmax(0, 1fr) var(--toc-w);
+    align-items: start;
+    min-height: calc(100% - var(--nav-h));
+  }
+
+  .article {
+    width: 100%;
+    max-width: var(--content-max);
+    margin: 0 auto;
+    padding: 40px 48px 96px;
+    min-width: 0;
+  }
+
+  .article p {
+    margin: 0 0 18px;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+  }
+
+  .quote {
+    margin: 24px 0 32px;
+    padding: 16px 22px;
+    border-left: 3px solid var(--brand);
+    border-radius: 0 8px 8px 0;
+    background: var(--bg-subtle);
+    color: var(--text-78);
+  }
+
+  .quote p {
+    margin: 0 0 12px;
+    line-height: var(--lh-body);
+  }
+
+  .quote p:last-child { margin-bottom: 0; }
+
+  .toc {
+    position: sticky;
+    top: var(--nav-h);
+    align-self: start;
+    height: calc(100dvh - var(--bar-h) - var(--nav-h));
+    overflow-y: auto;
+    padding: 40px 24px 40px 8px;
+  }
+
+  .toc-label {
+    margin: 0 0 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--text-56);
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    border-left: 1px solid var(--divider);
+  }
+
+  .toc-list a {
+    display: block;
+    margin-left: -1px;
+    padding: 6px 0 6px 14px;
+    border-left: 2px solid transparent;
+    font-size: var(--fs-side);
+    line-height: 1.5;
+    color: var(--text-78);
+  }
+
+  .toc-list a:hover { color: var(--text); }
+
+  .toc-list a.is-active {
+    color: var(--brand);
+    border-left-color: var(--brand);
+    font-weight: 600;
+  }
+
+  .code-block {
+    margin: 18px 0 28px;
+    border: 1px solid var(--divider);
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--code-bg);
+  }
+
+  .code-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 14px;
+    background: var(--bg-subtle);
+    border-bottom: 1px solid var(--divider);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--text-56);
+  }
+
+  .code-body {
+    margin: 0;
+    padding: 16px 0;
+    overflow-x: auto;
+    background: var(--code-bg);
+    font-size: 0.8125rem;
+    line-height: 1.8;
+    color: var(--code-text);
+    counter-reset: line;
+  }
+
+  .code-body code {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    font-size: inherit;
+    white-space: normal;
+  }
+
+  .code-line {
+    display: block;
+    position: relative;
+    padding: 0 18px 0 52px;
+    white-space: pre;
+    font-family: var(--font-mono);
+  }
+
+  .code-line::before {
+    counter-increment: line;
+    content: counter(line);
+    position: absolute;
+    left: 0;
+    width: 32px;
+    text-align: right;
+    color: var(--code-line-no);
+  }
+
+  .tok-ann { color: var(--brand); }
+  .tok-kw { color: var(--tok-kw); }
+  .tok-type { color: var(--tok-type); }
+  .tok-fn { color: var(--tok-fn); }
+
+  /* Mermaid 四态预留：正文未提供图表内容，故不注入虚构图块 */
+  .mermaid-skeleton {
+    height: 96px;
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--shimmer-base) 25%, var(--shimmer-sweep) 37%, var(--shimmer-base) 63%);
+    background-size: 400% 100%;
+    animation: shimmer 1.4s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 100% 0; }
+    100% { background-position: 0 0; }
+  }
+
+  .mermaid-error {
+    padding: 12px 14px;
+    border: 1px solid var(--danger-border);
+    border-radius: 8px;
+    background: var(--danger-bg);
+    color: var(--danger-text);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  /* ---------- 响应式 ---------- */
+
+  @container (max-width: 1180px) {
+    .note-layout { grid-template-columns: var(--side-w) minmax(0, 1fr); }
+    .toc { display: none; }
+    .home-wrap { padding: 0 24px; }
+  }
+
+  @container (max-width: 900px) {
+    .layout,
+    .note-layout { grid-template-columns: minmax(0, 1fr); }
+    .sidebar { display: none; }
+    .card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero { flex-direction: column; gap: 32px; }
+    .avatar { width: 180px; height: 180px; }
+    .page,
+    .article { padding: 32px 28px 80px; }
+  }
+
+  @container (max-width: 620px) {
+    .hero { padding: 56px 0 40px; }
+    .hero h1 { font-size: 2.35rem; }
+    .hero-sub { font-size: 1.15rem; }
+    .avatar { width: 140px; height: 140px; border-radius: 1.25rem; order: -1; }
+    .avatar::before { inset: 12px; border-radius: 0.9rem; }
+    .avatar-mono { font-size: 2.6rem; }
+    .card-grid { grid-template-columns: minmax(0, 1fr); margin-bottom: 56px; }
+    .brand-name { display: none; }
+    .nav-inner { padding: 0 16px; gap: 12px; }
+    .site-nav a { padding: 7px 9px; font-size: 0.8125rem; }
+    .home-wrap { padding: 0 18px; }
+    .page,
+    .article { padding: 28px 18px 72px; }
+    .about { padding-bottom: 64px; }
+    table.data { font-size: 0.8125rem; }
+    .page-notes table.data { font-size: 0.8125rem; }
+    table.data th,
+    table.data td { padding: 9px 11px; }
+  }
+
+  @media (max-width: 1180px) {
+    .proto-bar { flex-wrap: wrap; height: auto; padding: 6px 10px; gap: 6px; }
+    .proto-states { order: 2; margin-left: 0; }
+    .proto-device { order: 3; margin-left: 0; }
+    .proto-device button { padding: 5px 8px; font-size: 0.75rem; }
+  }
+
+  @media (max-width: 720px) {
+    .proto-brand { display: none; }
+    .proto-bar { gap: 8px; padding: 0 8px; }
+    .proto-device { margin-left: auto; }
+    .proto-device button { padding: 5px 8px; font-size: 0.75rem; }
+    .app[data-device="mobile"] .stage { padding: 8px; }
+  }
+
+  /* 手机档：产品导航换行，不许被裁掉——切屏只有这一条路 */
+  .app[data-device="mobile"] .site-topbar { height: auto; }
+  .app[data-device="mobile"] .nav-inner { flex-wrap: wrap; padding: 8px 14px; gap: 6px 10px; }
+  .app[data-device="mobile"] .site-nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 0 2px;
+    overflow-x: visible;
+  }
+  .app[data-device="mobile"] .site-nav a { line-height: 26px; padding: 0 6px; font-size: 0.8125rem; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ---------- 深色令牌（手动切换，不跟随系统） ---------- */
+  [data-theme="dark"] {
+    --white: #1b1b1f;
+    --bg: #1b1b1f;
+    --bg-subtle: #202127;
+    --text: #ebebf5db;
+    --text-78: rgba(235, 235, 245, 0.78);
+    --text-56: rgba(235, 235, 245, 0.56);
+    --brand: #56c392;
+    --brand-hover: #6fdda8;
+    --brand-solid: #3fb37f;
+    --brand-tint: rgba(86, 195, 146, 0.12);
+    --brand-tint-strong: rgba(86, 195, 146, 0.2);
+    --border: #3c3f44;
+    --divider: #2e2e32;
+    --hover-tint: rgba(235, 235, 245, 0.06);
+    --gradient-text: linear-gradient(92deg, #6ee7b7 0%, #7ab8ff 55%, #c4a6ff 100%);
+    --glass-bg: rgba(32, 33, 39, 0.62);
+    --glass-shadow: 0 0 0 1px #3c3f44, 0 1px 2px rgba(0, 0, 0, 0.3);
+    --card-hover-shadow: 0 0 0 1px #4a4d54, 0 8px 20px rgba(0, 0, 0, 0.35);
+    --aurora-grid: rgba(235, 235, 245, 0.055);
+    --aurora-green: rgba(110, 231, 183, 0.2);
+    --aurora-blue: rgba(122, 184, 255, 0.18);
+    --aurora-purple: rgba(196, 166, 255, 0.15);
+    --nav-bg: rgba(27, 27, 31, 0.9);
+    --stage-bg: #111113;
+    --code-bg: #16161a;
+    --code-text: #d7d7e0;
+    --shimmer-base: #202127;
+    --shimmer-sweep: #2a2b31;
+    --danger-text: #f2a1a1;
+    --danger-border: #5b3333;
+    --danger-bg: #2a1c1c;
+
+    /* 深色下产品界面也变深了，道具层改用「更亮一档 + 主色描边」才分得开 */
+    --proto-bg: #2b2d33;
+    --proto-fg: rgba(255, 255, 255, 0.78);
+    --proto-pill-bg: rgba(255, 255, 255, 0.10);
+    --proto-pill-border: rgba(255, 255, 255, 0.16);
+    --proto-active-bg: var(--brand);
+    --proto-active-fg: #0d1a13;
+  }
+
+  /* ---------- 四态 ---------- */
+
+  .screen-body { display: block; }
+  .screen-body.is-hidden { display: none; }
+
+  .state-panel { display: none; }
+  .state-panel.is-on { display: block; }
+
+  .state-note {
+    margin: 0 auto;
+    max-width: var(--content-max);
+    padding: 40px 48px 96px;
+  }
+
+  /* 状态面板只在正文区里：宽屏走版心，窄屏跟着内容区缩 */
+  @container (max-width: 900px) {
+    .state-note { padding: 32px 28px 80px; }
+  }
+  @container (max-width: 620px) {
+    .state-note { padding: 24px 18px 64px; }
+  }
+  .state-card {
+    border: 1px solid var(--divider);
+    border-radius: 12px;
+    background: var(--bg-subtle);
+    padding: 28px 26px;
+  }
+  .state-card.state-error { border-color: var(--danger-border); background: var(--danger-bg); }
+  .state-card h2 { margin: 0 0 8px; font-size: 1.0625rem; }
+  .state-card p { margin: 0 0 16px; color: var(--text-78); font-size: 0.875rem; line-height: 1.75; max-width: 60ch; }
+  .state-card .state-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
+  .state-card .btn { font-size: 0.8125rem; }
+  .skeleton-line { height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--shimmer-base) 25%, var(--shimmer-sweep) 37%, var(--shimmer-base) 63%); background-size: 400% 100%; animation: shimmer 1.4s ease-in-out infinite; margin: 10px 0; }
+  .skeleton-line.w60 { width: 60%; }
+  .skeleton-line.w80 { width: 80%; }
+  .skeleton-line.w40 { width: 40%; }
+  .slow-hint { font-size: 0.8125rem; color: var(--text-56); }
+
+  /* ---------- 原型工具条：四态 chip ---------- */
+  .proto-states {
+    display: flex;
+    gap: 2px;
+    margin-left: 24px;
+    background: var(--proto-pill-bg);
+    border: 1px solid var(--proto-pill-border);
+    border-radius: 10px;
+    padding: 4px;
+  }
+  .proto-states button {
+    border: 0;
+    background: transparent;
+    color: var(--proto-fg);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    padding: 5px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    transition: background 0.18s var(--ease), color 0.18s var(--ease);
+  }
+  .proto-states button:hover { color: var(--proto-fg-strong); background: var(--proto-pill-hover); }
+  .proto-states button.is-active { background: var(--proto-active-bg); color: var(--proto-active-fg); font-weight: 600; }
+
+  /* ---------- 搜索面板 ---------- */
+  .search-layer { position: fixed; inset: 0; background: rgba(20, 20, 24, 0.38); display: none; z-index: 40; }
+  .search-layer.is-open { display: flex; align-items: flex-start; justify-content: center; padding-top: 12vh; }
+  .search-panel { width: 520px; max-width: calc(100% - 32px); background: var(--bg); border-radius: 12px; border: 1px solid var(--divider); box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28); overflow: hidden; }
+  .search-input { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--divider); }
+  .search-input input { flex: 1; border: 0; outline: 0; background: transparent; color: var(--text); font-family: inherit; font-size: 0.9375rem; }
+  .search-input kbd { font-size: 0.6875rem; color: var(--text-56); border: 1px solid var(--divider); border-radius: 4px; padding: 1px 5px; }
+  .search-results { max-height: 300px; overflow: auto; padding: 6px; }
+  .search-item { display: block; padding: 8px 10px; border-radius: 6px; color: var(--text); font-size: 0.8125rem; }
+  .search-item:hover, .search-item.is-active { background: var(--brand-tint); }
+  .search-item small { color: var(--text-56); margin-left: 6px; }
+  .search-empty { padding: 16px; font-size: 0.8125rem; color: var(--text-56); }
+
+  /* ---------- 侧栏展开 / 收起 ---------- */
+  .side-list ul { display: none; }
+  .side-list li.is-open > ul { display: block; }
+  .side-item { cursor: pointer; }
+
+</style>
+</head>
+<body>
+<div class="app" data-device="desktop">
+
+  <div class="proto-bar">
+    <div class="proto-brand"><span class="proto-j" aria-hidden="true">J</span>Lantern 全栈博客 · 功能演示</div>
+    <div class="proto-states" role="group" aria-label="四态切换">
+      <button type="button" data-state="normal" class="is-active" aria-pressed="true">正常</button>
+      <button type="button" data-state="error" aria-pressed="false">错误</button>
+      <button type="button" data-state="loading" aria-pressed="false">加载</button>
+      <button type="button" data-state="empty" aria-pressed="false">空</button>
+    </div>
+    <div class="proto-device" role="group" aria-label="预览宽度">
+      <button type="button" data-device="desktop" class="is-active" aria-pressed="true">桌面 1920</button>
+      <button type="button" data-device="tablet" aria-pressed="false">平板 768</button>
+      <button type="button" data-device="mobile" aria-pressed="false">手机 390</button>
+    </div>
+  </div>
+
+  <div class="stage">
+    <div class="frame" id="frame">
+      <!-- ===== 屏 1 · 首页 ===== -->
+      <section class="screen is-active" data-screen="home" data-view="normal" aria-label="首页">
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/" class="is-active" aria-current="page">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+
+        <main>
+          <div class="state-panel" data-states="normal,empty,loading,error"></div>
+          <div class="screen-body">
+          <div class="home-wrap">
+            <section class="hero">
+              <div class="avatar" role="img" aria-label="JimBo 头像占位">
+                <span class="avatar-mono" aria-hidden="true">J</span>
+              </div>
+              <div class="hero-copy">
+                <h1>JimBo的米奇妙妙屋</h1>
+                <p class="hero-sub">从指令到上线，从笔记到交付，你所知的一切</p>
+                <div class="hero-actions">
+                  <a class="btn btn-primary" href="#/notes/">开始读笔记</a>
+                  <a class="btn btn-secondary" href="#/projects/">全栈项目</a>
+                  <a class="btn btn-secondary" href="#/workflow/">Agent 工作流</a>
+                </div>
+              </div>
+            </section>
+
+            <section class="card-grid" id="home-cards" aria-label="方向入口"></section>
+
+            <section class="about">
+              <h2>米奇妙妙屋想解决什么？</h2>
+              <p>网上讲一个技术的文章很多，但大多停在「它能做什么」，很少回答真正卡住人的三件事：装好了怎么确认真的能用、出了事第一条命令敲什么、放到真实项目里边界在哪。</p>
+              <p>所以这里不写名词百科，按一条完整的交付链铺开：计算机基础 → 产品 → 设计 → 架构 → 前端/后端 → 测试 → 运维 → 移动端 → 大模型，240 篇，每个环节都能看到上游要什么、下游怎么接。</p>
+              <p>每一篇都按同一套结构写：先划边界，再给最小可运行验证，最后落到一个完整案例。看完能从「听说过」变成「敢在项目里用，坏了知道先看哪」。</p>
+              <p>开发编码只占正规项目的 20%，AI 至今没能高质量完成工程，本质仍是黑盒祈祷编程。与其追 Harness、Skills 这类几个月迭代一次的中间产物，不如把精力放在企业级规范开发流程上——Agent 工作流把产品、设计、架构、开发、测试、审查、运维七个角色和分阶段的门写成了可执行的规则，让 AI 的输出有人复核、有门把关，而不是自己写自己签字。</p>
+            </section>
+          </div>
+          </div>
+        </main>
+
+        <footer class="site-footer">CC BY-NC-SA 4.0 ｜Copyright © 2026 JimBo</footer>
+      </section>
+
+      <!-- ===== 屏 2 · 笔记目录 ===== -->
+      <section class="screen" data-screen="notes" data-view="normal" aria-label="笔记目录" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/" class="is-active" aria-current="page">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+
+        <div class="layout">
+          <aside class="sidebar" aria-label="笔记目录">
+            <div class="side-group">全栈笔记</div>
+            <ul class="side-list" id="notes-sidebar-list"></ul>
+          </aside>
+
+          <main class="page page-notes">
+            <div class="state-panel" data-states="normal,empty,loading,error"></div>
+            <div class="screen-body">
+              <header class="page-head">
+                <h1>全栈笔记目录</h1>
+                <div class="meta"><span>JimBo</span><span>大约 22 分钟</span></div>
+              </header>
+              <p class="page-intro">全站共 10 个方向、51 个章节、240 篇笔记，按一条完整的交付链顺序排开，每个环节都能看到上游要什么、下游怎么接。</p>
+
+              <h2 class="section-title">总览</h2>
+              <div class="table-wrap" id="notes-overview"></div>
+
+              <h2 class="section-title">明细</h2>
+              <div id="notes-detail"></div>
+            </div>
+        </main>
+        </div>
+      </section>
+
+      <!-- ===== 屏 3 · Agent 工作流目录 ===== -->
+      <section class="screen" data-screen="workflow" data-view="normal" aria-label="Agent 工作流目录" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/" class="is-active" aria-current="page">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+
+        <div class="layout">
+          <aside class="sidebar" aria-label="Agent 工作流目录">
+            <div class="side-group">Agent 工作流</div>
+            <ul class="side-list" id="workflow-sidebar-list"></ul>
+          </aside>
+
+          <main class="page">
+            <div class="state-panel" data-states="normal,empty,loading,error"></div>
+            <div class="screen-body">
+              <header class="page-head">
+                <h1>Agent 工作流目录</h1>
+              </header>
+              <p class="lead">一套「AI + 人」的端到端交付规范：三阶段、四道门、六个停点、七个岗位角色，把人和 AI 的分工钉死。</p>
+              <p class="lead-sub">下表是全部 7 份文档，点标题进正文；左侧边栏是同一套顺序。</p>
+              <div class="table-wrap" id="workflow-table"></div>
+              <p class="table-note">1–3 是全局的，装一次；4 每个项目装一次；5、6 查用。</p>
+            </div>
+        </main>
+        </div>
+      </section>
+
+      <!-- ===== 屏 4 · 笔记正文 ===== -->
+      <section class="screen" data-screen="note" data-view="normal" aria-label="笔记正文" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/" class="is-active" aria-current="page">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+
+        <div class="note-layout">
+          <aside class="sidebar" aria-label="笔记目录">
+            <div class="side-group">全栈笔记</div>
+            <ul class="side-list" id="note-sidebar-list"></ul>
+          </aside>
+
+          <main class="article">
+            <div class="state-panel" data-states="normal,empty,loading,error"></div>
+            <div class="screen-body">
+              <header class="page-head">
+                <h1>SpringBoot应用框架</h1>
+                <div class="meta"><span>JimBo</span><span>大约 14 分钟</span><span>方向 05-后端</span></div>
+              </header>
+
+              <blockquote class="quote">
+                <p>这篇从 Spring Boot 的约定和版本边界讲起，经过工程创建、自动配置、Starter、配置与 Profile、启动流程、三层结构、Actuator，最后落到打包部署、故障排查和一个可上线的库存服务案例。</p>
+                <p>学完能独立搭建 Spring Boot 3.5 应用，解释自动配置从哪来，按环境管理配置，并用 Actuator 和日志定位启动与运行问题。</p>
+              </blockquote>
+
+              <h2 class="section-title" id="s1">一、Spring Boot 的约定与版本边界</h2>
+              <p>Spring Boot 的约定决定了一个工程「默认不用配什么」：依赖版本由 BOM 收口，Servlet 容器内嵌在应用里，配置按固定顺序加载。先把版本边界划清楚，后面的自动配置、Starter 和 Profile 才不会互相打架。</p>
+
+              <div class="table-wrap">
+                <table class="data">
+                  <caption class="sr-only">Spring Boot 版本对照</caption>
+                  <thead>
+                    <tr><th scope="col">版本</th><th scope="col">Spring Framework</th><th scope="col">Java</th><th scope="col">主要变化</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>Spring Boot 3.5.x</td><td>6.2.x</td><td>17–25</td><td>存量系统主线，Jakarta EE 10</td></tr>
+                    <tr><td>Spring Boot 4.1.x</td><td>7.x</td><td>17+</td><td>当前 OSS 主线，新项目首选</td></tr>
+                    <tr><td>Spring Boot 2.7.x</td><td>5.3.x</td><td>8–17</td><td>已停止维护，不用于新项目</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <h2 class="section-title" id="s2">二、创建与最小运行</h2>
+              <p>最小可运行工程只需要一个带 <code>@SpringBootApplication</code> 的启动类；依赖加好之后直接运行 main 方法，端口、日志和自动配置的结果都在这条启动路径上暴露出来。</p>
+
+              <div class="code-block">
+                <div class="code-head"><span>DemoApplication.java</span><span>Java</span></div>
+                <pre class="code-body"><code><span class="code-line"><span class="tok-ann">@SpringBootApplication</span></span><span class="code-line"><span class="tok-kw">public class</span> <span class="tok-type">DemoApplication</span> {</span><span class="code-line">    <span class="tok-kw">public static void</span> <span class="tok-fn">main</span>(<span class="tok-type">String</span>[] args) {</span><span class="code-line">        <span class="tok-type">SpringApplication</span>.<span class="tok-fn">run</span>(<span class="tok-type">DemoApplication</span>.<span class="tok-kw">class</span>, args);</span><span class="code-line">    }</span><span class="code-line">}</span></code></pre>
+              </div>
+
+              <h2 class="section-title" id="s3">三、Mermaid 图（两种状态可切）</h2>
+              <p>正文里的 Mermaid 在构建期渲染。这一块用四态切换器分别看「加载中」与「语法错」。</p>
+              <div class="mermaid-skeleton" id="mermaid-loading" hidden aria-label="Mermaid 加载中"></div>
+              <div class="mermaid-error" id="mermaid-error" hidden>
+                <strong>图表渲染失败</strong>：第 3 行缺少结束节点 <code>end</code>。其余正文不受影响；改源库那一段再同步即可。
+              </div>
+              <p class="slow-hint">切换器里的「加载」和「错误」两态就是这两块的形态。</p>
+
+              <h2 class="section-title" id="s4">四、最佳实践案例</h2>
+              <p>最后把前面讲过的版本边界、配置管理、启动流程和排障手段收束到一个可上线的库存服务案例里，按「先划边界、再给最小验证、最后落到完整案例」的顺序走一遍。</p>
+            </div>
+        </main>
+
+          <aside class="toc" aria-label="此页内容">
+            <p class="toc-label">此页内容</p>
+            <ul class="toc-list">
+              <li><a href="#s1" class="is-active">一、Spring Boot 的约定与版本边界</a></li>
+              <li><a href="#s2">二、创建与最小运行</a></li>
+              <li><a href="#s3">三、Mermaid 图</a></li>
+              <li><a href="#s4">四、最佳实践案例</a></li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ===== 屏 5 · 全栈项目 ===== -->
+      <section class="screen" data-screen="projects" data-view="normal" aria-label="全栈项目" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/" class="is-active" aria-current="page">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+
+        <main class="page">
+          <div class="state-panel" data-states="normal,empty,loading,error"></div>
+          <div class="screen-body">
+            <header class="page-head">
+              <h1>全栈项目</h1>
+              <div class="meta"><span>完整走完一条交付链的实战项目</span></div>
+            </header>
+            <p class="page-intro">每个项目里的文档就是交付过程本身的产物：需求怎么定、原型怎么出、架构怎么切、代码怎么写、怎么测、怎么上线、审查挑出了什么。站内看到的是 <code>docs/</code> 的镜像。</p>
+            <div class="project-list" id="project-list"></div>
+          </div>
+        </main>
+      </section>
+
+      <!-- ===== 屏 6 · 优质资源 ===== -->
+      <section class="screen" data-screen="resources" data-view="normal" aria-label="优质资源" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/" class="is-active" aria-current="page">优质资源</a>
+              <a href="#/methods/">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+
+        <main class="page">
+          <div class="state-panel" data-states="normal,empty,loading,error"></div>
+          <div class="screen-body">
+          <header class="page-head">
+            <h1>优质资源</h1>
+            <div class="meta"><span>值得反复回看的外部资源</span></div>
+          </header>
+          <p class="page-intro">收的标准只有一条：能直接解决一个具体问题。不收藏「看起来很厉害」的东西。</p>
+          <div class="table-wrap" id="resource-table"></div>
+
+          <h2 class="section-title">收录规则</h2>
+          <ol class="rule-list">
+            <li><strong>能复现</strong>：跟着做一遍能跑通，不是只有截图。</li>
+            <li><strong>有边界</strong>：说清什么场景不要用，而不是无脑推荐。</li>
+            <li><strong>还活着</strong>：近一年有更新，或虽停止维护但机制仍值得读。</li>
+          </ol>
+          </div>
+        </main>
+      </section>
+
+      <!-- ===== 屏 7 · 学习方法 ===== -->
+      <section class="screen" data-screen="methods" data-view="normal" aria-label="学习方法" hidden>
+        <header class="site-topbar">
+          <div class="nav-inner">
+            <a class="brand" href="#/" aria-label="Lantern 全栈博客 首页">
+              <span class="brand-mark" aria-hidden="true">J</span>
+              <span class="brand-name">JimBo的米奇妙妙屋</span>
+            </a>
+            <nav class="site-nav" aria-label="主导航">
+              <a href="#/">首页</a>
+              <a href="#/notes/">全栈笔记</a>
+              <a href="#/projects/">全栈项目</a>
+              <a href="#/workflow/">Agent工作流</a>
+              <a href="#/resources/">优质资源</a>
+              <a href="#/methods/" class="is-active" aria-current="page">学习方法</a>
+            </nav>
+            <div class="nav-actions">
+              <button class="nav-search" type="button" aria-label="搜索">
+                <span>搜索</span>
+                <span class="search-keys" aria-hidden="true"><kbd>⌘</kbd><kbd>K</kbd></span>
+              </button>
+              <button class="nav-theme" type="button" aria-label="切换主题" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+              </button>
+            </div>
+          </div>
+        </header>
+
+
+        <main class="page">
+          <div class="state-panel" data-states="normal,empty,loading,error"></div>
+          <div class="screen-body">
+          <header class="page-head">
+            <h1>学习方法</h1>
+            <div class="meta"><span>怎么学，不是学什么</span></div>
+          </header>
+          <p class="page-intro">这一栏收 8 个认知模型。每篇独立成页，按同一结构写：它解决什么问题、怎么落到一次具体的学习动作、什么情况下不要用。</p>
+          <div class="table-wrap" id="method-table"></div>
+          <p class="page-intro" style="margin-top:24px">学习方法决定<b>怎么读</b>，<a href="#/notes/">全栈笔记</a>决定<b>读什么</b>。</p>
+          </div>
+        </main>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="search-layer" id="search-layer">
+  <div class="search-panel" role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="search-input">
+      <input id="search-input" type="search" placeholder="搜方向、章节、篇名" aria-label="搜索笔记">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<script>
+/**
+ * 假数据：全部来自真实站点（10 方向 / 51 章 / 240 篇），不 fetch。
+ * 构建时由 build.py 内联进 index.html 的同一个 <script>。
+ */
+window.DB = {
+  "site": {
+    "name": "JimBo的米奇妙妙屋",
+    "tagline": "从指令到上线，从笔记到交付，你所知的一切",
+    "footer": "CC BY-NC-SA 4.0 ｜Copyright © 2026 JimBo"
+  },
+  "nav": [
+    {
+      "text": "首页",
+      "route": "#/"
+    },
+    {
+      "text": "全栈笔记",
+      "route": "#/notes/"
+    },
+    {
+      "text": "全栈项目",
+      "route": "#/projects/"
+    },
+    {
+      "text": "Agent工作流",
+      "route": "#/workflow/"
+    },
+    {
+      "text": "优质资源",
+      "route": "#/resources/"
+    },
+    {
+      "text": "学习方法",
+      "route": "#/methods/"
+    }
+  ],
+  "directions": [
+    {
+      "name": "00-计算机基础",
+      "desc": "数据结构、组成原理、操作系统、网络、软件工程。",
+      "pages": 34,
+      "chapters": [
+        {
+          "name": "01-数据结构",
+          "notes": [
+            "01-绪论",
+            "02-线性表",
+            "03-栈、队列、数组",
+            "04-字符串",
+            "05-树与二叉树",
+            "06-图",
+            "07-查找",
+            "08-排序"
+          ]
+        },
+        {
+          "name": "02-计算机组成原理",
+          "notes": [
+            "01-概述",
+            "02-数据表示和计算",
+            "03-存储系统",
+            "04-指令系统",
+            "05-中央处理器",
+            "06-总线与输入输出系统"
+          ]
+        },
+        {
+          "name": "03-操作系统",
+          "notes": [
+            "01-操作系统概述",
+            "02-进程管理",
+            "03-内存管理",
+            "04-文件管理",
+            "05-IO管理"
+          ]
+        },
+        {
+          "name": "04-计算机网络",
+          "notes": [
+            "01-计算机网络体系结构",
+            "02-物理层",
+            "03-数据链路层",
+            "04-网络层",
+            "05-传输层",
+            "06-应用层"
+          ]
+        },
+        {
+          "name": "05-软件工程",
+          "notes": [
+            "01-软件工程图典",
+            "02-可行性分析",
+            "03-立项评审",
+            "04-需求分析",
+            "05-系统设计",
+            "06-系统实现",
+            "07-系统测试",
+            "08-系统部署与维护",
+            "09-项目管理"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "01-设计",
+      "desc": "设计判断与结构、交互与内容、视觉与设计系统、质量与交付。",
+      "pages": 15,
+      "chapters": [
+        {
+          "name": "01-设计判断与结构",
+          "notes": [
+            "01-设计任务书与协作边界",
+            "02-信息架构与导航设计",
+            "03-任务流程与状态矩阵",
+            "04-多端与响应式设计规则"
+          ]
+        },
+        {
+          "name": "02-交互与内容",
+          "notes": [
+            "01-表单校验与错误恢复",
+            "02-内容与微文案规范",
+            "03-反馈加载与动效规范"
+          ]
+        },
+        {
+          "name": "03-视觉与设计系统",
+          "notes": [
+            "01-视觉层级与布局规范",
+            "02-设计令牌与主题发布",
+            "03-组件契约与设计系统",
+            "04-设计系统治理与生命周期"
+          ]
+        },
+        {
+          "name": "04-质量与交付",
+          "notes": [
+            "01-可访问性设计与验收",
+            "02-可用性测试与设计评审",
+            "03-设计交付与设计QA",
+            "04-设计度量与实验闭环"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02-产品",
+      "desc": "产品判断、发现与验证、规划与交付、增长与 AI。",
+      "pages": 14,
+      "chapters": [
+        {
+          "name": "01-产品判断",
+          "notes": [
+            "01-产品模型与跨角色协作",
+            "02-用户问题与场景洞察",
+            "03-商业模式与可行性评估",
+            "04-产品指标与度量"
+          ]
+        },
+        {
+          "name": "02-发现与验证",
+          "notes": [
+            "01-用户研究与证据分级",
+            "02-机会方案树与假设验证",
+            "03-原型与实验设计"
+          ]
+        },
+        {
+          "name": "03-规划与交付",
+          "notes": [
+            "01-需求分析与范围定义",
+            "02-需求优先级与路线图",
+            "03-PRD与验收标准",
+            "04-版本切分与研发协作",
+            "05-上线反馈与复盘"
+          ]
+        },
+        {
+          "name": "04-增长与AI",
+          "notes": [
+            "01-增长留存与商业化基础",
+            "02-AI功能定义与评估"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03-架构",
+      "desc": "架构判断、结构与边界、可靠性与安全、演进与治理。",
+      "pages": 18,
+      "chapters": [
+        {
+          "name": "01-架构判断",
+          "notes": [
+            "01-架构任务书与视图规范",
+            "02-质量属性场景与NFR",
+            "03-架构风格与方案选型",
+            "04-ADR与架构决策评审"
+          ]
+        },
+        {
+          "name": "02-结构与边界",
+          "notes": [
+            "01-领域建模与上下文映射",
+            "02-模块化与服务拆分",
+            "03-数据归属与一致性设计",
+            "04-API与契约设计"
+          ]
+        },
+        {
+          "name": "03-可靠性与安全",
+          "notes": [
+            "01-异步消息与事件架构",
+            "02-缓存与读路径架构",
+            "03-容量性能与成本估算",
+            "04-高可用容灾与降级",
+            "05-安全与隐私架构",
+            "06-可观测性设计"
+          ]
+        },
+        {
+          "name": "04-演进与治理",
+          "notes": [
+            "01-演进式架构与迁移",
+            "02-技术债与重构",
+            "03-团队边界与架构治理",
+            "04-AI应用架构与数据流"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04-前端",
+      "desc": "HTML/CSS、JS/TS、Vue 与 React、构建与测试、浏览器与网络、性能与安全、小程序与多端。",
+      "pages": 18,
+      "chapters": [
+        {
+          "name": "01-HTML与CSS",
+          "notes": [
+            "01-HTML文档结构与语义",
+            "02-CSS盒模型、布局与响应式"
+          ]
+        },
+        {
+          "name": "02-JavaScript与TypeScript",
+          "notes": [
+            "01-JavaScript语法与类型系统",
+            "02-DOM编程与事件模型",
+            "03-JavaScript异步与网络请求",
+            "04-TypeScript类型系统与工程实践"
+          ]
+        },
+        {
+          "name": "03-Vue与React",
+          "notes": [
+            "01-Vue组件化与响应式",
+            "02-React组件模型与Hooks",
+            "03-服务端渲染与元框架"
+          ]
+        },
+        {
+          "name": "04-构建与测试",
+          "notes": [
+            "01-ES模块与npm包管理",
+            "02-Vite构建与打包",
+            "03-代码规范与自动化测试"
+          ]
+        },
+        {
+          "name": "05-浏览器与网络",
+          "notes": [
+            "01-HTTP协议与浏览器网络",
+            "02-浏览器渲染与缓存机制"
+          ]
+        },
+        {
+          "name": "06-性能与安全",
+          "notes": [
+            "01-CoreWebVitals与性能优化",
+            "02-Web安全与可访问性"
+          ]
+        },
+        {
+          "name": "07-小程序与多端",
+          "notes": [
+            "01-微信小程序开发与发布",
+            "02-uni-app跨端开发"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05-后端",
+      "desc": "Java、Python、Go、C++、Rust，加数据库与中间件。",
+      "pages": 76,
+      "chapters": [
+        {
+          "name": "01-Java",
+          "groups": [
+            {
+              "name": "01-Java语法",
+              "notes": [
+                "01-Java基本语法",
+                "02-Java面向对象",
+                "03-Java反射与注解"
+              ]
+            },
+            {
+              "name": "02-Java常用库",
+              "notes": [
+                "01-Java集合框架",
+                "02-Java异常与IO",
+                "03-Java多线程与并发"
+              ]
+            },
+            {
+              "name": "03-Java工程化",
+              "notes": [
+                "01-Maven项目构建"
+              ]
+            },
+            {
+              "name": "04-Java数据库",
+              "notes": [
+                "01-JDBC与数据库连接池",
+                "02-MyBatis映射与动态SQL",
+                "03-MyBatis-Plus数据访问"
+              ]
+            },
+            {
+              "name": "05-Java常用框架",
+              "notes": [
+                "01-HTTP协议与REST",
+                "02-SpringBoot应用框架",
+                "03-SpringMVC请求处理",
+                "04-SpringSecurity安全认证",
+                "05-SpringIoC与AOP原理",
+                "06-SpringBoot常用组件"
+              ]
+            },
+            {
+              "name": "06-Java微服务",
+              "notes": [
+                "01-Nacos注册与配置",
+                "02-OpenFeign服务调用",
+                "03-Gateway服务网关",
+                "04-Sentinel限流熔断",
+                "05-Seata分布式事务",
+                "06-OAuth2与JWT认证授权"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "02-Python",
+          "groups": [
+            {
+              "name": "01-Python语法",
+              "notes": [
+                "01-Python基本语法",
+                "02-Python面向对象",
+                "03-Python类型注解"
+              ]
+            },
+            {
+              "name": "02-Python常用库",
+              "notes": [
+                "01-Python并发与异步"
+              ]
+            },
+            {
+              "name": "03-Python工程化",
+              "notes": [
+                "01-Python工程化与测试"
+              ]
+            },
+            {
+              "name": "04-Python数据库",
+              "notes": [
+                "01-SQLAlchemy数据访问",
+                "02-Alembic数据库迁移"
+              ]
+            },
+            {
+              "name": "05-Python常用框架",
+              "notes": [
+                "01-FastAPI应用框架",
+                "02-FastAPI认证与授权",
+                "03-Python常用组件",
+                "04-FastAPI流式响应与SSE"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "03-Golang",
+          "groups": [
+            {
+              "name": "01-Golang语法",
+              "notes": [
+                "01-Golang基本语法",
+                "02-Golang复合类型与接口",
+                "03-Golang错误处理与IO"
+              ]
+            },
+            {
+              "name": "02-Golang常用库",
+              "notes": [
+                "01-Golang集合与标准库",
+                "02-Golang并发模型",
+                "03-Golang常用组件"
+              ]
+            },
+            {
+              "name": "03-Golang工程化",
+              "notes": [
+                "01-Golang模块与项目构建"
+              ]
+            },
+            {
+              "name": "04-Golang数据库",
+              "notes": [
+                "01-Golang数据库访问"
+              ]
+            },
+            {
+              "name": "05-Golang常用框架",
+              "notes": [
+                "01-Golang Web框架与路由",
+                "02-Golang请求处理与校验",
+                "03-Golang认证与授权"
+              ]
+            },
+            {
+              "name": "06-Golang微服务",
+              "notes": [
+                "01-gRPC远程调用",
+                "02-Golang服务治理"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "04-Cpp",
+          "groups": [
+            {
+              "name": "01-Cpp语法",
+              "notes": [
+                "01-Cpp基本语法",
+                "02-Cpp面向对象与内存模型"
+              ]
+            },
+            {
+              "name": "02-Cpp常用库",
+              "notes": [
+                "01-Cpp STL与泛型",
+                "02-Cpp并发与性能",
+                "03-Cpp日志与配置",
+                "04-Cpp序列化与RPC",
+                "05-Cpp数据库访问"
+              ]
+            },
+            {
+              "name": "03-Cpp工程化",
+              "notes": [
+                "01-CMake构建系统",
+                "02-Cpp依赖管理与测试"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "05-Rust",
+          "groups": [
+            {
+              "name": "01-Rust语法",
+              "notes": [
+                "01-Rust基本语法",
+                "02-Rust所有权与借用",
+                "03-Rust特征与错误处理"
+              ]
+            },
+            {
+              "name": "02-Rust常用库",
+              "notes": [
+                "01-Rust集合与智能指针",
+                "02-Rust并发模型",
+                "03-Rust异步编程与tokio",
+                "04-Rust HTTP客户端与CLI"
+              ]
+            },
+            {
+              "name": "03-Rust工程化",
+              "notes": [
+                "01-Cargo依赖与工程化",
+                "02-RustFFI与PyO3"
+              ]
+            },
+            {
+              "name": "04-Rust常用框架",
+              "notes": [
+                "01-Rust Web服务与Axum"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "06-数据库",
+          "notes": [
+            "01-数据库设计与建模",
+            "02-MySQL关系数据库",
+            "03-PostgreSQL关系数据库",
+            "04-MongoDB文档数据库",
+            "05-SQLite嵌入式数据库"
+          ]
+        },
+        {
+          "name": "07-中间件",
+          "notes": [
+            "01-Redis缓存",
+            "02-RabbitMQ消息队列",
+            "03-Kafka消息队列",
+            "04-Elasticsearch搜索引擎",
+            "05-MinIO对象存储",
+            "06-XXL-Job任务调度"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "06-测试",
+      "desc": "测试用例设计、单元与集成、接口与契约、端到端与回归、性能与安全。",
+      "pages": 12,
+      "chapters": [
+        {
+          "name": "01-测试用例设计",
+          "notes": [
+            "01-测试策略与用例设计",
+            "02-测试数据与覆盖率"
+          ]
+        },
+        {
+          "name": "02-单元与集成测试",
+          "notes": [
+            "01-JUnit5与Mockito单元测试",
+            "02-Testcontainers与WireMock集成测试"
+          ]
+        },
+        {
+          "name": "03-接口与契约测试",
+          "notes": [
+            "01-RestAssured接口自动化测试",
+            "02-Pact消费者驱动契约测试"
+          ]
+        },
+        {
+          "name": "04-端到端与回归测试",
+          "notes": [
+            "01-Playwright端到端测试",
+            "02-axe与Playwright可访问性和视觉回归测试",
+            "03-回归测试与发布验证",
+            "04-GitHub Actions测试流水线与治理"
+          ]
+        },
+        {
+          "name": "05-性能与安全测试",
+          "notes": [
+            "01-k6与JMeter性能测试",
+            "02-ZAP与依赖扫描安全测试"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "07-运维",
+      "desc": "Linux、容器与编排、自动化交付、可观测性、云服务。",
+      "pages": 25,
+      "chapters": [
+        {
+          "name": "01-Linux系统",
+          "notes": [
+            "01-Linux操作系统",
+            "02-Linux核心命令",
+            "03-Shell脚本与自动化",
+            "04-Nginx反向代理与负载均衡"
+          ]
+        },
+        {
+          "name": "02-容器与编排",
+          "notes": [
+            "01-Docker容器引擎",
+            "02-containerd容器运行时",
+            "03-Kubernetes集群与核心对象",
+            "04-Kubernetes网络存储与调度",
+            "05-Helm与Kustomize模板管理",
+            "06-Trivy、cosign与Harbor容器供应链安全"
+          ]
+        },
+        {
+          "name": "03-自动化交付",
+          "notes": [
+            "01-Git版本控制",
+            "02-GitHub Actions持续集成流水线",
+            "03-GitLab CI持续集成流水线",
+            "04-Jenkins持续集成流水线",
+            "05-Ansible配置管理与批量运维",
+            "06-Argo CD与GitOps渐进式发布"
+          ]
+        },
+        {
+          "name": "04-可观测性",
+          "notes": [
+            "01-Prometheus指标监控",
+            "02-Loki日志聚合",
+            "03-OpenTelemetry链路追踪",
+            "04-Grafana可视化看板"
+          ]
+        },
+        {
+          "name": "05-云服务",
+          "notes": [
+            "01-ECS与VPC云服务器网络",
+            "02-OSS与RDS云存储数据库",
+            "03-RAM与KMS云权限密钥管理",
+            "04-CloudMonitor云监控与成本优化",
+            "05-Terraform云资源基础设施即代码"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "08-移动端",
+      "desc": "Android、iOS、HarmonyOS、跨平台开发、移动端工程与交付。",
+      "pages": 12,
+      "chapters": [
+        {
+          "name": "01-Android开发",
+          "notes": [
+            "01-Android与Kotlin基础",
+            "02-Android Jetpack Compose与工程化"
+          ]
+        },
+        {
+          "name": "02-iOS开发",
+          "notes": [
+            "01-iOS与Swift基础",
+            "02-iOS SwiftUI与工程化"
+          ]
+        },
+        {
+          "name": "03-HarmonyOS开发",
+          "notes": [
+            "01-HarmonyOS与ArkTS与ArkUI"
+          ]
+        },
+        {
+          "name": "04-跨平台开发",
+          "notes": [
+            "01-Flutter与Dart",
+            "02-ReactNative与Expo",
+            "03-uni-app与小程序",
+            "04-移动Web与H5适配"
+          ]
+        },
+        {
+          "name": "05-移动端工程与交付",
+          "notes": [
+            "01-移动端工程化与发布",
+            "02-移动端测试与性能",
+            "03-移动端与后端集成"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "09-大模型",
+      "desc": "大模型接入、Prompt 与上下文、RAG、Agent、AI 应用工程与安全。",
+      "pages": 16,
+      "chapters": [
+        {
+          "name": "01-大模型接入与部署",
+          "notes": [
+            "01-OpenAI兼容API接入与流式调用",
+            "02-Spring AI应用开发",
+            "03-Ollama与vLLM本地模型部署接入"
+          ]
+        },
+        {
+          "name": "02-Prompt与上下文工程",
+          "notes": [
+            "01-Prompt提示词工程",
+            "02-LLM上下文窗口与上下文工程",
+            "03-JSON Schema结构化输出",
+            "04-Function Calling与MCP工具调用"
+          ]
+        },
+        {
+          "name": "03-RAG检索增强",
+          "notes": [
+            "01-Embedding与向量库检索",
+            "02-RAG检索增强生成",
+            "03-RAG检索优化与评估"
+          ]
+        },
+        {
+          "name": "04-Agent智能体",
+          "notes": [
+            "01-Agent原理与工具调用循环",
+            "02-LangGraph智能体工作流",
+            "03-多智能体架构模式"
+          ]
+        },
+        {
+          "name": "05-AI应用工程与安全",
+          "notes": [
+            "01-LLM网关与AI应用工程",
+            "02-Langfuse与OpenTelemetry追踪评估",
+            "03-AI安全与提示注入防护"
+          ]
+        }
+      ]
+    }
+  ],
+  "workflow": [
+    {
+      "n": 0,
+      "title": "00-内容导读",
+      "where": "读完就懂",
+      "what": "装什么、怎么让 AI 装、装完怎么用"
+    },
+    {
+      "n": 1,
+      "title": "01-全局AGENTS模板",
+      "where": "~/.config/opencode/AGENTS.md",
+      "what": "行为底线、任务分级、四道门"
+    },
+    {
+      "n": 2,
+      "title": "02-subagent模版",
+      "where": "拆成 7 个文件进 agents/",
+      "what": "七个角色的系统提示词"
+    },
+    {
+      "n": 3,
+      "title": "03-skill与mcp模板",
+      "where": "按表装配",
+      "what": "每角色用哪个 skill、连哪个 MCP"
+    },
+    {
+      "n": 4,
+      "title": "04-项目AGENTS模板",
+      "where": "每个项目复制成 AGENTS.md",
+      "what": "项目特有的事实与命令"
+    },
+    {
+      "n": 5,
+      "title": "05-docs文档模板",
+      "where": "不装，查用",
+      "what": "docs/ 下每份文档写哪几节"
+    },
+    {
+      "n": 6,
+      "title": "06-项目目录模板",
+      "where": "不装，查用",
+      "what": "目录怎么建、怎么裁剪"
+    }
+  ],
+  "projects": [
+    {
+      "name": "01-Lantern全栈博客",
+      "state": "已上线",
+      "desc": "个人全栈知识库站点：240 篇笔记 + 7 份工作流文档，纯静态发布",
+      "route": "#/projects/01-Lantern全栈博客/"
+    }
+  ],
+  "projectPlaceholders": [
+    "02-Janus 中转站",
+    "03-Trove 知识库",
+    "04-Haven 基层医疗"
+  ],
+  "resources": [
+    {
+      "name": "开源项目",
+      "take": "能读源码学结构的中小型项目",
+      "skip": "只堆 star 不写文档的"
+    },
+    {
+      "name": "代码规范",
+      "take": "官方风格指南、Lint 规则集、提交约定",
+      "skip": "一家之言当成通例的"
+    },
+    {
+      "name": "学习文档",
+      "take": "官方手册、权威教材、有习题的课程",
+      "skip": "二手转述、过期的教程站"
+    },
+    {
+      "name": "实用网站",
+      "take": "能替代手工步骤的在线工具与查询站",
+      "skip": "噱头型站点、收费墙后面才有内容的"
+    }
+  ],
+  "methods": [
+    {
+      "n": "01",
+      "name": "学习金字塔",
+      "q": "被动听和主动讲，留存量差多少"
+    },
+    {
+      "n": "02",
+      "name": "布鲁姆认知层级",
+      "q": "记住、理解、应用、分析、评价、创造，六层怎么往上走"
+    },
+    {
+      "n": "03",
+      "name": "费曼学习法",
+      "q": "讲不明白的地方，就是没懂的边界"
+    },
+    {
+      "n": "04",
+      "name": "西蒙学习法",
+      "q": "六个月内能不能学会一个领域"
+    },
+    {
+      "n": "05",
+      "name": "学习区理论",
+      "q": "太难与太易都不长本事，难度该落在哪"
+    },
+    {
+      "n": "06",
+      "name": "目标学习法",
+      "q": "先定输出目标，再倒推学什么"
+    },
+    {
+      "n": "07",
+      "name": "SQ3R 阅读法",
+      "q": "读一篇长文怎么不白读"
+    },
+    {
+      "n": "08",
+      "name": "刻意练习",
+      "q": "有反馈的重复，和无反馈的重复差在哪"
+    }
+  ]
+};
+
+/**
+ * ui.js —— 渲染页面 + 交互（下拉 / 弹窗 / toast / 主题 / 搜索 / 四态）。
+ *
+ * 规矩：数据只来自 window.DB（data.js），这里只负责画和响应；
+ *      整片包 IIFE，查询限定在当前屏内。
+ */
+(function (window, document) {
+  "use strict";
+
+  var DB = window.DB;
+  var app = document.querySelector(".app");
+  var frame = document.getElementById("frame");
+  var screens = Array.prototype.slice.call(document.querySelectorAll(".screen"));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".proto-tab"));
+  var devices = Array.prototype.slice.call(document.querySelectorAll("[data-device]"));
+  var stateButtons = Array.prototype.slice.call(document.querySelectorAll(".proto-states button"));
+
+  var STATES = {
+    home: ["normal"],
+    notes: ["normal", "empty", "loading"],
+    workflow: ["normal", "error"],
+    note: ["normal", "loading", "error"],
+    projects: ["normal", "empty"],
+    resources: ["normal"],
+    methods: ["normal"],
+  };
+
+  /* ---------------- 小工具 ---------------- */
+
+  function esc(text) {
+    return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  }
+
+  function el(html) {
+    var box = document.createElement("div");
+    box.innerHTML = html.trim();
+    return box.firstElementChild;
+  }
+
+  function $(id) {
+    return document.getElementById(id);
+  }
+
+  function notesOf(chapter) {
+    var notes = (chapter.notes || []).slice();
+    (chapter.groups || []).forEach(function (group) {
+      notes = notes.concat(group.notes || []);
+    });
+    return notes;
+  }
+
+  function toast(message) {
+    var node = $("toast");
+    if (!node) {
+      node = el('<div id="toast" class="toast" role="status" aria-live="polite"></div>');
+      document.body.appendChild(node);
+    }
+    node.textContent = message;
+    node.classList.add("is-on");
+    window.clearTimeout(toast.timer);
+    toast.timer = window.setTimeout(function () {
+      node.classList.remove("is-on");
+    }, 2200);
+  }
+
+  /* ---------------- 首页 ---------------- */
+
+  function renderHome() {
+    var grid = $("home-cards");
+    if (!grid) return;
+    grid.innerHTML = DB.directions
+      .map(function (dir) {
+        return (
+          '<a class="dir-card" href="#/notes/" data-dir="' +
+          esc(dir.name) +
+          '">' +
+          '<span class="dir-icon" aria-hidden="true">' +
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/></svg>' +
+          "</span>" +
+          "<h3>" +
+          esc(dir.name.replace(/^\d\d-/, "")) +
+          "</h3>" +
+          '<p class="dir-desc">' +
+          esc(dir.desc) +
+          "</p>" +
+          "</a>"
+        );
+      })
+      .join("")
+      .concat(
+        '<a class="dir-card" href="#/resources/" data-go="resources"><span class="dir-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 4.5A1.5 1.5 0 0 1 7.5 3h9A1.5 1.5 0 0 1 18 4.5V21l-6-4-6 4V4.5z"/></svg></span><h3>优质资源</h3><p class="dir-meta">4 类 · 按规则收</p></a>' +
+          '<a class="dir-card" href="#/methods/" data-go="methods"><span class="dir-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 9.5L12 5l9 4.5-9 4.5-9-4.5z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4.5"/></svg></span><h3>学习方法</h3><p class="dir-meta">8 个认知模型</p></a>',
+      );
+  }
+
+  /* ---------------- 侧栏 ---------------- */
+
+  function renderNotesSidebar() {
+    var box = $("notes-sidebar-list");
+    if (!box) return;
+    box.innerHTML =
+      '<li><a class="side-item is-active" href="#/notes/" aria-current="page">00-内容导读</a></li>' +
+      DB.directions
+        .map(function (dir) {
+          var chapters = dir.chapters
+            .map(function (chapter) {
+              var notes = notesOf(chapter);
+              return (
+                "<li>" +
+                '<a class="side-item" href="#/note/"><span class="side-text">' +
+                esc(chapter.name) +
+                "</span><span class=\"chev\" aria-hidden=\"true\">›</span></a>" +
+                (notes.length
+                  ? "<ul>" +
+                    notes
+                      .slice(0, 8)
+                      .map(function (note) {
+                        return '<li><a class="side-item" href="#/note/">' + esc(note) + "</a></li>";
+                      })
+                      .join("") +
+                    (notes.length > 8
+                      ? '<li><span class="side-note">其余 ' + (notes.length - 8) + " 篇 …</span></li>"
+                      : "") +
+                    "</ul>"
+                  : "") +
+                "</li>"
+              );
+            })
+            .join("");
+          return (
+            "<li>" +
+            '<a class="side-item" href="#/notes/"><span class="side-text">' +
+            esc(dir.name) +
+            '</span><span class="chev" aria-hidden="true">›</span></a>' +
+            "<ul>" +
+            chapters +
+            "</ul></li>"
+          );
+        })
+        .join("");
+  }
+
+  function renderWorkflowSidebar() {
+    var box = $("workflow-sidebar-list");
+    if (!box) return;
+    box.innerHTML = DB.workflow
+      .map(function (doc, index) {
+        return (
+          '<li><a class="side-item' +
+          (index === 0 ? " is-active" : "") +
+          '" href="#/workflow/"' +
+          (index === 0 ? ' aria-current="page"' : "") +
+          ">" +
+          esc(doc.title) +
+          '<span class="chev" aria-hidden="true">›</span></a></li>'
+        );
+      })
+      .join("");
+  }
+
+  function renderNoteSidebar() {
+    var box = $("note-sidebar-list");
+    if (!box) return;
+    box.innerHTML =
+      '<li><a class="side-item" href="#/notes/">00-内容导读</a></li>' +
+      '<li><a class="side-item" href="#/notes/">00-计算机基础</a></li>' +
+      '<li><a class="side-item is-open" href="#/notes/"><span class="side-text">05-后端</span><span class="chev">⌄</span></a>' +
+      '<ul><li><a class="side-item is-open" href="#/notes/"><span class="side-text">01-Java</span><span class="chev">⌄</span></a>' +
+      '<ul><li><a class="side-item is-open" href="#/notes/"><span class="side-text">05-Java常用框架</span><span class="chev">⌄</span></a>' +
+      '<ul><li><a class="side-item is-active" href="#/note/" aria-current="page">02-SpringBoot应用框架</a></li>' +
+      '<li><span class="side-note">其余 5 篇 …</span></li></ul></li></ul></li></ul></li>';
+  }
+
+  /* ---------------- 笔记目录 ---------------- */
+
+  function renderNotes() {
+    var overview = $("notes-overview");
+    var detail = $("notes-detail");
+    if (!overview || !detail) return;
+
+    var totalPages = DB.directions.reduce(function (sum, dir) {
+      return sum + dir.pages;
+    }, 0);
+    var totalChapters = DB.directions.reduce(function (sum, dir) {
+      return sum + dir.chapters.length;
+    }, 0);
+
+    overview.innerHTML =
+      '<table class="data"><caption class="sr-only">全栈笔记方向总览</caption>' +
+      "<thead><tr><th scope=\"col\">方向</th><th scope=\"col\" class=\"num\">篇数</th><th scope=\"col\" class=\"num\">章节</th><th scope=\"col\">覆盖</th></tr></thead><tbody>" +
+      DB.directions
+        .map(function (dir) {
+          return (
+            "<tr><td>" +
+            esc(dir.name) +
+            '</td><td class="num">' +
+            dir.pages +
+            '</td><td class="num">' +
+            dir.chapters.length +
+            "</td><td>" +
+            (dir.chapters.length
+              ? "01–" + String(dir.chapters.length).padStart(2, "0")
+              : "—") +
+            "</td></tr>"
+          );
+        })
+        .join("") +
+      '<tr class="total"><td>合计</td><td class="num">' +
+      totalPages +
+      '</td><td class="num">' +
+      totalChapters +
+      "</td><td>" +
+      DB.directions.length +
+      " 个方向 · " +
+      totalChapters +
+      " 章</td></tr></tbody></table>";
+
+    detail.innerHTML = DB.directions
+      .slice(0, 3)
+      .map(function (dir) {
+        var rows = dir.chapters
+          .map(function (chapter) {
+            var notes = notesOf(chapter);
+            var cell =
+              notes.length
+                ? notes
+                    .map(function (note) {
+                      return '<a href="#/note/">' + esc(note) + "</a>";
+                    })
+                    .join('<span class="sep"> · </span>')
+                : '<span class="dash">—</span>';
+            if (chapter.groups && chapter.groups.length) {
+              cell =
+                '<div class="subtoc">' +
+                chapter.groups
+                  .map(function (group) {
+                    return "<span>" + esc(group.name) + " <i>(" + group.notes.length + ")</i></span>";
+                  })
+                  .join("") +
+                "</div>";
+            }
+            return (
+              "<tr><td>" +
+              esc(chapter.name) +
+              '</td><td class="num">' +
+              notes.length +
+              "</td><td>" +
+              cell +
+              "</td></tr>"
+            );
+          })
+          .join("");
+
+        return (
+          '<section class="detail-block"><div class="detail-head"><h3>' +
+          esc(dir.name) +
+          "</h3><span>" +
+          dir.pages +
+          " 篇 · " +
+          dir.chapters.length +
+          ' 章</span></div><div class="table-wrap"><table class="data">' +
+          '<caption class="sr-only">' +
+          esc(dir.name) +
+          ' 明细</caption><thead><tr><th scope="col">章节</th><th scope="col" class="num">篇数</th><th scope="col">篇目</th></tr></thead><tbody>' +
+          rows +
+          "</tbody></table></div></section>"
+        );
+      })
+      .join("") +
+      '<p class="more-note">… 其余 ' +
+      (DB.directions.length - 3) +
+      " 个方向明细从略 …</p>";
+  }
+
+  /* ---------------- 工作流目录 ---------------- */
+
+  function renderWorkflowTable() {
+    var box = $("workflow-table");
+    if (!box) return;
+    box.innerHTML =
+      '<table class="data"><caption class="sr-only">Agent 工作流文档清单</caption>' +
+      '<thead><tr><th scope="col" class="num">#</th><th scope="col">文档</th><th scope="col">装到哪</th><th scope="col">讲什么</th></tr></thead><tbody>' +
+      DB.workflow
+        .map(function (doc) {
+          return (
+            '<tr><td class="num">' +
+            doc.n +
+            '</td><td><a href="#/workflow/">' +
+            esc(doc.title) +
+            "</a></td><td><code>" +
+            esc(doc.where) +
+            "</code></td><td>" +
+            esc(doc.what) +
+            "</td></tr>"
+          );
+        })
+        .join("") +
+      "</tbody></table>";
+  }
+
+  /* ---------------- 全栈项目 ---------------- */
+
+  function renderProjects() {
+    var box = $("project-list");
+    if (!box) return;
+    box.innerHTML =
+      DB.projects
+        .map(function (project) {
+          return (
+            '<a class="project-row" href="#/projects/">' +
+            "<span class=\"project-name\">" +
+            esc(project.name) +
+            '</span><span class="project-state">' +
+            esc(project.state) +
+            "</span><span class=\"project-desc\">" +
+            esc(project.desc) +
+            "</span></a>"
+          );
+        })
+        .join("") +
+      DB.projectPlaceholders
+        .map(function (name) {
+          return '<div class="project-row is-placeholder"><span class="project-name">' + esc(name) + '</span><span class="project-state">未开始</span><span class="project-desc">占位，等目录建出来</span></div>';
+        })
+        .join("");
+  }
+
+  /* ---------------- 优质资源 / 学习方法 ---------------- */
+
+  function renderResources() {
+    var box = $("resource-table");
+    if (!box) return;
+    box.innerHTML =
+      '<table class="data"><caption class="sr-only">优质资源分类与收录标准</caption>' +
+      '<thead><tr><th scope="col">分类</th><th scope="col">收什么</th><th scope="col">不收什么</th></tr></thead><tbody>' +
+      DB.resources
+        .map(function (row) {
+          return "<tr><td>" + esc(row.name) + "</td><td>" + esc(row.take) + "</td><td>" + esc(row.skip) + "</td></tr>";
+        })
+        .join("") +
+      "</tbody></table>";
+  }
+
+  function renderMethods() {
+    var box = $("method-table");
+    if (!box) return;
+    box.innerHTML =
+      '<table class="data"><caption class="sr-only">学习方法清单</caption>' +
+      '<thead><tr><th scope="col" class="num">#</th><th scope="col">方法</th><th scope="col">回答的问题</th></tr></thead><tbody>' +
+      DB.methods
+        .map(function (row) {
+          return (
+            '<tr><td class="num">' +
+            esc(row.n) +
+            '</td><td><a href="#/methods/">' +
+            esc(row.name) +
+            "</a></td><td>" +
+            esc(row.q) +
+            "</td></tr>"
+          );
+        })
+        .join("") +
+      "</tbody></table>";
+  }
+
+  /* ---------------- 屏切换 / 四态 / 宽度 ---------------- */
+
+  var currentState = "normal";
+
+  function screenOf(id) {
+    return screens.filter(function (item) {
+      return item.getAttribute("data-screen") === id;
+    })[0];
+  }
+
+  function setState(state) {
+    currentState = state;
+    // 只作用于当前屏：其他屏的面板不该被点亮（它们被 hidden 藏着，
+    // 打开会让切回来时带着上一条链的态）
+    document.querySelectorAll(".state-panel").forEach(function (panel) {
+      var screen = panel.closest(".screen");
+      var isActive = screen.classList.contains("is-active");
+      var body = screen.querySelector(".screen-body");
+
+      if (!isActive) {
+        panel.classList.remove("is-on");
+        if (body) body.classList.remove("is-hidden");
+        return;
+      }
+
+      // 非正常态：正文让位给状态面板；正常态反过来
+      panel.classList.toggle("is-on", state !== "normal");
+      if (body) body.classList.toggle("is-hidden", state !== "normal");
+
+      // 每屏自带一份四态内容，按当前态渲染
+      if (state !== "normal" && panel.getAttribute("data-rendered") !== state) {
+        panel.innerHTML = buildStatePanel(screen.getAttribute("data-screen"), state);
+        panel.setAttribute("data-rendered", state);
+      }
+    });
+    stateButtons.forEach(function (button) {
+      var on = button.getAttribute("data-state") === state;
+      button.classList.toggle("is-active", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (state !== "normal") frame.scrollTop = 0;
+  }
+
+  stateButtons.forEach(function (button) {
+    button.addEventListener("click", function () {
+      setState(button.getAttribute("data-state"));
+    });
+  });
+
+  /** 每屏 × 每态的具体内容；文案按页面写，不共用同一句 */
+  function buildStatePanel(id, state) {
+    var config = {
+      home: {
+        empty: ["首页没有可展示的方向",
+          "方向是按磁盘目录生成的，一个都没读到，说明同步没有跑或者源库是空的。",
+          ["去笔记目录看结构|#/notes/", "看工作流规范|#/workflow/"]],
+        loading: ["正在加载首页", "首次进入要等构建产物就绪，方向卡片与首页正文会一起出现。", []],
+        error: ["首页加载失败", "方向卡片的数据没能读出来，页面只剩框架。刷新能恢复就说明是构建产物没就绪。",
+          ["重试|#/", "先读笔记|#/notes/"]],
+      },
+      notes: {
+        empty: ["这个方向还没有笔记",
+          "你点进来的方向下暂时没有 Markdown 文件，所以这里是空的——不是加载失败。目录按磁盘生成，源库里建了文件，这里就会自己出现。",
+          ["看其他方向|#/notes/", "去读一篇现成的|#/note/"]],
+        loading: ["正在读取目录", "总览表与逐方向明细一起生成，通常不到一秒。", []],
+        error: ["目录读取失败", "扫描磁盘时出错，总览表和明细表都拿不到数据。常见原因是源库里有一个不可读的目录。",
+          ["重试|#/notes/", "先读一篇笔记|#/note/"]],
+      },
+      workflow: {
+        empty: ["工作流文档还没同步进来",
+          "目录为空，因为构建时没找到 fullstack-workflow 的 backup-docs。份数是固定的 7 份，空了就说明同步产物没提交。",
+          ["去笔记目录|#/notes/", "看全栈项目|#/projects/"]],
+        loading: ["正在载入工作流文档", "7 份文档随构建一起生成，通常一次就到。", []],
+        error: ["工作流文档没有同步进来",
+          "目录为空，因为构建时没找到 backup-docs。本机先跑同步再构建；线上检查 blog/src/workflow 是否已提交。",
+          ["重试|#/workflow/", "先读笔记|#/notes/"]],
+      },
+      note: {
+        empty: ["这篇笔记是空的",
+          "文件存在，但正文为空或只有 frontmatter。源库里补上正文，下一次同步就会带过来。",
+          ["换一篇读|#/notes/", "看目录结构|#/notes/"]],
+        loading: ["正在渲染正文和图表", "Mermaid 在构建期生成，这里表示它还没就绪，其余正文可以照常读。", []],
+        error: ["图表渲染失败",
+          "第 3 行缺少结束节点 end。正文其余部分正常，把这段错误信息复制给作者即可。",
+          ["重试|#/note/", "换一篇读|#/notes/"]],
+      },
+      projects: {
+        empty: ["还没有项目走过完整交付链",
+          "这一栏只放真正走完三阶段的项目——有 PRD、原型、架构、技术方案、实现记录、测试报告与三份阶段审查。宁可空着，也不拿半成品凑数。",
+          ["看交付规范|#/workflow/", "先读笔记|#/notes/"]],
+        loading: ["正在载入项目列表", "项目清单来自 docs/ 的镜像，构建时生成。", []],
+        error: ["项目列表加载失败", "docs/ 的镜像没能生成，页面拿不到项目行。先在本机跑一次 sync:project。",
+          ["重试|#/projects/", "看交付规范|#/workflow/"]],
+      },
+      resources: {
+        empty: ["还没有登记任何资源",
+          "分类与收录规则已经定好，条目按类分批收。没有条目时，这里不摆空表。",
+          ["先读笔记|#/notes/", "看学习方法|#/methods/"]],
+        loading: ["正在载入资源表", "分类是固定的四行，条目按批补充。", []],
+        error: ["资源表加载失败", "分类数据没能读出来。刷新恢复就说明是构建产物没就绪。",
+          ["重试|#/resources/", "先读笔记|#/notes/"]],
+      },
+      methods: {
+        empty: ["学习方法正文还没写",
+          "8 个认知模型的目录与入口已经建好，正文按篇补。现在点进来的这一篇还没有内容。",
+          ["回方法列表|#/methods/", "先读笔记|#/notes/"]],
+        loading: ["正在载入方法清单", "8 个模型是固定清单，随构建生成。", []],
+        error: ["方法清单加载失败", "清单没能读出来，刷新能恢复就说明是构建产物没就绪。",
+          ["重试|#/methods/", "先读笔记|#/notes/"]],
+      },
+    };
+
+    var item = config[id] && config[id][state];
+    if (!item) return "";
+    var title = item[0], desc = item[1], actions = item[2] || [];
+
+    var icon = '';
+    if (state === "loading") {
+      icon = '<div class="skeleton-line w60"></div><div class="skeleton-line w80"></div><div class="skeleton-line w40"></div>';
+    }
+
+    var actionsHtml = actions.length
+      ? '<div class="state-actions">' +
+        actions
+          .map(function (pair, index) {
+            var parts = pair.split("|");
+            var cls = index === 0 ? "btn btn-primary" : "btn btn-secondary";
+            return '<a class="' + cls + '" href="' + parts[1] + '">' + parts[0] + "</a>";
+          })
+          .join("") +
+        "</div>"
+      : "";
+
+    var slow = state === "loading"
+      ? '<p class="slow-hint">超过 15 秒还没出来，说明构建产物没就绪。</p>'
+      : "";
+
+    return (
+      '<div class="state-note"><div class="state-card state-' + state + '">' +
+      "<h2>" + title + "</h2>" +
+      "<p>" + desc + "</p>" +
+      slow + icon + actionsHtml +
+      "</div></div>"
+    );
+  }
+
+  function setDevice(device) {
+    app.setAttribute("data-device", device);
+    devices.forEach(function (button) {
+      var on = button.getAttribute("data-device") === device;
+      button.classList.toggle("is-active", on);
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    frame.scrollTop = 0;
+  }
+
+  devices.forEach(function (button) {
+    button.addEventListener("click", function () {
+      setDevice(button.getAttribute("data-device"));
+    });
+  });
+
+  /* ---------------- 切屏 ---------------- */
+
+  function show(id) {
+    screens.forEach(function (screen) {
+      var on = screen.getAttribute("data-screen") === id;
+      screen.classList.toggle("is-active", on);
+      if (on) screen.removeAttribute("hidden");
+      else screen.setAttribute("hidden", "");
+    });
+    setState(currentState);
+    frame.scrollTop = 0;
+  }
+
+  /* ---------------- 主题 ---------------- */
+
+  function setTheme(theme) {
+    document.documentElement.setAttribute("data-theme", theme);
+    document.querySelectorAll(".nav-theme").forEach(function (button) {
+      button.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+      button.setAttribute("aria-label", theme === "dark" ? "切换到浅色" : "切换到深色");
+    });
+  }
+
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest(".nav-theme")) return;
+    setTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    toast(document.documentElement.getAttribute("data-theme") === "dark" ? "已切到深色" : "已切到浅色");
+  });
+
+  /* ---------------- 搜索 ---------------- */
+
+  var layer = $("search-layer");
+  var input = $("search-input");
+  var results = $("search-results");
+  var INDEX = [];
+
+  function buildIndex() {
+    DB.directions.forEach(function (dir) {
+      INDEX.push({ text: dir.name, kind: "方向" });
+      dir.chapters.forEach(function (chapter) {
+        INDEX.push({ text: chapter.name, kind: "章节 · " + dir.name });
+        notesOf(chapter).forEach(function (note) {
+          INDEX.push({ text: note, kind: "篇 · " + dir.name + " · " + chapter.name });
+        });
+      });
+    });
+    DB.nav.forEach(function (item) {
+      INDEX.push({ text: item.text, kind: "栏目" });
+    });
+    DB.methods.forEach(function (item) {
+      INDEX.push({ text: item.name, kind: "学习方法" });
+    });
+  }
+
+  function renderResults(keyword) {
+    if (!results) return;
+    var list = keyword
+      ? INDEX.filter(function (item) {
+          return item.text.indexOf(keyword) !== -1;
+        }).slice(0, 12)
+      : INDEX.slice(0, 8);
+    results.innerHTML = list.length
+      ? list
+          .map(function (item) {
+            return (
+              '<a class="search-item" href="#/note/">' +
+              esc(item.text) +
+              "<small>" +
+              esc(item.kind) +
+              "</small></a>"
+            );
+          })
+          .join("")
+      : '<p class="search-empty">没有匹配。试试方向名，或篇名里的词。</p>';
+  }
+
+  function openSearch() {
+    if (!layer) return;
+    layer.classList.add("is-open");
+    if (input) {
+      input.value = "";
+      renderResults("");
+      input.focus();
+    }
+  }
+
+  function closeSearch() {
+    if (layer) layer.classList.remove("is-open");
+  }
+
+  document.addEventListener("click", function (event) {
+    if (event.target.closest(".nav-search")) {
+      event.preventDefault();
+      openSearch();
+    } else if (event.target === layer) {
+      closeSearch();
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if ((event.metaKey || event.ctrlKey) && event.key === "k") {
+      event.preventDefault();
+      openSearch();
+    }
+    if (event.key === "Escape") closeSearch();
+  });
+
+  if (input) {
+    input.addEventListener("input", function () {
+      renderResults(input.value.trim());
+    });
+  }
+
+  /* ---------------- 侧栏展开 ---------------- */
+
+  document.addEventListener("click", function (event) {
+    var item = event.target.closest(".side-item");
+    if (!item) return;
+    var li = item.parentElement;
+    if (!li || !li.querySelector("ul")) return;
+    event.preventDefault();
+    li.classList.toggle("is-open");
+    item.classList.toggle("is-open", li.classList.contains("is-open"));
+    var chev = item.querySelector(".chev");
+    if (chev) chev.textContent = li.classList.contains("is-open") ? "⌄" : "›";
+  });
+
+  /* ---------------- 路由 ---------------- */
+
+  var ROUTES = {
+    "#/": "home",
+    "#/notes/": "notes",
+    "#/workflow/": "workflow",
+    "#/note/": "note",
+    "#/projects/": "projects",
+    "#/resources/": "resources",
+    "#/methods/": "methods",
+  };
+
+  window.addEventListener("hashchange", function () {
+    var id = ROUTES[window.location.hash || "#/"];
+    if (id) show(id);
+  });
+
+  /* ---------------- 初始化 ---------------- */
+
+  renderHome();
+  renderNotesSidebar();
+  renderWorkflowSidebar();
+  renderNoteSidebar();
+  renderNotes();
+  renderWorkflowTable();
+  renderProjects();
+  renderResources();
+  renderMethods();
+  buildIndex();
+  setTheme("light");
+  var initial = ROUTES[window.location.hash || "#/"] || "home";
+  show(initial);
+  renderResults("");
+})(window, document);
+
+</script>
+</body>
+</html>

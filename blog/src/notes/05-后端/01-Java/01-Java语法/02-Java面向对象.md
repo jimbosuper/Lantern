@@ -26,7 +26,9 @@ category: "05-后端"
 
 ### 1.2 面向对象是什么
 
-面向对象是一种用“对象（数据 + 行为）”组织软件的方法。它解决的核心问题是**复杂度控制**：把变化封装在对象内部，让调用方只依赖稳定的接口，从而降低修改影响范围。
+面向对象是一种用“对象（数据 + 行为）”组织软件的方法。
+
+它解决的核心问题是**复杂度控制**：把变化封装在对象内部，让调用方只依赖稳定的接口，从而降低修改影响范围。
 
 四条基础原则：
 
@@ -164,6 +166,40 @@ PAID
 ### 3.2 类与对象的内存关系
 
 ![类与对象内存布局](./assets/02-Java面向对象/02-类与对象内存布局.svg)
+
+例子：调用方声明的是 `Notification` 引用，堆上实际创建的是 `SmsNotification` 实例，调用 `send` 时按运行时类型分派到子类实现
+
+```java
+// Notification.java
+public class Notification {
+    public void send(String message) {
+        System.out.println("发送通知：" + message);
+    }
+}
+
+// SmsNotification.java
+public class SmsNotification extends Notification {
+    @Override  // @Override 重写注解
+    public void send(String message) {
+        super.send(message);                     					// 先执行父类实现
+        System.out.println("输出短信网关日志：" + message);  // 再追加短信网关日志
+    }
+}
+```
+
+```java
+Notification notification = new SmsNotification();  // 引用类型是 Notification，实际对象是 SmsNotification
+notification.send("订单已支付");                     // 动态分派到 SmsNotification.send
+```
+
+输出示例：
+
+```text
+发送通知：订单已支付
+输出短信网关日志：订单已支付
+```
+
+从内存关系看，栈帧中的 `notification` 保存的是堆上 `SmsNotification` 对象的引用；对象的实际类型决定调用哪个重写方法，而 `super.send(message)` 会回到父类 `Notification` 的实现。这个例子也为 4.4 的继承与 4.5 的动态分派做铺垫。
 
 - 类元数据进入方法区/元空间，保存字段描述、方法字节码、常量池；
 - `new Order(...)` 在堆上分配对象，包含对象头、实例字段和引用；
@@ -327,7 +363,7 @@ System.out.println(order.safeCode());        // 父类 final 方法调用 VipOrd
 ### 4.5 多态与动态分派
 
 ```java
-PaymentChannel channel = new AlipayChannel();  // 代码只依赖接口
+PaymentChannel channel = new AlipayChannel();  					// 代码只依赖接口
 PaymentResult result = channel.pay("ORD-1001", 19900);  // 运行时调用实际实现
 ```
 

@@ -30,14 +30,14 @@ Lantern全栈博客/     # 本地目录名；远端仓库仍是 studynotes
 ├─ README.md          # 仓库总览（本文件）
 ├─ AGENTS.md          # 给 AI 协作者 / 新人的约定
 ├─ docs/              # 项目文档；同时是「全栈项目」栏目的内容源
-│  ├─ 01-设计/ … 07-审查/        # 七个角色目录
+│  ├─ 01-设计/ … 07-审查/        # 七个角色目录（页面规格 1 总线 + 6 屏组、技术方案 1 总线 + 2 模块）
 │  ├─ 99-模板文档/                # 工作流 v2.3.0 规范与产物模板（同步生成）
-│  └─ 99-归档/                    # 归档，只进不出
+│  └─ 99-归档/                    # 归档（v1.0.0 整份快照），只进不出
 └─ blog/              # 站点工程（VuePress）
    ├─ package.json
    ├─ scripts/
    │  ├─ sync-content.mjs      # 从两个源仓库同步内容
-   │  ├─ sync-project.mjs      # docs/ → src/projects/01-Lantern全栈博客
+   │  ├─ sync-project.mjs      # docs/ → src/projects/01-Lantern全栈博客（拆分文档合并成页）
    │  └─ gen-notes-index.mjs   # 生成 /notes/ 目录页
    └─ src/
       ├─ .vuepress/   # 站点配置、导航、侧边栏、样式
@@ -84,7 +84,7 @@ NOTES_SRC=/path/to/fullstack-notes WORKFLOW_SRC=/path/to/fullstack-workflow npm 
 
 ## 部署
 
-推送到 `master` 后由 Cloudflare Pages 自动构建发布。
+推送到 `master` 后由 Cloudflare Pages 自动构建发布。当前产物 377 页 / 2,424 个文件 / 239 MB，站内 6,323 条链接 0 死链。
 
 | 配置项 | 值 |
 | --- | --- |

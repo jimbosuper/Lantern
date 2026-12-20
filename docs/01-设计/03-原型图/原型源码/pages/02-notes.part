@@ -40,7 +40,7 @@
                 <h1>全栈笔记目录</h1>
                 <div class="meta"><span>JimBo</span><span>大约 22 分钟</span></div>
               </header>
-              <p class="page-intro">全站共 10 个方向、63 个章节、219 篇笔记，按一条完整的交付链顺序排开，每个环节都能看到上游要什么、下游怎么接。</p>
+              <p class="page-intro">全站共 10 个方向、51 个章节、240 篇笔记，按一条完整的交付链顺序排开，每个环节都能看到上游要什么、下游怎么接。</p>
 
               <h2 class="section-title">总览</h2>
               <div class="table-wrap" id="notes-overview"></div>

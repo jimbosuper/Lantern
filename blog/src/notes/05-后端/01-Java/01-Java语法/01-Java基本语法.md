@@ -41,6 +41,8 @@ Java 是静态类型、面向对象、运行在 JVM 上的通用编程语言。
 | JVM | 执行字节码的虚拟机，负责类加载、内存管理、JIT、GC | JVM 是进程，不是语言本身 |
 | 字节码 `.class` | 编译后的中间格式，与平台无关 | 不是二进制机器码，也不是源码 |
 
+JDK = JRE + 开发工具、JRE = JVM + 标准类库
+
 > 边界：本篇只讲语言层与基础运行机制。Maven 依赖管理、Spring Boot、JVM 调优、垃圾回收器参数是独立主题，分别由工程化、框架与 JVM 笔记覆盖。
 
 ### 1.3 核心概念
@@ -93,9 +95,10 @@ brew install --cask temurin@21
 javac -version
 java -version
 
-# 5) 配置 JAVA_HOME 与 PATH（macOS/Linux 写入 shell 配置）
-export JAVA_HOME="$(/usr/libexec/java_home -v 21)"    # macOS 示例：定位 JDK 21
-export PATH="$JAVA_HOME/bin:$PATH"                    # 确保命令优先使用目标 JDK
+# 5) 配置 JAVA_HOME 与 PATH（Linux）
+echo 'export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64' >> /etc/profile
+echo 'export PATH=$JAVA_HOME/bin:$PATH' >> /etc/profile
+source /etc/profile
 ```
 
 输出示例：
@@ -191,7 +194,7 @@ Java 有 8 种基本类型：
 | `float` | 4 字节 | 约 7 位有效数字 | 0.0f | 非精确浮点，少用 |
 | `double` | 8 字节 | 约 15 位有效数字 | 0.0d | 科学计算、图形 |
 | `char` | 2 字节 | 0 ~ 65535 | `\u0000` | 单个 UTF-16 字符 |
-| `boolean` | 逻辑 | `true` / `false` | `false` | 条件与开关 |
+| `boolean` | 1 字节 | `true` / `false` | `false` | 条件与开关 |
 
 ```java
 public class DataTypes {
@@ -409,22 +412,22 @@ import java.util.Arrays;
 
 public class ArrayDemo {
     public static void main(String[] args) {
-        int[] ids = new int[3];                 // 动态初始化，默认值为 0
+        int[] ids = new int[3];                    // 动态初始化，默认值为 0
         ids[0] = 101;
         ids[1] = 102;
         ids[2] = 103;
 
-        String[] names = {"张三", "李四", "王五"};  // 静态初始化
+        String[] names = {"张三", "李四", "王五"};   // 静态初始化
 
-        System.out.println(ids.length);          // 数组长度通过 length 属性获取
-        System.out.println(Arrays.toString(ids)); // [101, 102, 103]
+        System.out.println(ids.length);            // 数组长度通过 length 属性获取
+        System.out.println(Arrays.toString(ids));  // [101, 102, 103]
 
-        int[][] matrix = {{1, 2}, {3, 4}};       // 二维数组
-        System.out.println(matrix[1][0]);       // 3
+        int[][] matrix = {{1, 2}, {3, 4}};         // 二维数组
+        System.out.println(matrix[1][0]);          // 3
 
-        int[] copy = Arrays.copyOf(ids, 5);      // 复制并扩容，末尾补 0
+        int[] copy = Arrays.copyOf(ids, 5);        // 复制并扩容，末尾补 0
         System.out.println(Arrays.toString(copy)); // [101, 102, 103, 0, 0]
-        Arrays.sort(names);                      // 原地排序
+        Arrays.sort(names);                        // 原地排序
         System.out.println(Arrays.toString(names));
     }
 }
@@ -488,7 +491,7 @@ String sql = """
 ### 4.9 枚举与记录类型
 
 ```java
-public enum OrderStatus {                        // 枚举类型安全，避免字符串魔法值
+public enum OrderStatus {                         // 枚举类型安全，避免字符串魔法值
     PENDING, PAID, CANCELLED
 }
 

@@ -31,7 +31,7 @@ npm run clean-dev     # 清缓存后启动
 blog/
 ├─ scripts/
 │  ├─ sync-content.mjs      # 单向同步 + 修补 + 校验断链/缺图
-│  ├─ sync-project.mjs      # docs/ → src/projects/01-Lantern全栈博客，含 iframe 产物页
+│  ├─ sync-project.mjs      # docs/ → src/projects/01-Lantern全栈博客，拆分文档合并成页 + iframe 产物页
 │  └─ gen-notes-index.mjs   # 递归生成 /notes/ 目录页
 ├─ src/
 │  ├─ .vuepress/
@@ -67,4 +67,4 @@ blog/
 
 ## 部署
 
-Cloudflare Pages，Root directory `blog`，构建命令 `npm run build`，输出 `src/.vuepress/dist`。详见 [`../docs/06-运维/03-运维手册/01-运维手册.md`](../docs/06-运维/03-运维手册/01-运维手册.md)。
+Cloudflare Pages，Root directory `blog`，构建命令 `npm run build`，输出 `src/.vuepress/dist`。当前产物 377 页 / 2,424 个文件 / 239 MB、站内 6,323 条链接 0 死链。详见 [`../docs/06-运维/03-运维手册/01-运维手册.md`](../docs/06-运维/03-运维手册/01-运维手册.md)。
